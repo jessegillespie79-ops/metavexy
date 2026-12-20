@@ -462,6 +462,22 @@ body.bigtext .small{font-size:15px;}
 @keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .logoinf{background:linear-gradient(90deg,#00b2ff,#7b5cff,#ff5ca8,#00b2ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite;}
 @keyframes shimmer{to{background-position:200% 0}}
+/* ---- Metavexy Online (V12) ---- */
+.onlinp{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d1020;color:var(--text);font-size:16px;margin-top:8px;box-sizing:border-box}
+.onlta{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0d1020;color:var(--text);font-size:14px;margin-top:10px;box-sizing:border-box;font-family:monospace}
+.onlsteps{padding-left:22px;line-height:1.55;font-size:15px}
+.onlsteps li{margin:8px 0}
+.onlbar{display:flex;align-items:center;gap:8px;background:var(--accentSoft);border:1px solid rgba(232,193,90,.35);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.45}
+.onlbar .onlbtn{margin-left:auto;flex:0 0 auto}
+.onlbtn{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;font-size:13.5px;cursor:pointer}
+.onlbtn.primary{background:linear-gradient(135deg,#0082fb,#7b61ff);color:#fff;border:none}
+.onlbtn.danger{border-color:#e41e3f;color:#ff8fa3}
+.onlpub{margin-top:10px}
+.onlpub button{width:100%;padding:11px;border:none;border-radius:12px;background:linear-gradient(135deg,#0082fb,#7b61ff);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.friendchip{display:inline-block;font-size:11px;color:#0b3d91;background:#dbeafe;border:1px solid #93c5fd;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.peoplerow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.peoplerow:first-child{border-top:none}
+
 </style>
 </head>
 <body>
@@ -478,7 +494,7 @@ body.bigtext .small{font-size:15px;}
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is yours — infinitely.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V11 — GAME ROWS ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V12 — ONLINE ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -631,6 +647,7 @@ body.bigtext .small{font-size:15px;}
     <div class="page on" id="page-orbit">
       <div class="stories" id="storiesRow"></div>
       <div id="acctHomeZone"></div>
+      <div id="onlineHomeZone"></div>
       <div class="card composer">
         <div class="composerrow"><div class="avatar" id="compAvatar" style="width:42px;height:42px;font-size:19px;">J</div><textarea id="orbitText" class="comppill" rows="1" maxlength="600" placeholder="What's on your mind?"></textarea><button class="photoicon" onclick="document.getElementById('orbitPhoto').click()" title="Add a photo" aria-label="Add a photo">🖼️</button></div>
         <div class="preview" id="orbitPreview"><img id="orbitPreviewImg" alt="Photo preview"></div>
@@ -639,7 +656,7 @@ body.bigtext .small{font-size:15px;}
           <input type="file" id="orbitPhoto" accept="image/*" style="display:none" onchange="pickPhoto(this,'orbit')">
           <button class="btn" onclick="postOrbit()">Post ★</button>
         </div>
-        <p class="small" style="margin:10px 0 0;">Posts save on your phone in V11. They reach friends after the online setup step.</p>
+        <p class="small" id="composerNote" style="margin:10px 0 0;">Posts save on your phone. Set up Metavexy Online to post for everyone 🌐</p>
       </div>
       <button class="charcard" id="videosCard" onclick="goTab('videos')"><span class="cce">🎬</span><span><b>Videos</b><span>😂 Funny · 💡 Life Hacks · 🛠️ Helpful · 🎮 Gaming · 🎵 Music · 🐶 Animals + more — finish one for +10 ★</span></span><span class="ccgo">›</span></button>
       <div id="orbitFeed"></div>
@@ -715,7 +732,8 @@ body.bigtext .small{font-size:15px;}
     <!-- CHAT -->
     <div class="page" id="page-people">
       <h2 class="pt">🤖 My Bots</h2>
-      <p class="psub">Your smart AI bots — unlimited chat, free forever. No real people inside V11; your real friends live in Messenger.</p>
+      <p class="psub">Your smart AI bots — unlimited chat, free forever. Real people you know live in 🌐 Metavexy Online below.</p>
+      <div id="onlinePeopleZone"></div>
       <div class="quicklinks"><button onclick="goTab('threads')">🧵 Shine Lines</button><button onclick="goTab('moments')">📸 Moments</button><button onclick="goTab('character')">🧍 Character</button></div>
       <div class="card botcard">
         <div class="chatitem">
@@ -789,6 +807,7 @@ body.bigtext .small{font-size:15px;}
       </div>
       <div id="plusZone"></div><div id="achZone"></div><div id="delightZone"></div><div id="holidayZone"></div>
       <div id="acctProfileZone"></div>
+      <div id="onlineZone"></div>
       
       <div class="card">
         <div style="font-weight:900;font-size:16px;">🧠 Smart mode (optional)</div>
@@ -838,9 +857,9 @@ body.bigtext .small{font-size:15px;}
         <div style="font-weight:800;">🛡️ Safety &amp; honesty</div>
         <div class="kv"><span>Real people only</span><b>On</b></div>
         <div class="kv"><span>Fake “sent” messages</span><b>Never</b></div>
-        <div class="kv"><span>Your data in V11</span><b>On your phone</b></div>
+        <div class="kv"><span>Your data in V12</span><b>On your phone + Online posts travel</b></div>
         <div class="kv"><span>Public launch</span><b>With a grown-up</b></div>
-        <p class="small">If anyone ever bothers you in any app, tell a grown-up you trust right away. Metavexy's online step will include block and report buttons before friends can join.</p>
+        <p class="small">If anyone ever bothers you in any app, tell a grown-up you trust right away. Metavexy Online has 🚫 Block and 🚩 Report on every post and person, a bad-word filter, and owner moderation. Only add people you know in real life.</p>
       </div>
       <div class="card"><h3>🎂 Birthday &amp; privacy</h3>
         <div class="sub" id="bdayInfo">Your birthday is private.</div>
@@ -876,10 +895,10 @@ body.bigtext .small{font-size:15px;}
         <div style="font-weight:800;">📜 Credits &amp; honesty</div>
         <p class="small">👑 Metavexy — from Global Console Group, Jesse's company. <button class="fbforgot" style="display:inline;padding:0;" onclick="openSheet('privacySheet')">Privacy Policy</button></p>
         <p class="small">Metavexy is Jesse's own app — The future is yours — infinitely. It, built with Muse (Meta AI). Its look is inspired by famous social apps — a style homage only. Metavexy is not part of any big social company and uses none of their logos or names.</p>
-        <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money. Your password is stored only as a scrambled code on this phone.</p>
+        <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V11 — GAME ROWS ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V12 — ONLINE ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -943,13 +962,34 @@ body.bigtext .small{font-size:15px;}
 <div class="sheet" id="draftSheet">
   <div class="sheetin">
     <div style="font-size:19px;font-weight:800;">✍️ New draft</div>
-    <p class="small">This saves on your phone only. It is <b>not sent</b> to anyone. Real sending turns on after the online setup step with a grown-up.</p>
+    <p class="small">Drafts save on your phone only. To post for everyone, use the Home composer with Metavexy Online 🌐</p>
     <label class="lbl" for="draftTo">Who is it for?</label>
     <input class="txt" id="draftTo" maxlength="40" placeholder="e.g. Grandma">
     <label class="lbl" for="draftText">Message</label>
     <textarea class="txt" id="draftText" maxlength="5000" style="min-height:90px;" placeholder="Write your message… (unlimited ∞)"></textarea>
     <button class="btn" onclick="saveDraft()">Save draft on my phone</button>
     <button class="btn ghost" onclick="closeSheet('draftSheet')">Cancel</button>
+  </div>
+</div>
+
+<!-- ONLINE SETUP SHEET -->
+<div class="sheet" id="onlineSetupSheet">
+  <div class="sheetin">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0">🌐 Metavexy Online Setup</h2><button class="iconbtn" onclick="closeSheet('onlineSetupSheet')" aria-label="Close">✕</button></div>
+    <p class="small">5 minutes, free, with a grown-up. This connects Metavexy to its post office (Google Firebase) so posts, likes, comments, and chats travel between real phones. Do these steps together:</p>
+    <ol class="onlsteps">
+      <li>With a grown-up, open <b>console.firebase.google.com</b> and sign in with a Google account.</li>
+      <li>Tap <b>Add project</b>, name it <b>metavexy</b>, and finish the steps. Google Analytics can stay <b>off</b>.</li>
+      <li>On the left, tap <b>Build → Realtime Database</b>, then <b>Create Database</b>. Pick the closest location, then choose <b>Start in test mode</b> and tap Enable.</li>
+      <li>Tap the ⚙️ gear at the top left → <b>Project settings</b>. Scroll to <b>Your apps</b> and tap the <b>&lt;/&gt;</b> web button. Nickname it <b>metavexy</b> and tap <b>Register app</b>.</li>
+      <li>Firebase shows a code block called <b>firebaseConfig</b>. Copy the whole block.</li>
+      <li>Come back here, paste it in the box below, and tap <b>Connect 🌐</b>.</li>
+    </ol>
+    <textarea id="onlCfgText" class="onlta" rows="6" placeholder="Paste the firebaseConfig code here…"></textarea>
+    <div class="fberr" id="onlCfgErr"></div>
+    <button class="btn" onclick="mvxSaveConfig()">Connect 🌐</button>
+    <p class="small">Your config is saved on this phone only. Test mode lasts 30 days — after that, a grown-up can lock the database rules down (the Metavexy Online Setup guide shows how). Never paste a password here — only the config code. After connecting, make your free Online account in Profile, claim 👑 Owner tools, and do the two-phone test: post on one phone, watch it appear on the other!</p>
+    <button class="btn ghost" onclick="closeSheet('onlineSetupSheet')">Close</button>
   </div>
 </div>
 
@@ -1048,12 +1088,14 @@ body.bigtext .small{font-size:15px;}
   <div class="sheetin">
     <div class="chathead" style="border:none;padding-bottom:4px"><button class="backarrow" onclick="closeSheet('privacySheet')" aria-label="Back">←</button><div style="flex:1;min-width:0"><div class="chatname" style="color:var(--text)">Privacy Policy</div></div></div>
 <div style="font-size:22px;font-weight:900;">Metavexy Privacy Policy</div>
-<div class="small" style="margin-top:2px;">👑 from Global Console Group · Effective December 19, 2026</div>
-<p class="small" style="margin-top:10px;">Metavexy is created by Jesse Gillespie · Global Console Group. This policy explains, in plain words, what Metavexy does with your information. The short version: <b>your stuff stays on your phone.</b></p>
+<div class="small" style="margin-top:2px;">👑 from Global Console Group · Effective December 20, 2026 · Metavexy V12</div>
+<p class="small" style="margin-top:10px;">Metavexy is created by Jesse Gillespie · Global Console Group. This policy explains, in plain words, what Metavexy does with your information. The short version: <b>your stuff stays on your phone — and with Metavexy Online, the posts and chats you choose to share travel between phones.</b></p>
 <div style="font-weight:800;margin-top:14px;">🔒 Your stuff stays on your phone</div>
-<p class="small">Metavexy has no server. Your account, posts, stories, chats, photos you add, videos you add, Stars, and character are saved only on this device. Nothing is uploaded anywhere.</p>
+<p class="small">Without Metavexy Online, Metavexy has no server: your account, posts, stories, chats, photos, videos, Stars, and character are saved only on this device. With Metavexy Online (below), only the things you choose to share travel.</p>
+<div style="font-weight:800;margin-top:14px;">🌐 Metavexy Online</div>
+<p class="small">Metavexy Online is an optional add-on. When it is set up (by the Metavexy owner with a grown-up, using Google Firebase), your Online username, display name, character look, posts, likes, comments, follows, and online chat messages are stored in that post office so other phones can see them. Your Online password is stored only as a scrambled SHA-256 code. No email or phone number is needed for an Online account. Photos and videos never upload in V12 — they stay on your phone. Stars stay on your phone too. Reports you send go to the Metavexy owner for review. You can disconnect Online anytime in Profile.</p>
 <div style="font-weight:800;margin-top:14px;">🚫 No tracking, no ads</div>
-<p class="small">Metavexy makes no internet requests when it opens and contains no ads and no trackers. If you paste a video link, that video loads only when you tap play on it — never before.</p>
+<p class="small">Metavexy contains no ads and no trackers. Without Online setup, it makes no internet requests when it opens. With Online set up, it talks only to your post office to sync posts and chats. If you paste a video link, that video loads only when you tap play on it — never before.</p>
 <div style="font-weight:800;margin-top:14px;">🔑 Passwords</div>
 <p class="small">Your password is stored only as a scrambled hash on your phone. It is never sent anywhere and never shown. Never type your password in a chat with anyone — not even someone who says they are from Metavexy.</p>
 <div style="font-weight:800;margin-top:14px;">🎂 Birthday</div>
@@ -1061,7 +1103,7 @@ body.bigtext .small{font-size:15px;}
 <div style="font-weight:800;margin-top:14px;">📱 Number and email</div>
 <p class="small">Your phone number or email is saved on your phone only, so you can log in. No code is sent, and nothing is texted or emailed to you by Metavexy.</p>
 <div style="font-weight:800;margin-top:14px;">💬 Chats</div>
-<p class="small">Chats with real people save on your phone until the online setup is done with a grown-up. The Copy buttons let you send messages for real in your own chat apps. The Metavexy Assistant is a helper bot inside the app — not a real person.</p>
+<p class="small">Online chats travel between phones through the post office — that is how the other person receives them. Phone-only chats save on your phone, and the Copy buttons let you send them in your own chat apps. The Metavexy Assistant is a helper bot inside the app — not a real person.</p>
 <div style="font-weight:800;margin-top:14px;">📷 Photos and videos you add</div>
 <p class="small">Photos and videos you add stay on your device. Metavexy never uploads them.</p>
 <div style="font-weight:800;margin-top:14px;">🤖 Bots</div>
@@ -1164,9 +1206,9 @@ var pendingPhoto = { orbit:'', moment:'' };
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
+    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
   }catch(e){}
-  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'' };
+  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[] };
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -1271,7 +1313,7 @@ var LOAD_TIPS = [
   'Tip: Tap the ♡ on a message to react ❤️⭐😂',
   'Tip: Stories with long text shrink to fit — write away',
   'Tip: At 0 Stars you get a free +50 refill',
-  'Tip: Posts save on your phone until the online setup',
+  'Tip: Metavexy Online lets your posts reach everyone 🌐',
   'Tip: Ask the Assistant "what is 2+2" — it answers right away',
   'Tip: 🎬 Videos has every category — Funny, Gaming, Music, Animals and more — finish one for +10 ★',
   'Tip: 💡 Life Hacks now cover ages 14 to 100 — find your band!',
@@ -1291,7 +1333,7 @@ function enterApp(){
   if(!S.account){ show('scrSign'); refreshSign(); return; }
   if(!S.plus) S.plus={trialStart:0,active:false,until:0,unlimited:false};
   if(!S.plus.trialStart){ S.plus.trialStart=Date.now(); save(); }
-  if(!S.name){ S.name = 'Jesse'; save(); }
+  if(!S.name){ S.name = 'Friend'; save(); }
   chime();
   show('scrLoad');
   var tipEl = document.getElementById('loadTip');
@@ -1304,7 +1346,7 @@ function enterApp(){
     var p = Math.min(1, (Date.now() - start) / dur);
     document.getElementById('loadPct').textContent = Math.round(p * 100) + '%';
     if(p < 1){ requestAnimationFrame(step); }
-    else { clearInterval(tipTimer); show('scrApp'); ensureBotWelcome(); renderAll(); checkDailyNotifs(); startBreakClock(); setupEndless(); toast('Welcome to Metavexy ★'); }
+    else { clearInterval(tipTimer); show('scrApp'); ensureBotWelcome(); renderAll(); checkDailyNotifs(); startBreakClock(); setupEndless(); mvxInit(); toast('Welcome to Metavexy ★'); }
   }
   requestAnimationFrame(step);
 }
@@ -1429,8 +1471,9 @@ function goTab(name){
   try{ if(name==='notifs') renderNotifs(); }catch(e){ var nl=document.getElementById('notifList'); if(nl) nl.innerHTML='<p class="small" style="text-align:center;padding:14px 0">🔔 Notifications — tap Home to keep playing, your other tabs still work.</p>'; }
   try{ if(name==='notifs') markNotifsSeen(); }catch(e){}
   try{
-    if(name==='profile'){ renderRingControls(); renderBreakControls(); }
-    if(name==='people'){ renderChats(); renderBotPreview(); }
+    if(name==='profile'){ renderRingControls(); renderBreakControls(); renderOnlineProfile(); }
+    if(name==='people'){ renderChats(); renderBotPreview(); renderOnlinePeople(); }
+    if(name==='orbit'){ mvxPoll(true); }
     if(name==='videos'){ renderVideos(); }
   }catch(e){ /* page is already shown; a render hiccup must never blank it */ }
   renderSnow(); applyNight();
@@ -1478,23 +1521,37 @@ function pickPhoto(input, kind){
 /* ---- Posts ---- */
 function postOrbit(){
   var text = document.getElementById('orbitText').value.trim();
-  if(!text && !pendingPhoto.orbit){ toast('Write something or add a photo ★'); return; }
-  S.posts.unshift({ id: uid(), text: text, photo: pendingPhoto.orbit, ts: Date.now(), starred: false, kind: 'orbit', author: S.name || 'Friend', demo: false, likes: 0, liked: false, comments: [] });
+  var photo = pendingPhoto.orbit || '';
+  if(!text && !photo){ toast('Write something or add a photo ★'); return; }
+  if(text && !mvxTextOk(text, 'post')) return;
+  var p = { id: uid(), text: text, photo: photo, ts: Date.now(), starred: false, kind: 'orbit', author: S.name || 'Friend', demo: false, likes: 0, liked: false, comments: [] };
+  S.posts.unshift(p);
   save();
   document.getElementById('orbitText').value = '';
   pendingPhoto.orbit = '';
   document.getElementById('orbitPreview').style.display = 'none';
-  renderAll(); toast('Posted to your Orbit ★ Saved on your phone');
+  renderAll();
+  if(photo){
+    toast(mvxConfigured() ? '📷 Posted on your phone ★ Photo posts stay on your phone in V12' : 'Posted to your Orbit ★ Saved on your phone');
+    return;
+  }
+  if(!mvxConfigured()){ toast('Posted to your Orbit ★ Saved on your phone — goes public after Online setup'); return; }
+  if(!mvxSignedIn()){ toast('Saved on your phone ★ Make your Online account in Profile to post for everyone'); return; }
+  if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner. Saved on your phone.'); return; }
+  if(Date.now() - (onl().lastPostTs || 0) < 10000){ toast('⏳ Slow down a tiny bit — saved on your phone. Tap 🌐 Post for everyone in a few seconds.'); return; }
+  toast('🌐 Posting for everyone…');
+  mvxPublishPost(p).then(function(ok){ toast(ok ? '🌐 Posted for everyone ✓' : '📴 No connection — saved on your phone. Tap 🌐 Post for everyone when you are back online.'); });
 }
 function postMoment(){
   if(!pendingPhoto.moment){ toast('Add a photo first 📸'); return; }
   var text = document.getElementById('momentText').value.trim();
+  if(text && !mvxTextOk(text, 'post')) return;
   S.posts.unshift({ id: uid(), text: text, photo: pendingPhoto.moment, ts: Date.now(), starred: false, kind: 'moment', author: S.name || 'Friend', demo: false, likes: 0, liked: false, comments: [] });
   save();
   document.getElementById('momentText').value = '';
   pendingPhoto.moment = '';
   document.getElementById('momentPreview').style.display = 'none';
-  renderAll(); toast('Moment posted ★ Saved on your phone');
+  renderAll(); toast(mvxConfigured() ? 'Moment saved on your phone ★ Photo posts stay on your phone in V12' : 'Moment posted ★ Saved on your phone');
 }
 function postThread(){
   var text = document.getElementById('threadText').value.trim();
@@ -1512,7 +1569,11 @@ function toggleStar(kind, id){
 }
 function deletePost(kind, id){
   if(kind === 'thread'){ S.threads = S.threads.filter(function(x){ return x.id !== id; }); }
-  else { S.posts = S.posts.filter(function(x){ return x.id !== id; }); }
+  else {
+    var p = findPost(id);
+    if(p && p.onlineId){ mvxDeleteOnlinePost(p.onlineId); return; }
+    S.posts = S.posts.filter(function(x){ return x.id !== id; });
+  }
   save(); renderAll(); toast('Deleted');
 }
 function postCard(p, kind){
@@ -1520,9 +1581,15 @@ function postCard(p, kind){
   var html = '<div class="card" data-pid="' + p.id + '"' + (p.demo ? '' : ' data-own="1"') + '>';
   var avInner = (!p.demo&&S.profilePic) ? '<img src="'+S.profilePic+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">' : (p.demo ? '∞' : initial(author));
   var nameLine = esc(author) + (p.demo ? '<span class="vbadge">✔</span> <a class="followlink" onclick="toggleFollowTeam()">· ' + (S.followingTeam ? 'Following' : 'Follow') + '</a><span class="demobadge">Demo post</span>' : '');
-  var subLine = p.demo ? ('Recommended post · ' + relTime(p.ts) + ' · 🌐') : (relTime(p.ts) + ' · 🌐 · Saved on your phone');
+  var subLine;
+  if(p.demo) subLine = 'Recommended post · ' + relTime(p.ts) + ' · 🌐';
+  else if(p.photo) subLine = relTime(p.ts) + ' · 📷 Saved on your phone' + (mvxConfigured() ? ' · photo posts stay on your phone in V12' : '');
+  else if(!mvxConfigured()) subLine = relTime(p.ts) + ' · 🌐 · Saved on your phone — goes public after Online setup';
+  else if(!mvxSignedIn()) subLine = relTime(p.ts) + ' · 🌐 · Saved on your phone — make your Online account to post for everyone';
+  else subLine = relTime(p.ts) + ' · 🌐 · Saved on your phone';
+  var canPublish = !p.demo && !p.photo && !p.onlineId && mvxConfigured() && mvxSignedIn() && !_mvxBanned;
   html += '<div class="phead2"><div class="avatar' + (p.demo ? ' ringblue' : '') + '">' + avInner + '</div><div class="pmeta"><div class="pname">' + nameLine + '</div><div class="ptime">' + subLine + '</div></div><button class="postmenu-btn" onclick="togglePostMenu(' + p.id + ')" aria-label="Post options">⋯</button><button class="postx" onclick="hidePost(' + p.id + ')" aria-label="Hide post">✕</button></div>';
-  html += '<div class="postmenu" id="pmenu-' + p.id + '" style="display:none"><button onclick="copyPostText(' + p.id + ')">📋 Copy text</button><button onclick="hidePost(' + p.id + ')">🙈 Hide post</button>' + (!p.demo ? '<button onclick="deletePost(\'' + kind + '\',' + p.id + ')">🗑 Delete post</button>' : '') + '</div>';
+  html += '<div class="postmenu" id="pmenu-' + p.id + '" style="display:none"><button onclick="copyPostText(' + p.id + ')">📋 Copy text</button><button onclick="hidePost(' + p.id + ')">🙈 Hide post</button>' + (canPublish ? '<button onclick="mvxPublishLocal(' + p.id + ')">🌐 Post for everyone</button>' : '') + (!p.demo ? '<button onclick="deletePost(\'' + kind + '\',' + p.id + ')">🗑 Delete post</button>' : '') + '</div>';
   if(p.text) html += '<div class="ptext">' + esc(p.text) + '</div>';
   if(p.photo) html += '<img class="postimg" src="' + p.photo + '" alt="Post photo">';
   var likes = (p.likes || 0) + (p.liked ? 1 : 0);
@@ -1534,6 +1601,7 @@ function postCard(p, kind){
   html += '<button onclick="sharePost(\'' + kind + '\',' + p.id + ')">↗ Share</button>';
   if(!p.demo) html += '<button onclick="deletePost(\'' + kind + '\',' + p.id + ')">🗑 Delete</button>';
   html += '</div>';
+  if(canPublish) html += '<div class="onlpub"><button onclick="mvxPublishLocal(' + p.id + ')">🌐 Post for everyone</button></div>';
   html += '<div class="cmtbox" id="cmt-' + p.id + '">';
   html += cmts.map(function(c){ return '<div class="cmt"><div class="avatar" style="width:32px;height:32px;font-size:14px;">' + initial(c.by) + '</div><div class="cb"><b>' + esc(c.by) + '</b>' + esc(c.text) + '</div></div>'; }).join('');
   html += '<div class="chatrow" style="margin-top:8px;"><input class="txt" id="cmtIn-' + p.id + '" maxlength="300" placeholder="Write a comment…"><button class="sendbtn" onclick="addComment(' + p.id + ')">Post</button></div>';
@@ -1574,6 +1642,7 @@ function addComment(id){
   var inp = document.getElementById('cmtIn-' + id);
   var text = inp ? inp.value.trim() : '';
   if(!text){ toast('Write your comment first 💬'); return; }
+  if(!mvxTextOk(text, 'comment')) return;
   if(!p.comments) p.comments = [];
   p.comments.push({ by: S.name || 'Friend', text: text, ts: Date.now() });
   notifyPostEngagement(p, 'comment', S.name || 'Friend', text);
@@ -1586,10 +1655,10 @@ function seedDemo(){
   if(S.demoSeeded) return;
   var now = Date.now();
   var demos = [
-    { text: 'Welcome to Metavexy Social ∞ This is a demo post from the Metavexy Team. Tap Like, add a comment, or write your own post above — everything saves on your phone.', likes: 12, ago: 86400e3 },
+    { text: 'Welcome to Metavexy Social ∞ This is a demo post from the Metavexy Team. Tap Like, add a comment, or write your own post above — with Metavexy Online, your posts reach everyone 🌐', likes: 12, ago: 86400e3 },
     { text: '🎮 Arcade tip: all 500 games pay ★ Stars. Win = +25 ★. Spend Stars in the Vault on crowns and luxury looks — buying never resets your character.', likes: 7, ago: 2*86400e3 },
     { text: '🤖 Meet the Metavexy Assistant: tap the blue Chat bubble at the top and ask it anything — math, jokes, game tips. Unlimited chat, free forever.', likes: 18, ago: 3*3600e3 },
-    { text: '🛡️ Safety first: real people only in Metavexy. The Assistant is a helper bot, demo posts are labeled, and your stuff stays on your phone.', likes: 4, ago: 5*3600e3 }
+    { text: '🛡️ Safety first: real people only in Metavexy Online, and only add people you know in real life. The Assistant is a helper bot, demo posts are labeled, and your photos and Stars stay on your phone.', likes: 4, ago: 5*3600e3 }
   ];
   demos.forEach(function(d){
     S.posts.push({ id: uid(), text: d.text, photo: '', ts: now - d.ago, author: 'Metavexy Team', demo: true, likes: d.likes, liked: false, comments: [] });
@@ -1655,19 +1724,30 @@ function renderFeed(){
   if(!feed) return;
   var q = (feedQuery || '').trim().toLowerCase();
   var visible = S.posts.filter(function(p){ return (S.hidden||[]).indexOf(p.id) === -1; });
+  var online = (S.onlinePosts || []).filter(function(p){ return mvxPostVisible(p); });
   if(q){
-    var list = visible.slice().sort(function(a,b){ return b.ts - a.ts; }).filter(function(p){ return ((p.text || '') + ' ' + (p.author || S.name || '')).toLowerCase().indexOf(q) !== -1; });
+    var list = visible.filter(function(p){ return !p.onlineId; }).sort(function(a,b){ return b.ts - a.ts; }).filter(function(p){ return ((p.text || '') + ' ' + (p.author || S.name || '')).toLowerCase().indexOf(q) !== -1; });
+    var olist = online.filter(function(p){ return ((p.text || '') + ' ' + (p.authorName || '') + ' @' + p.author).toLowerCase().indexOf(q) !== -1; }).sort(function(a,b){ return b.ts - a.ts; });
+    var merged = [];
+    olist.forEach(function(p){ merged.push({ ts: p.ts, html: onlinePostCard(p) }); });
+    list.forEach(function(p){ merged.push({ ts: p.ts, html: postCard(p, 'post') }); });
+    merged.sort(function(a,b){ return b.ts - a.ts; });
     feedExtras = [];
-    feed.innerHTML = list.length ? list.map(function(p){ return postCard(p, 'post'); }).join('') : '<div class="card empty"><div class="big">🪐</div><div style="font-weight:800;">No posts match your search</div><p class="small">Try a different word.</p></div>';
+    feed.innerHTML = merged.length ? merged.map(function(m){ return m.html; }).join('') : '<div class="card empty"><div class="big">🪐</div><div style="font-weight:800;">No posts match your search</div><p class="small">Try a different word.</p></div>';
     return;
   }
-  var own = visible.filter(function(p){ return !p.demo; }).sort(function(a,b){ return b.ts - a.ts; });
+  var own = visible.filter(function(p){ return !p.demo && !p.onlineId; });
   var demos = visible.filter(function(p){ return p.demo; }).sort(function(a,b){ return b.ts - a.ts; });
+  var real = [];
+  online.forEach(function(p){ real.push({ ts: p.ts, html: onlinePostCard(p) }); });
+  own.forEach(function(p){ real.push({ ts: p.ts, html: postCard(p, 'post') }); });
+  real.sort(function(a,b){ return b.ts - a.ts; });
   feedExtras = []; feedPoolOrder = []; feedPoolPos = 0;
-  if(!own.length && !demos.length){
-    feed.innerHTML = '<div class="card empty"><div class="big">🪐</div><div style="font-weight:800;">Your feed is shining and empty</div><p class="small">Post your first photo or thought above. It saves on your phone right away.</p></div>';
+  if(!real.length && !demos.length){
+    feed.innerHTML = '<div class="card empty"><div class="big">🪐</div><div style="font-weight:800;">Your feed is shining and empty</div><p class="small">Post your first photo or thought above. With Metavexy Online, it reaches everyone 🌐</p></div>';
   } else {
-    feed.innerHTML = own.map(function(p){ return postCard(p, 'post'); }).join('') + demos.map(function(p){ return postCard(p, 'post'); }).join('');
+    feed.innerHTML = real.map(function(m){ return m.html; }).join('') + demos.map(function(p){ return postCard(p, 'post'); }).join('');
+    if(mvxConfigured() && (S.onlinePosts || []).length >= 50) feed.innerHTML += '<div style="text-align:center;margin:10px 0;"><button class="onlbtn" onclick="mvxLoadOlder()">⬇️ Load older posts</button></div>';
   }
   feedAppendBatch();
   setupEndless();
@@ -2243,7 +2323,7 @@ function botReply(raw){
   if(math) return math + ' ✅';
   if(/free today|plus free|holiday|what'?s free/.test(t)) return holidayAnswer();
   if(/\bsecret\b/.test(t)) return secretReply(typeof _curBotId!=='undefined'?_curBotId:null);
-  if(/are you (real|a person|human|alive)/.test(t) || /you real/.test(t)) return 'Honest answer: I am the Metavexy Assistant, a helper bot built into this app — not a real person. Real people chat in the chats below me, and those messages save on your phone until online setup is done.';
+  if(/are you (real|a person|human|alive)/.test(t) || /you real/.test(t)) return 'Honest answer: I am the Metavexy Assistant, a helper bot built into this app — not a real person. Real people chat in 🌐 Metavexy Online (People tab) — those messages travel between phones for real.';
   if(/who (made|created) you/.test(t)) return 'Jesse built Metavexy with Muse. I am the helper bot inside his app.';
   var _rawT = String(raw || '').trim();
   if(_rawT && /^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+$/u.test(_rawT)){
@@ -2270,8 +2350,12 @@ function botReply(raw){
   if(/how (do i|to) (win|get|earn) (stars|coins)/.test(t) || /win stars|earn stars/.test(t)) return 'Win Stars in the 🎮 Luxury Arcade: winning a game pays +25 ★, finishing pays +5 ★, and big scores pay more. Open the 🎁 Daily Chest once a day for +100 ★. Hit 0 and you get a free +50 refill.';
   if(/vault|buy|shop|spend/.test(t)) return 'The 🏦 Vault is in the Games tab. Spend ★ Stars on crowns, hats, and frames. Buying adds the item — your character and profile never reset. Stars are game points, never real money.';
   if(/character|outfit|dress|look/.test(t)) return 'Your character lives on your Profile: tap 👤 Profile at the bottom right, then the big 🧍 My Character card. Pick your star, outfit, and accessories there — Vault crowns and hats show up after you buy them.';
-  if(/post|photo|feed|orbit/.test(t)) return 'On the Orbit tab, tap "What\'s on your mind?", write something or add a photo, then tap Post ★. Use the search box at the top to find posts. Likes and comments save on your phone.';
-  if(/chat|message|text/.test(t)) return 'This chat with me is unlimited and free forever. Chats with real people are below me on the Chat tab — they save on your phone, and Copy sends them for real in your chat apps until online setup is done with a grown-up.';
+  if(/online|firebase|post office|set ?up/.test(t)) return mvxBotOnlineHelp();
+  if(/public|everyone (see|can see)|see my post|other people/.test(t)) return 'With 🌐 Metavexy Online on, tap Post and your words go public for everyone — you will see "Posted for everyone ✓" on your post. Posts that say "Saved on your phone" are only on your phone. Photo posts stay on your phone in V12.';
+  if(/block|report|ban|bully|mean to me|bother/.test(t)) return 'Safety tools are built in 🛡️ Tap ⋯ on any online post to 🚫 Block or 🚩 Report. Blocking hides that person everywhere for you. Reports go to the Metavexy owner, who can delete posts and ban usernames. If anyone bothers you, block them and tell a grown-up you trust.';
+  if(/follow|find.*(people|friend)|add.*friend|username/.test(t)) return 'Tap 👥 People and type a friend\'s EXACT username — there is no public list, on purpose. ⭐ Follow them and their posts get a Friend badge. 🛡️ Only add people you know in real life.';
+  if(/post|photo|feed|orbit/.test(t)) return 'On the Home tab, tap "What\'s on your mind?", write something, then tap Post ★. With 🌐 Metavexy Online, word posts go public for everyone; photo posts stay on your phone in V12. Likes and comments on online posts sync for real.';
+  if(/chat|message|text/.test(t)) return 'This chat with me is unlimited and free forever. For real people, tap 👥 People → find their exact username → 💬 Message. Online chats travel between phones: Sent ✓ means the post office accepted it, Seen 👀 means their Metavexy showed it.';
   if(/break reminder|eye break|rest (my )?eyes|take a break|20-20-20/.test(t)) return 'Metavexy reminds you to rest your eyes every ' + S.breakInterval + ' minutes while the app is open: "Hey ' + breakFirstName() + ', you have been on Metavexy for 30 minutes. Take a break to rest your eyes!" Taking a break earns +5 ★ (up to 3 a day). Change it in 👤 Profile → ⏰ Break reminders — or tap Test reminder to see it now.';
   if(/notification sound|ring|ringer/.test(t)) return 'Every new 🔔 notification rings 5 times — ring, ring, ring, ring, ring! Change it in 👤 Profile → 🔔 Notification sound: turn it off, pick 1, 3, or 5 rings, or tap 🔊 Test ring to hear it. Rings play while Metavexy is open.';
   if(/hack/.test(t) && /grandma|grandpa|senior|golden|66|older|retire/.test(t)) return 'For Grandma and Grandpa, tap 🎬 Videos → 💡 Life Hacks → 👑 66–100: Big-Text Phone Setup, Pill Organizer Morning Routine, and Night-Light Hallway Path. Finish one for +10 ★ Stars!';
@@ -2288,7 +2372,7 @@ function botReply(raw){
   if(/travel|beach|train|trip/.test(t)) return 'Tap 🎬 Videos, then the ✈️ Travel chip — Beach Day Trip, Mountain Train Ride, and City Lights Tour!';
   if(/video|watch|reel|movie/.test(t)) return 'Tap 🎬 Videos on the Home screen — every category works offline: Funny (with a 😂 laugh meter), Life Hacks, Helpful, Christian, Cars, Gaming, Music, Food, Animals, Sports, Space & Science, Travel, and How Metavexy Was Made. Finish a built-in video for +10 ★ Stars, once per video per day. You can add your own videos too!';
   if(/game|play|arcade/.test(t)) return 'There are 500 games in the 🎮 Arcade (55 featured + themed editions) — tap Games, search or pick a category, and tap a game to play. Every game pays ★ Stars. Try Star Slots or Memory Match first!';
-  if(/sign in|log in|password|account/.test(t)) return 'Your account lives on this phone. Log In uses your email-or-phone + password. Forgot it? Tap "Forgot password?" on the sign-in screen to reset it right on the device. Never send your password to anyone.';
+  if(/sign in|log in|password|account/.test(t)) return 'You have two accounts: your phone account (lives on this phone — Log In with email-or-phone + password; "Forgot password?" resets it here) and your 🌐 Online account (username + password, made in Profile). Never send any password to anyone.';
   if(/your name|who are you/.test(t)) return 'I am the Metavexy Assistant 🤖 — Jesse\'s helper bot inside Metavexy. Not a real person, but always here and unlimited.';
   if(/thank/.test(t)) return _pick(THANKS_REPLIES, 'thanks');
   if(/bye|goodbye|see you|good ?night|gtg|gotta go/.test(t)){ var _hr = new Date().getHours(); if(_hr >= 21 || /good ?night/.test(t)) return 'Goodnight, ' + (S.name || 'Friend') + '! 🌙 Rest up — your Stars and posts are saved right here. See you tomorrow! ∞'; return _pick(BYE_REPLIES, 'bye'); }
@@ -2355,6 +2439,7 @@ function renderAll(){
   var ca=document.getElementById('compAvatar'); if(ca){ if(S.profilePic) ca.innerHTML='<img src="'+S.profilePic+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'; else ca.textContent=initial(S.name); }
   var tp=document.getElementById('tabPic'); if(tp){ if(S.profilePic) tp.innerHTML='<img src="'+S.profilePic+'" alt="" style="width:26px;height:26px;object-fit:cover;border-radius:50%;vertical-align:-6px">'; else tp.textContent='👤'; }
   renderBadges(); renderBotPreview(); renderAcct(); renderBots(); renderSmartCard();
+  try{ renderOnlineHome(); renderOnlineProfile(); renderOnlinePeople(); mvxComposerNote(); }catch(e){}
 
   var grid = document.getElementById('momentGrid');
   if(!moments.length){
@@ -4634,6 +4719,7 @@ function openChat(id){
   if(c){ c.lastSeen = Math.max(Date.now(), c.msgs.length ? c.msgs[c.msgs.length-1].ts : 0); save(); }
   renderChatView(); renderBadges();
   openSheet('chatSheet');
+  if(c && c.online) mvxFetchChat(c);
 }
 function renderChats(){
   var el = document.getElementById('chatList');
@@ -4671,6 +4757,7 @@ var editingId = 0;
 function editMsg(mid){
   var c = findChat(currentChat);
   if(!c) return;
+  if(c.online){ toast('Online messages cannot be edited.'); return; }
   for(var i=0;i<c.msgs.length;i++){
     if(c.msgs[i].id===mid){
       editingId = mid;
@@ -4684,6 +4771,7 @@ function editMsg(mid){
 function deleteMsg(mid){
   var c = findChat(currentChat);
   if(!c) return;
+  if(c.online){ mvxDeleteOnlineMsg(mid); return; }
   c.msgs = c.msgs.filter(function(m){ return m.id !== mid; });
   save(); renderChatView(); renderChats();
   toast('Message deleted');
@@ -4691,21 +4779,43 @@ function deleteMsg(mid){
 function renderChatView(){
   var c = findChat(currentChat);
   if(!c) return;
-  document.getElementById('chatTitle').textContent = c.name;
-  document.getElementById('chatAvatar').textContent = initial(c.name);
-  var st = document.getElementById('chatStatus'); if(st) st.textContent = S.onlineConnected ? 'Online' : 'Saved on this phone';
+  document.getElementById('chatTitle').textContent = c.online ? (c.name + ' · @' + c.peer) : c.name;
+  var av = document.getElementById('chatAvatar');
+  if(c.online){ var rec = onl().userCache[c.peer] || {}; av.textContent = rec.base || '🌟'; }
+  else av.textContent = initial(c.name);
+  var st = document.getElementById('chatStatus');
+  if(st) st.textContent = c.online ? ('🌐 Online chat' + (_mvxOnline ? '' : ' · offline — messages save and send later')) : 'Saved on this phone';
+  var photoBtn = document.querySelector('#chatSheet button[onclick*="chatPhotoIn"]');
+  var voiceBtn = document.querySelector('#chatSheet button[onclick*="startVoice"]');
+  if(photoBtn) photoBtn.style.display = c.online ? 'none' : '';
+  if(voiceBtn) voiceBtn.style.display = c.online ? 'none' : '';
   var ml = document.getElementById('msgList');
-  if(!c.msgs.length){ ml.innerHTML = '<div class="syscard">No messages yet — send the first one ★<br>Messages save on your phone. Copy sends them for real in your chat apps.</div>'; return; }
+  if(!c.msgs.length){
+    ml.innerHTML = c.online
+      ? '<div class="syscard">🌐 This is a real online chat with @' + esc(c.peer) + '.<br>Messages travel between your phones. Text only in V12 — photos stay on your phone.<br>🛡️ Only chat with people you know in real life.</div>'
+      : '<div class="syscard">No messages yet — send the first one ★<br>Messages save on your phone. Copy sends them for real in your chat apps.</div>';
+    return;
+  }
   var html = '', lastTs = 0;
+  if(c.online) html += '<div class="syscard">🌐 Online chat with @' + esc(c.peer) + ' · text only in V12 · 🛡️ Only chat with people you know in real life.</div>';
   c.msgs.forEach(function(m){
     if(!lastTs || (m.ts - lastTs) > 3600e3) html += '<div class="tdivider">' + fmtTime(m.ts) + '</div>';
     lastTs = m.ts;
     var inner = m.photo ? '<img class="chatimg" src="' + m.photo + '" alt="Photo">' : (m.audio ? '<audio controls src="' + m.audio + '"></audio>' : esc(m.text || ''));
     var react = m.react ? ' ' + m.react : '';
     if(m.from === 'them'){
-      html += '<div class="brow"><div class="bub them">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + react + '</span><button onclick="reactMsg(' + m.id + ')">' + (m.react || '♡') + '</button></div></div></div>';
+      if(c.online){
+        html += '<div class="brow"><div class="bub them">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + '</span><button onclick="deleteMsg(' + m.id + ')">🗑</button></div></div></div>';
+      } else {
+        html += '<div class="brow"><div class="bub them">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + react + '</span><button onclick="reactMsg(' + m.id + ')\">' + (m.react || '♡') + '</button></div></div></div>';
+      }
     } else {
-      html += '<div class="brow me"><div class="bub me">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + (m.edited ? ' · edited' : '') + ' · saved on phone' + react + '</span><button onclick="reactMsg(' + m.id + ')">' + (m.react || '♡') + '</button><button onclick="editMsg(' + m.id + ')">✎</button><button onclick="deleteMsg(' + m.id + ')">🗑</button></div></div></div>';
+      if(c.online){
+        var status = m.status === 'seen' ? ' · Seen 👀' : (m.status === 'sent' ? ' · Sent ✓' : ' · saved on your phone — will send');
+        html += '<div class="brow me"><div class="bub me">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + status + '</span><button onclick="deleteMsg(' + m.id + ')">🗑</button></div></div></div>';
+      } else {
+        html += '<div class="brow me"><div class="bub me">' + inner + '<div class="bmeta2"><span>' + fmtTime(m.ts) + (m.edited ? ' · edited' : '') + ' · saved on phone' + react + '</span><button onclick="reactMsg(' + m.id + ')\">' + (m.react || '♡') + '</button><button onclick="editMsg(' + m.id + ')">✎</button><button onclick="deleteMsg(' + m.id + ')">🗑</button></div></div></div>';
+      }
     }
   });
   ml.innerHTML = html;
@@ -4723,6 +4833,12 @@ function sendMsg(){
   var text = document.getElementById('msgIn').value.trim();
   if(!text){ toast('Type a message first'); return; }
   if(editingId){
+    if(c.online){
+      editingId = 0;
+      document.getElementById('sendBtn').textContent = 'Send ★';
+      toast('Online messages cannot be edited — delete and resend instead.');
+      return;
+    }
     for(var i=0;i<c.msgs.length;i++){
       if(c.msgs[i].id===editingId){ c.msgs[i].text = text; c.msgs[i].edited = true; break; }
     }
@@ -4734,6 +4850,16 @@ function sendMsg(){
     toast('Message edited ★');
     return;
   }
+  if(c.online){
+    if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner.'); return; }
+    if(onl().blocked[c.peer]){ toast('🚫 You blocked @' + c.peer + '.'); return; }
+    if(text.length > 1000){ toast('Online messages can be up to 1000 characters.'); return; }
+    if(!mvxTextOk(text, 'chat')) return;
+    if(Date.now() - (onl().lastMsgTs || 0) < 1000){ toast('⏳ One message a second — wait a tiny bit.'); return; }
+    var mi2 = document.getElementById('msgIn'); mi2.value = ''; mi2.focus();
+    mvxSendOnlineMsg(c, text);
+    return;
+  }
   c.msgs.push({ id: uid(), text: text, ts: Date.now(), react: '' });
   save();
   var mi = document.getElementById('msgIn'); mi.value = ''; mi.focus();
@@ -4743,6 +4869,7 @@ function sendMsg(){
 function reactMsg(mid){
   var c = findChat(currentChat);
   if(!c) return;
+  if(c.online) return;
   var order = ['', '❤️', '⭐', '😂'];
   for(var i=0;i<c.msgs.length;i++){
     if(c.msgs[i].id===mid){
@@ -5106,7 +5233,7 @@ function renderAcct(){ try{ renderAcctProfile(); renderAcctHome(); }catch(e){} }
 function renderAcctProfile(){
   var el=document.getElementById('acctProfileZone'); if(!el) return;
   el.innerHTML='<div class="card"><div style="font-weight:900;font-size:17px;">👤 Your Metavexy account</div>'
-    +'<p class="small">Your account is created right here in Metavexy and saved <b>only on your device</b> — no server, no uploads. Your name, posts, Stars, and character stay with you.</p>'
+    +'<p class="small">Your phone account is created right here in Metavexy and saved <b>only on your device</b>. Your Stars, photos, and character stay with you. 🌐 Metavexy Online (below) is the free add-on that lets your posts reach everyone.</p>'
     +'<p class="small">Created by Jesse Gillespie · Global Console Group 👑</p></div>';
 }
 function renderAcctHome(){
@@ -5290,6 +5417,1152 @@ function speakText(text){
   _speaking=true;
   window.speechSynthesis.speak(u);
   toast('🔊 Reading aloud — tap 🔊 again to stop');
+}
+
+/* ================= METAVEXY ONLINE (V12) =================
+   Real shared posts, likes, comments, follows, and chats between phones.
+   Transport: Firebase Realtime Database REST (plain fetch, no SDK).
+   No config = phone-only mode (exactly like V11) + setup card.
+   Safety: exact-username find only (no directory), bad-word + private-info
+   filters, block, report, owner moderation, rate limits, text-only posts. */
+
+/* >>> PARENT: after Jesse + a grown-up create the Firebase project, paste
+   Jesse's firebaseConfig object here (replacing null) and republish.
+   Visitors then need zero setup — they just make a free account. <<< */
+var MVX_DEFAULT_CONFIG = null;
+
+var _mvxOnline = false;      /* last server round-trip succeeded */
+var _mvxBanned = false;      /* server says my account is banned */
+var _mvxOwner = false;       /* owner tools unlocked this session */
+var _mvxOwnerUser = '';      /* cached server owner username ('' = unknown/none) */
+var _mvxPollTimer = null;
+var _mvxChatTimer = null;
+var _mvxPolling = false;
+var _mvxFeedSig = '';
+var _mvxSeeded = false;      /* legacy flag, kept for compatibility */
+var _mvxOlderKey = '';       /* oldest loaded post key for paging */
+
+function onl(){
+  if(!S.online || typeof S.online !== 'object') S.online = { cfg:null, user:'', passHash:'', name:'', following:{}, followers:{}, blocked:{}, seenNotifs:{}, ownerCodeHash:'', ownerUser:'', lastPostTs:0, lastCmtTs:0, lastMsgTs:0, lastSync:0, userCache:{} };
+  var o = S.online;
+  if(!o.following) o.following = {};
+  if(!o.followers) o.followers = {};
+  if(!o.blocked) o.blocked = {};
+  if(!o.seenNotifs) o.seenNotifs = {};
+  if(!o.userCache) o.userCache = {};
+  if(!Array.isArray(S.onlinePosts)) S.onlinePosts = [];
+  return o;
+}
+function mvxCfg(){ var o = onl(); return o.cfg || MVX_DEFAULT_CONFIG; }
+function mvxConfigured(){ var c = mvxCfg(); return !!(c && c.databaseURL); }
+function mvxMe(){ return onl().user || ''; }
+function mvxSignedIn(){ return !!mvxMe(); }
+function mvxDomId(sid){ return 'onl_' + String(sid).replace(/[^A-Za-z0-9]/g, '_'); }
+function mvxPairKey(a, b){ return [a, b].sort().join('__'); }
+function mvxAvatarHtml(base, outfit, acc, size){
+  var st = size ? ' style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.44) + 'px;"' : '';
+  return '<div class="avatar outfit-' + esc(outfit || 'gold') + '"' + st + '>' + esc(base || '🌟') + (acc ? '<span class="acc">' + esc(acc) + '</span>' : '') + '</div>';
+}
+function mvxMyChar(){ return { base: (S.char && S.char.base) || '🌟', outfit: (S.char && S.char.outfit) || 'gold', acc: (S.char && S.char.acc) || '' }; }
+
+/* ---- SHA-256 (pure JS, works on every screen) ---- */
+function sha256hex(ascii){
+  ascii = unescape(encodeURIComponent(String(ascii)));
+  function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+  var maxWord = Math.pow(2, 32), i, j, result = '';
+  var words = [], asciiBitLength = ascii.length * 8;
+  var hash = sha256hex.h = sha256hex.h || [], k = sha256hex.k = sha256hex.k || [];
+  var primeCounter = k.length, isComposite = {};
+  for(var candidate = 2; primeCounter < 64; candidate++){
+    if(!isComposite[candidate]){
+      for(i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while(ascii.length % 64 - 56) ascii += '\x00';
+  for(i = 0; i < ascii.length; i++){
+    j = ascii.charCodeAt(i);
+    if(j >> 8) return sha256hex(unescape(encodeURIComponent(ascii)));
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = ((asciiBitLength / maxWord) | 0);
+  words[words.length] = asciiBitLength;
+  for(j = 0; j < words.length;){
+    var w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0, 8);
+    for(i = 0; i < 64; i++){
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (w[i - 16]
+          + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+          + w[i - 7]
+          + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+      var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for(i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for(i = 0; i < 8; i++){
+    for(j = 3; j + 1; j--){
+      var b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+function mvxHashPass(user, pass){ return sha256hex('mvx$' + user + '$' + pass); }
+
+/* ---- Config ---- */
+function mvxParseConfig(text){
+  if(!text) return null;
+  var t = String(text).trim();
+  var cfg = null;
+  try{ cfg = JSON.parse(t); }catch(e){ cfg = null; }
+  if(!cfg || typeof cfg !== 'object'){
+    cfg = {};
+    var m;
+    m = t.match(/databaseURL["']?\s*[:=]\s*["']([^"']+)["']/); if(m) cfg.databaseURL = m[1];
+    m = t.match(/projectId["']?\s*[:=]\s*["']([^"']+)["']/); if(m) cfg.projectId = m[1];
+    m = t.match(/apiKey["']?\s*[:=]\s*["']([^"']+)["']/); if(m) cfg.apiKey = m[1];
+    m = t.match(/authDomain["']?\s*[:=]\s*["']([^"']+)["']/); if(m) cfg.authDomain = m[1];
+    m = t.match(/appId["']?\s*[:=]\s*["']([^"']+)["']/); if(m) cfg.appId = m[1];
+  }
+  if(!cfg.databaseURL && cfg.projectId) cfg.databaseURL = 'https://' + cfg.projectId + '-default-rtdb.firebaseio.com';
+  if(!cfg.databaseURL) return null;
+  cfg.databaseURL = String(cfg.databaseURL).replace(/\/+$/, '');
+  var okUrl = /^https:\/\//.test(cfg.databaseURL) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(cfg.databaseURL);
+  if(!okUrl) return null;
+  return cfg;
+}
+function mvxSaveConfig(){
+  var ta = document.getElementById('onlCfgText');
+  var err = document.getElementById('onlCfgErr');
+  var cfg = mvxParseConfig(ta ? ta.value : '');
+  if(!cfg){ if(err) err.textContent = 'That does not look like a firebaseConfig yet. Copy the whole code block from Firebase and paste it here.'; return; }
+  if(err) err.textContent = 'Testing the connection…';
+  mvxReqWith(cfg, 'meta', 'GET').then(function(){
+    onl().cfg = cfg; save();
+    if(err) err.textContent = '';
+    closeSheet('onlineSetupSheet');
+    toast('🌐 Connected! Now make your free Online account in Profile.');
+    renderOnlineHome(); renderOnlineProfile(); renderOnlinePeople(); mvxComposerNote();
+    mvxPoll(true);
+    goTab('profile');
+  }).catch(function(e){
+    if(err) err.textContent = (e && (e.status === 401 || e.status === 403))
+      ? 'The post office said no. Check step 3 in the guide: Realtime Database must be created in test mode.'
+      : 'Could not reach that address. Check your internet and that you copied the whole config code.';
+  });
+}
+function mvxDisconnect(){
+  if(!confirm('Disconnect Metavexy Online on this phone? Your online posts stay on the post office, but this phone goes back to phone-only mode.')) return;
+  var o = onl();
+  o.cfg = null; o.user = ''; o.passHash = ''; o.name = '';
+  S.onlinePosts = [];
+  (S.chats || []).forEach(function(c){ if(c.online){ c.online = false; c.name = c.name + ' (saved)'; } });
+  _mvxOwner = false; _mvxBanned = false; _mvxOnline = false; S.onlineConnected = false;
+  save(); renderAll();
+  toast('Disconnected. Metavexy is phone-only on this phone again.');
+}
+
+/* ---- REST transport ---- */
+function mvxReqWith(cfg, path, method, body){
+  var url = cfg.databaseURL + '/' + path + '.json';
+  var opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
+  if(body !== undefined && body !== null) opts.body = JSON.stringify(body);
+  var ctrl = null;
+  try{ if(typeof AbortController !== 'undefined'){ ctrl = new AbortController(); opts.signal = ctrl.signal; setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 9000); } }catch(e){}
+  return fetch(url, opts).then(function(r){
+    if(!r.ok){ var err = new Error('HTTP ' + r.status); err.status = r.status; throw err; }
+    return r.text().then(function(t){ try{ return t ? JSON.parse(t) : null; }catch(e){ return null; } });
+  });
+}
+function mvxReq(path, method, body){
+  var cfg = mvxCfg();
+  if(!cfg) return Promise.reject(new Error('not configured'));
+  return mvxReqWith(cfg, path, method, body);
+}
+function mvxGet(p){ return mvxReq(p, 'GET'); }
+function mvxPut(p, v){ return mvxReq(p, 'PUT', v); }
+function mvxPost(p, v){ return mvxReq(p, 'POST', v); }
+function mvxPatch(p, v){ return mvxReq(p, 'PATCH', v); }
+function mvxDel(p){ return mvxReq(p, 'DELETE'); }
+
+/* ---- Safety filters ---- */
+var MVX_BAD_WORDS = ['fuck','fucking','fucker','motherfucker','shit','shitty','bullshit','bitch','bitches','bastard','asshole','dick','dickhead','pussy','cock','cunt','whore','slut','nigger','nigga','faggot','fag','retard','retarded','porn','porno','horny','penis','vagina','boobs','tits','damn','goddamn','piss','pissed','wanker','twat','prick','douche','jackass','dumbass','kys'];
+var MVX_BAD_STRONG = ['fuck','shit','bitch','nigger','nigga','faggot','cunt','motherfucker','porn','pussy','whore','slut'];
+var MVX_BAD_PHRASES = ['kill yourself','kill urself','go die','i will kill','i want to kill','send nudes','send pics of you','where do you live','what school do you go'];
+function mvxNormText(text){
+  var t = String(text || '').toLowerCase();
+  t = t.replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/@/g, 'a').replace(/\$/g, 's').replace(/!/g, 'i');
+  return t;
+}
+function mvxBadWord(text){
+  var t = mvxNormText(text);
+  var spaced = ' ' + t.replace(/[^a-z]+/g, ' ') + ' ';
+  for(var i = 0; i < MVX_BAD_PHRASES.length; i++){ if(spaced.indexOf(' ' + MVX_BAD_PHRASES[i] + ' ') >= 0 || t.indexOf(MVX_BAD_PHRASES[i]) >= 0) return MVX_BAD_PHRASES[i]; }
+  var words = spaced.trim().split(/\s+/);
+  for(var j = 0; j < words.length; j++){ if(MVX_BAD_WORDS.indexOf(words[j]) >= 0) return words[j]; }
+  var joined = t.replace(/[^a-z]+/g, '');
+  for(var k = 0; k < MVX_BAD_STRONG.length; k++){ if(joined.indexOf(MVX_BAD_STRONG[k]) >= 0) return MVX_BAD_STRONG[k]; }
+  return '';
+}
+function mvxPiiHit(text){
+  var t = String(text || '');
+  if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) return 'email';
+  var digits = t.replace(/\D/g, '');
+  if(digits.length >= 10 && /(\d[\s.-]?){9,}\d/.test(t)) return 'phone';
+  if(/\b(my address is|i live at|my house is at|my school is)\b/i.test(t)) return 'address';
+  return '';
+}
+function mvxTextOk(text, what){
+  var bad = mvxBadWord(text);
+  if(bad){ toast('🛡️ That word is not allowed on Metavexy. Try saying it a kinder way 💙'); return false; }
+  var pii = mvxPiiHit(text);
+  if(pii){ toast('🛡️ Keep private info private — never post phone numbers, emails, addresses, or your school.'); return false; }
+  return true;
+}
+
+/* ---- Accounts ---- */
+function mvxValidUser(u){ return /^[a-z0-9_]{3,20}$/.test(u); }
+function mvxAgeOk(){
+  if(!S.account || !S.account.birthday) return false;
+  try{ return calcAge(S.account.birthday) >= 13; }catch(e){ return false; }
+}
+function mvxCreateAccount(){
+  var err = document.getElementById('onlAcctErr');
+  function fail(msg){ if(err) err.textContent = msg; }
+  if(!mvxConfigured()){ fail('Connect Metavexy Online first (setup above).'); return; }
+  if(!mvxAgeOk()){ fail('💛 Online accounts are for ages 13 and up. Finish your Metavexy account with your real birthday first.'); return; }
+  var u = (document.getElementById('onlNewUser').value || '').trim().toLowerCase();
+  var name = (document.getElementById('onlNewName').value || '').trim() || S.name || 'Friend';
+  var p1 = document.getElementById('onlNewPass').value || '';
+  var p2 = document.getElementById('onlNewPass2').value || '';
+  if(!mvxValidUser(u)){ fail('Usernames are 3–20 letters, numbers, or _ — like metavex1. No spaces.'); return; }
+  if(mvxBadWord(u) || mvxBadWord(name)){ fail('🛡️ That name has a word that is not allowed. Pick a kinder one.'); return; }
+  if(name.length > 30){ fail('Display names can be up to 30 characters.'); return; }
+  if(p1.length < 6){ fail('Passwords need at least 6 characters.'); return; }
+  if(p1 !== p2){ fail('The two passwords do not match. Try again.'); return; }
+  fail('Claiming your username…');
+  mvxGet('users/' + u).then(function(existing){
+    if(existing){ fail('That username is taken. Try another one — add a number or your favorite word.'); return null; }
+    var ch = mvxMyChar();
+    var rec = { name: name, passHash: mvxHashPass(u, p1), base: ch.base, outfit: ch.outfit, acc: ch.acc, joined: Date.now(), owner: false };
+    return mvxPut('users/' + u, rec).then(function(){
+      return mvxGet('users/' + u).then(function(check){
+        if(!check || check.passHash !== rec.passHash){ fail('Someone claimed that username at the same moment. Try another one.'); return; }
+        var o = onl(); o.user = u; o.passHash = rec.passHash; o.name = name; o.userCache[u] = { name: name, base: ch.base, outfit: ch.outfit, acc: ch.acc };
+        save();
+        toast('🌐 Welcome to Metavexy Online, @' + u + '!');
+        renderOnlineProfile(); renderOnlinePeople(); renderOnlineHome(); mvxComposerNote();
+        mvxPoll(true);
+      });
+    });
+  }).catch(function(){ fail('📴 Could not reach the post office. Check your internet and try again.'); });
+}
+function mvxSignIn(){
+  var err = document.getElementById('onlSignErr');
+  function fail(msg){ if(err) err.textContent = msg; }
+  var u = (document.getElementById('onlSignUser').value || '').trim().toLowerCase();
+  var p = document.getElementById('onlSignPass').value || '';
+  if(!mvxValidUser(u)){ fail('Type your username (3–20 letters, numbers, or _).'); return; }
+  fail('Signing in…');
+  mvxGet('users/' + u).then(function(rec){
+    if(!rec){ fail('No account with that username yet. Check the spelling, or create one above.'); return null; }
+    if(rec.passHash !== mvxHashPass(u, p)){ fail('That password does not match. Try again — passwords are case-sensitive.'); return null; }
+    return mvxGet('banned/' + u).then(function(banned){
+      if(banned){ fail('🛡️ This account was paused by the Metavexy owner. If you think that is a mistake, tell a grown-up.'); return; }
+      var o = onl(); o.user = u; o.passHash = rec.passHash; o.name = rec.name || u;
+      o.userCache[u] = { name: rec.name || u, base: rec.base || '🌟', outfit: rec.outfit || 'gold', acc: rec.acc || '' };
+      save();
+      toast('🌐 Welcome back, @' + u + '!');
+      renderOnlineProfile(); renderOnlinePeople(); renderOnlineHome(); mvxComposerNote();
+      mvxPoll(true);
+    });
+  }).catch(function(){ fail('📴 Could not reach the post office. Check your internet and try again.'); });
+}
+function mvxSignOut(){
+  var o = onl(); o.user = ''; o.passHash = ''; o.name = '';
+  _mvxOwner = false; _mvxBanned = false;
+  save(); renderAll();
+  toast('Signed out of Metavexy Online. Your phone posts are still here.');
+}
+function mvxSyncProfile(){
+  var me = mvxMe(); if(!me) return;
+  var ch = mvxMyChar();
+  var name = (S.name || 'Friend').slice(0, 30);
+  mvxPatch('users/' + me, { name: name, base: ch.base, outfit: ch.outfit, acc: ch.acc }).then(function(){
+    var o = onl(); o.name = name; o.userCache[me] = { name: name, base: ch.base, outfit: ch.outfit, acc: ch.acc };
+    save(); toast('🌐 Your Online name and character are updated.');
+    renderOnlineProfile();
+  }).catch(function(){ toast('📴 Could not update right now. Try again when you are online.'); });
+}
+
+/* ---- Feed ---- */
+function mvxNormPost(id, raw){
+  if(!raw || typeof raw !== 'object') return null;
+  var likes = (raw.likes && typeof raw.likes === 'object') ? raw.likes : {};
+  var cmts = [];
+  if(raw.comments && typeof raw.comments === 'object'){
+    Object.keys(raw.comments).forEach(function(cid){
+      var c = raw.comments[cid];
+      if(c && typeof c === 'object') cmts.push({ cid: cid, by: String(c.by || ''), byName: String(c.byName || c.by || 'Friend'), text: String(c.text || ''), ts: +c.ts || 0 });
+    });
+    cmts.sort(function(a, b){ return a.ts - b.ts; });
+  }
+  return { sid: id, author: String(raw.author || ''), authorName: String(raw.authorName || raw.author || 'Friend'), base: String(raw.base || '🌟'), outfit: String(raw.outfit || 'gold'), acc: String(raw.acc || ''), text: String(raw.text || ''), ts: +raw.ts || 0, likes: likes, comments: cmts };
+}
+function mvxPostVisible(p){
+  if(!p || !p.author) return false;
+  if(onl().blocked[p.author]) return false;
+  if((S.hidden || []).indexOf('onl:' + p.sid) >= 0) return false;
+  return true;
+}
+function mvxFetchPosts(older){
+  var path = 'posts?limitToLast=50';
+  if(older && _mvxOlderKey) path = 'posts?endAt=' + encodeURIComponent(JSON.stringify(_mvxOlderKey)) + '&limitToLast=51';
+  return mvxReq(path, 'GET').then(function(data){
+    var fresh = [];
+    if(data && typeof data === 'object'){
+      Object.keys(data).forEach(function(id){ var p = mvxNormPost(id, data[id]); if(p) fresh.push(p); });
+    }
+    fresh.sort(function(a, b){ return b.ts - a.ts; });
+    if(older){
+      var have = {};
+      S.onlinePosts.forEach(function(p){ have[p.sid] = p; });
+      fresh.forEach(function(p){ have[p.sid] = p; });
+      S.onlinePosts = Object.keys(have).map(function(k){ return have[k]; }).sort(function(a, b){ return b.ts - a.ts; });
+    } else {
+      var keep = {};
+      S.onlinePosts.forEach(function(p){ keep[p.sid] = p; });
+      fresh.forEach(function(p){ keep[p.sid] = p; });
+      var newest = fresh.length ? fresh[0].ts : 0;
+      S.onlinePosts = Object.keys(keep).map(function(k){ return keep[k]; })
+        .filter(function(p){ return fresh.some(function(f){ return f.sid === p.sid; }) || p.ts < newest || !newest; })
+        .sort(function(a, b){ return b.ts - a.ts; });
+    }
+    if(S.onlinePosts.length > 150) S.onlinePosts = S.onlinePosts.slice(0, 150);
+    if(S.onlinePosts.length) _mvxOlderKey = S.onlinePosts[S.onlinePosts.length - 1].sid;
+    save();
+    return fresh;
+  });
+}
+function mvxLoadOlder(){
+  mvxFetchPosts(true).then(function(){ _mvxFeedSig = ''; mvxRerenderFeed(); }).catch(function(){ toast('📴 Could not load older posts.'); });
+}
+function mvxFeedSignature(){
+  var parts = [];
+  (S.onlinePosts || []).forEach(function(p){ if(mvxPostVisible(p)) parts.push(p.sid + ':' + Object.keys(p.likes).length + ':' + p.comments.length + ':' + (p.likes[mvxMe()] ? 1 : 0)); });
+  parts.push('me:' + mvxMe() + ':' + (_mvxBanned ? 1 : 0) + ':' + (_mvxOwner ? 1 : 0) + ':' + _mvxOwnerUser);
+  parts.push('blk:' + Object.keys(onl().blocked).sort().join(','));
+  parts.push('fol:' + Object.keys(onl().following).sort().join(','));
+  return parts.join('|');
+}
+function mvxRerenderFeed(){
+  var sig = mvxFeedSignature();
+  if(sig === _mvxFeedSig) return;
+  _mvxFeedSig = sig;
+  var openBoxes = [], drafts = {};
+  document.querySelectorAll('#orbitFeed .cmtbox.on').forEach(function(b){ openBoxes.push(b.id); });
+  document.querySelectorAll('#orbitFeed input[id^="cmtIn-"]').forEach(function(inp){ if(inp.value) drafts[inp.id] = inp.value; });
+  renderFeed();
+  openBoxes.forEach(function(id){ var b = document.getElementById(id); if(b) b.classList.add('on'); });
+  Object.keys(drafts).forEach(function(id){ var inp = document.getElementById(id); if(inp) inp.value = drafts[id]; });
+}
+function mvxRefreshOnlineCard(sid){
+  var p = null;
+  (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  var el = document.querySelector('#orbitFeed .card[data-osid="' + sid + '"]');
+  if(!el || !p) return;
+  var wasOpen = el.querySelector('.cmtbox') && el.querySelector('.cmtbox').classList.contains('on');
+  var tmp = document.createElement('div'); tmp.innerHTML = onlinePostCard(p);
+  var node = tmp.firstChild;
+  el.replaceWith(node);
+  if(wasOpen){ var b = node.querySelector('.cmtbox'); if(b) b.classList.add('on'); }
+  _mvxFeedSig = mvxFeedSignature();
+}
+function mvxPublishPost(p){
+  var me = mvxMe(); var ch = mvxMyChar();
+  var rec = { author: me, authorName: (onl().name || S.name || 'Friend').slice(0, 30), base: ch.base, outfit: ch.outfit, acc: ch.acc, text: p.text, ts: p.ts };
+  return mvxPost('posts', rec).then(function(res){
+    var key = res && res.name;
+    if(!key) return false;
+    p.onlineId = key;
+    onl().lastPostTs = Date.now();
+    var norm = mvxNormPost(key, rec);
+    S.onlinePosts.unshift(norm);
+    S.onlinePosts.sort(function(a, b){ return b.ts - a.ts; });
+    save();
+    _mvxFeedSig = ''; mvxRerenderFeed();
+    return true;
+  }).catch(function(){ return false; });
+}
+function mvxPublishLocal(id){
+  var p = findPost(id); if(!p || p.demo) return;
+  if(p.photo){ toast('📷 Photo posts stay on your phone in V12 — post words to go public.'); return; }
+  if(!mvxConfigured()){ openSheet('onlineSetupSheet'); return; }
+  if(!mvxSignedIn()){ toast('Make your free Online account in Profile first 🌐'); goTab('profile'); return; }
+  if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner.'); return; }
+  if(Date.now() - (onl().lastPostTs || 0) < 10000){ toast('⏳ One post every 10 seconds — wait a tiny bit and tap again.'); return; }
+  if(!mvxTextOk(p.text, 'post')) return;
+  mvxPublishPost(p).then(function(ok){ toast(ok ? '🌐 Posted for everyone ✓' : '📴 No connection — still saved on your phone.'); if(ok) renderFeed(); });
+}
+function mvxNeedAccount(what){
+  toast('🌐 Make your free Online account in Profile to ' + what + '.');
+  goTab('profile');
+}
+function mvxLike(sid){
+  if(!mvxSignedIn()){ mvxNeedAccount('like posts'); return; }
+  if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner.'); return; }
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  var me = mvxMe(); var liked = !!p.likes[me];
+  if(liked) delete p.likes[me]; else p.likes[me] = true;
+  mvxRefreshOnlineCard(sid);
+  var req = liked ? mvxDel('posts/' + sid + '/likes/' + me) : mvxPut('posts/' + sid + '/likes/' + me, true);
+  req.then(function(){ save(); }).catch(function(){
+    if(liked) p.likes[me] = true; else delete p.likes[me];
+    mvxRefreshOnlineCard(sid);
+    toast('📴 No connection — your like did not go through.');
+  });
+}
+function mvxToggleCmt(sid){
+  var b = document.getElementById('cmt-' + mvxDomId(sid));
+  if(b) b.classList.toggle('on');
+}
+function mvxToggleMenu(sid){
+  var m = document.getElementById('pmenu-' + mvxDomId(sid));
+  if(m) m.style.display = (m.style.display === 'none' || !m.style.display) ? 'flex' : 'none';
+}
+function mvxAddComment(sid){
+  if(!mvxSignedIn()){ mvxNeedAccount('comment'); return; }
+  if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner.'); return; }
+  var inp = document.getElementById('cmtIn-' + mvxDomId(sid));
+  var text = inp ? inp.value.trim() : '';
+  if(!text){ toast('Write a comment first'); return; }
+  if(!mvxTextOk(text, 'comment')) return;
+  if(Date.now() - (onl().lastCmtTs || 0) < 3000){ toast('⏳ One comment every 3 seconds — wait a tiny bit.'); return; }
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  var me = mvxMe();
+  var rec = { by: me, byName: (onl().name || S.name || 'Friend').slice(0, 30), text: text.slice(0, 300), ts: Date.now() };
+  onl().lastCmtTs = Date.now();
+  mvxPost('posts/' + sid + '/comments', rec).then(function(res){
+    rec.cid = (res && res.name) || ('tmp' + Date.now());
+    p.comments.push(rec);
+    if(inp) inp.value = '';
+    save(); mvxRefreshOnlineCard(sid);
+    var b = document.getElementById('cmt-' + mvxDomId(sid)); if(b) b.classList.add('on');
+  }).catch(function(){ toast('📴 No connection — your comment did not go through.'); });
+}
+function mvxDeleteOnlinePost(sid){
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  if(p.author !== mvxMe() && !_mvxOwner){ toast('Only the poster or the owner can delete this.'); return; }
+  if(!confirm('Delete this post for everyone?')) return;
+  mvxDel('posts/' + sid).then(function(){
+    S.onlinePosts = S.onlinePosts.filter(function(x){ return x.sid !== sid; });
+    S.posts = S.posts.filter(function(x){ return x.onlineId !== sid; });
+    save(); _mvxFeedSig = ''; renderFeed();
+    toast('Post deleted 🗑');
+  }).catch(function(){ toast('📴 Could not delete — check your connection.'); });
+}
+function mvxDeleteOnlineComment(sid, cid){
+  if(!confirm('Delete this comment for everyone?')) return;
+  mvxDel('posts/' + sid + '/comments/' + cid).then(function(){
+    (S.onlinePosts || []).forEach(function(p){ if(p.sid === sid) p.comments = p.comments.filter(function(c){ return c.cid !== cid; }); });
+    save(); mvxRefreshOnlineCard(sid);
+    toast('Comment deleted 🗑');
+  }).catch(function(){ toast('📴 Could not delete — check your connection.'); });
+}
+function mvxHideOnlinePost(sid){
+  S.hidden = S.hidden || [];
+  if(S.hidden.indexOf('onl:' + sid) < 0) S.hidden.push('onl:' + sid);
+  save(); _mvxFeedSig = ''; renderFeed();
+  toast('Post hidden 🙈');
+}
+function mvxCopyOnlinePost(sid){
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  if(navigator.clipboard) navigator.clipboard.writeText(p.text).then(function(){ toast('Copied ★'); }, function(){ toast('Copy did not work'); });
+}
+function mvxShareOnlinePost(sid){
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  var data = { title: 'Metavexy', text: p.authorName + ' on Metavexy: ' + p.text };
+  if(navigator.share){ navigator.share(data).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(data.text).then(function(){ toast('Copied — paste it anywhere ★'); }, function(){ toast('Copy did not work'); }); }
+}
+function mvxReportPost(sid){
+  if(!mvxSignedIn()){ mvxNeedAccount('report'); return; }
+  var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+  if(!p) return;
+  if(!confirm('Report this post to the Metavexy owner?')) return;
+  mvxPost('reports', { kind: 'post', targetId: sid, targetUser: p.author, by: mvxMe(), text: String(p.text || '').slice(0, 200), ts: Date.now() }).then(function(){
+    toast('🚩 Reported — thank you. The owner will review it.');
+  }).catch(function(){ toast('📴 Could not send the report. Try again when online.'); });
+}
+function mvxReportUser(u){
+  if(!mvxSignedIn()){ mvxNeedAccount('report'); return; }
+  if(!confirm('Report @' + u + ' to the Metavexy owner?')) return;
+  mvxPost('reports', { kind: 'user', targetId: u, targetUser: u, by: mvxMe(), text: '', ts: Date.now() }).then(function(){
+    toast('🚩 Reported — thank you. The owner will review it.');
+  }).catch(function(){ toast('📴 Could not send the report. Try again when online.'); });
+}
+
+/* ---- People ---- */
+function mvxFindUser(){
+  var inp = document.getElementById('onlFindIn');
+  var out = document.getElementById('onlFindOut');
+  var q = (inp ? inp.value : '').trim().toLowerCase().replace(/^@/, '');
+  if(!mvxValidUser(q)){ if(out) out.innerHTML = '<p class="small">Usernames are 3–20 letters, numbers, or _. Type the exact username.</p>'; return; }
+  if(out) out.innerHTML = '<p class="small">Looking…</p>';
+  mvxGet('users/' + q).then(function(rec){
+    if(!rec){ if(out) out.innerHTML = '<p class="small">No one with the exact username <b>@' + esc(q) + '</b> yet. Check the spelling — usernames are exact 🔍</p>'; return; }
+    onl().userCache[q] = { name: rec.name || q, base: rec.base || '🌟', outfit: rec.outfit || 'gold', acc: rec.acc || '' };
+    save();
+    if(out) out.innerHTML = mvxUserCard(q);
+  }).catch(function(){ if(out) out.innerHTML = '<p class="small">📴 Could not look right now. Check your connection.</p>'; });
+}
+function mvxUserCard(u){
+  var me = mvxMe();
+  var rec = onl().userCache[u] || { name: u, base: '🌟', outfit: 'gold', acc: '' };
+  var following = !!onl().following[u];
+  var blocked = !!onl().blocked[u];
+  var html = '<div class="peoplerow">' + mvxAvatarHtml(rec.base, rec.outfit, rec.acc, 46)
+    + '<div style="flex:1;min-width:0;"><div style="font-weight:800;">' + esc(rec.name) + (u === _mvxOwnerUser ? ' 👑' : '') + '</div><div class="small">@' + esc(u) + (u === _mvxOwnerUser ? ' · Metavexy owner' : '') + '</div></div></div>';
+  if(u === me){ html += '<p class="small">That is you! ⭐ Share your username with people you know in real life so they can find you.</p>'; return html; }
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
+  if(blocked){
+    html += '<button class="onlbtn" onclick="mvxUnblockUser(\'' + u + '\')">Unblock</button>';
+  } else {
+    html += following
+      ? '<button class="onlbtn" onclick="mvxUnfollow(\'' + u + '\')">⭐ Following</button>'
+      : '<button class="onlbtn primary" onclick="mvxFollow(\'' + u + '\')">⭐ Follow</button>';
+    html += '<button class="onlbtn" onclick="mvxOpenOnlineChat(\'' + u + '\')">💬 Message</button>';
+    html += '<button class="onlbtn" onclick="mvxReportUser(\'' + u + '\')">🚩 Report</button>';
+    html += '<button class="onlbtn danger" onclick="mvxBlockUser(\'' + u + '\')">🚫 Block</button>';
+  }
+  html += '</div>';
+  return html;
+}
+function mvxFollow(u){
+  var me = mvxMe(); if(!me || u === me) return;
+  onl().following[u] = true; save(); renderOnlinePeople(); _mvxFeedSig = ''; mvxRerenderFeed();
+  mvxPut('follows/' + me + '/' + u, true).then(function(){ return mvxPut('followers/' + u + '/' + me, true); })
+    .then(function(){ toast('⭐ Following @' + u + ' — their posts get a ⭐ Friend badge.'); })
+    .catch(function(){ delete onl().following[u]; save(); renderOnlinePeople(); toast('📴 Could not follow — check your connection.'); });
+}
+function mvxUnfollow(u){
+  var me = mvxMe(); if(!me) return;
+  delete onl().following[u]; save(); renderOnlinePeople(); _mvxFeedSig = ''; mvxRerenderFeed();
+  mvxDel('follows/' + me + '/' + u).then(function(){ return mvxDel('followers/' + u + '/' + me); })
+    .catch(function(){ toast('📴 Unfollow saved on your phone; it will sync when online.'); });
+}
+function mvxBlockUser(u){
+  var me = mvxMe(); if(!me || u === me) return;
+  if(!confirm('Block @' + u + '? Their posts and chats will be hidden for you everywhere on Metavexy.')) return;
+  onl().blocked[u] = true; save();
+  _mvxFeedSig = ''; renderFeed(); renderOnlinePeople(); renderBadges();
+  mvxPut('blocks/' + me + '/' + u, true).then(function(){ toast('🚫 Blocked @' + u + '. You can unblock in the People tab.'); })
+    .catch(function(){ toast('🚫 Blocked on your phone. It will sync when online.'); });
+}
+function mvxUnblockUser(u){
+  var me = mvxMe(); if(!me) return;
+  delete onl().blocked[u]; save();
+  _mvxFeedSig = ''; renderFeed(); renderOnlinePeople();
+  mvxDel('blocks/' + me + '/' + u).catch(function(){});
+  toast('Unblocked @' + u + '.');
+}
+
+/* ---- Chats ---- */
+function mvxFindOnlineChat(peer){
+  var found = null;
+  (S.chats || []).forEach(function(c){ if(c.online && c.peer === peer) found = c; });
+  return found;
+}
+function mvxEnsureOnlineChat(peer){
+  var c = mvxFindOnlineChat(peer);
+  if(c) return c;
+  var rec = onl().userCache[peer] || { name: peer };
+  c = { id: uid(), name: rec.name || peer, online: true, peer: peer, pairKey: mvxPairKey(mvxMe(), peer), msgs: [], pinned: false, lastSeen: 0, deletedSids: {}, lastFetchTs: 0 };
+  S.chats.unshift(c);
+  save();
+  return c;
+}
+function mvxOpenOnlineChat(peer){
+  if(!mvxSignedIn()){ mvxNeedAccount('chat'); return; }
+  if(onl().blocked[peer]){ toast('🚫 You blocked @' + peer + '. Unblock them in the People tab to chat.'); return; }
+  var c = mvxEnsureOnlineChat(peer);
+  openChat(c.id);
+  mvxFetchChat(c);
+}
+function mvxFetchChat(c){
+  if(!c || !c.online || !mvxConfigured()) return Promise.resolve(false);
+  var me = mvxMe();
+  c.existedBeforeFetch = (c.msgs.length > 0 || (c.lastFetchTs || 0) > 0);
+  return mvxReq('chats/' + c.pairKey + '/msgs?limitToLast=100', 'GET').then(function(data){
+    return mvxGet('chats/' + c.pairKey + '/seen').then(function(seen){
+      var changed = false;
+      var bySid = {};
+      c.msgs.forEach(function(m){ if(m.sid) bySid[m.sid] = m; });
+      var maxTs = 0;
+      if(data && typeof data === 'object'){
+        Object.keys(data).forEach(function(sid){
+          var raw = data[sid];
+          if(!raw || typeof raw !== 'object') return;
+          if(c.deletedSids && c.deletedSids[sid]) return;
+          var ts = +raw.ts || 0;
+          if(ts > maxTs) maxTs = ts;
+          if(bySid[sid]){
+            if(bySid[sid].text !== String(raw.text || '')){ bySid[sid].text = String(raw.text || ''); changed = true; }
+          } else {
+            c.msgs.push({ id: uid(), sid: sid, text: String(raw.text || ''), ts: ts, from: raw.from === me ? 'me' : 'them', status: 'sent', react: '' });
+            changed = true;
+          }
+        });
+      }
+      c.msgs.sort(function(a, b){ return a.ts - b.ts; });
+      var peerSeen = (seen && seen[c.peer]) || 0;
+      c.msgs.forEach(function(m){ if(m.from === 'me' && m.status === 'sent' && peerSeen >= m.ts){ m.status = 'seen'; changed = true; } });
+      var chatOpen = document.getElementById('chatSheet').classList.contains('on') && currentChat === c.id;
+      var newFromPeer = c.msgs.some(function(m){ return m.from === 'them' && m.ts > (c.lastSeen || 0); });
+      if(chatOpen && maxTs){
+        c.lastSeen = maxTs;
+        mvxPut('chats/' + c.pairKey + '/seen/' + me, maxTs).catch(function(){});
+      } else if(newFromPeer){
+        var lastPeer = null;
+        c.msgs.forEach(function(m){ if(m.from === 'them' && m.ts > (c.lastSeen || 0)) lastPeer = m; });
+        if(lastPeer && lastPeer.sid){
+          var key = 'chat:' + lastPeer.sid;
+          if(!onl().seenNotifs[key]){
+            onl().seenNotifs[key] = 1;
+            if(c.existedBeforeFetch || (Date.now() - lastPeer.ts) < 86400e3) pushNotif('💬', 'New message from @' + c.peer, String(lastPeer.text || '').slice(0, 70), { dest: 'people' });
+          }
+        }
+      }
+      c.lastFetchTs = maxTs;
+      if(changed || chatOpen){ save(); if(chatOpen) renderChatView(); renderBadges(); if(window._curTab === 'people') renderOnlinePeople(); }
+      return mvxRetrySaved(c);
+    });
+  }).catch(function(){ return false; });
+}
+function mvxRetrySaved(c){
+  var saved = c.msgs.filter(function(m){ return m.from === 'me' && m.status === 'saved'; });
+  if(!saved.length) return Promise.resolve(false);
+  var chain = Promise.resolve();
+  saved.forEach(function(m){
+    chain = chain.then(function(){
+      return mvxPost('chats/' + c.pairKey + '/msgs', { from: mvxMe(), text: m.text, ts: m.ts }).then(function(res){
+        if(res && res.name){ m.sid = res.name; m.status = 'sent'; }
+      }).catch(function(){});
+    });
+  });
+  return chain.then(function(){
+    var last = c.msgs[c.msgs.length - 1];
+    if(last) mvxPut('chatsIndex/' + mvxMe() + '/' + c.pairKey, { peer: c.peer, lastTs: last.ts }).catch(function(){});
+    if(last) mvxPut('chatsIndex/' + c.peer + '/' + c.pairKey, { peer: mvxMe(), lastTs: last.ts }).catch(function(){});
+    save();
+    if(document.getElementById('chatSheet').classList.contains('on') && currentChat === c.id) renderChatView();
+    return true;
+  });
+}
+function mvxSendOnlineMsg(c, text){
+  if(_mvxBanned){ toast('🛡️ Your Online account is paused by the owner.'); return; }
+  if(onl().blocked[c.peer]){ toast('🚫 You blocked @' + c.peer + '.'); return; }
+  if(text.length > 1000){ toast('Online messages can be up to 1000 characters.'); return; }
+  if(!mvxTextOk(text, 'chat')) return;
+  if(Date.now() - (onl().lastMsgTs || 0) < 1000){ toast('⏳ One message a second — wait a tiny bit.'); return; }
+  onl().lastMsgTs = Date.now();
+  var m = { id: uid(), text: text, ts: Date.now(), from: 'me', status: 'saved', react: '' };
+  c.msgs.push(m);
+  save(); renderChatView(); renderBadges();
+  mvxPost('chats/' + c.pairKey + '/msgs', { from: mvxMe(), text: text, ts: m.ts }).then(function(res){
+    if(res && res.name){ m.sid = res.name; m.status = 'sent'; }
+    save(); renderChatView();
+    mvxPut('chatsIndex/' + mvxMe() + '/' + c.pairKey, { peer: c.peer, lastTs: m.ts }).catch(function(){});
+    mvxPut('chatsIndex/' + c.peer + '/' + c.pairKey, { peer: mvxMe(), lastTs: m.ts }).catch(function(){});
+  }).catch(function(){
+    toast('📴 Saved on your phone — it sends by itself when you are back online.');
+    renderChatView();
+  });
+}
+function mvxDeleteOnlineMsg(mid){
+  var c = findChat(currentChat); if(!c || !c.online) return;
+  var m = null; c.msgs.forEach(function(x){ if(x.id === mid) m = x; });
+  if(!m) return;
+  if(m.from === 'me' && m.sid){
+    if(!confirm('Delete this message for both of you?')) return;
+    mvxDel('chats/' + c.pairKey + '/msgs/' + m.sid).then(function(){
+      c.msgs = c.msgs.filter(function(x){ return x.id !== mid; });
+      save(); renderChatView(); toast('Message deleted 🗑');
+    }).catch(function(){ toast('📴 Could not delete — check your connection.'); });
+  } else {
+    if(!confirm('Delete this message on your phone?')) return;
+    if(m.sid){ c.deletedSids = c.deletedSids || {}; c.deletedSids[m.sid] = 1; }
+    c.msgs = c.msgs.filter(function(x){ return x.id !== mid; });
+    save(); renderChatView(); toast('Deleted on your phone 🗑');
+  }
+}
+
+/* ---- Poll + notifications ---- */
+function mvxPruneSeen(){
+  var o = onl(); var keys = Object.keys(o.seenNotifs);
+  if(keys.length > 400){ keys.slice(0, keys.length - 400).forEach(function(k){ delete o.seenNotifs[k]; }); }
+}
+function mvxDiffPostNotifs(prev, next){
+  var me = mvxMe(); if(!me) return;
+  var o = onl();
+  var prevBy = {};
+  (prev || []).forEach(function(p){ prevBy[p.sid] = p; });
+  (next || []).forEach(function(p){
+    if(p.author !== me) return;
+    var old = prevBy[p.sid];
+    Object.keys(p.likes).forEach(function(u){
+      if(u === me) return;
+      var key = 'like:' + p.sid + ':' + u;
+      if(o.seenNotifs[key]) return;
+      o.seenNotifs[key] = 1;
+      /* Notify only when the like is new versus the previous sync.
+         A post seen for the first time seeds quietly (no flood). */
+      if(old && !old.likes[u]) pushNotif('❤️', '@' + u + ' liked your post', String(p.text || '').slice(0, 60), { dest: 'orbit' });
+    });
+    p.comments.forEach(function(c){
+      if(c.by === me) return;
+      var key = 'cmt:' + c.cid;
+      if(o.seenNotifs[key]) return;
+      o.seenNotifs[key] = 1;
+      if(old && !old.comments.some(function(x){ return x.cid === c.cid; })) pushNotif('💬', '@' + c.by + ' commented on your post', String(c.text || '').slice(0, 70), { dest: 'orbit' });
+    });
+  });
+  mvxPruneSeen();
+}
+function mvxFetchSocial(){
+  var me = mvxMe();
+  var jobs = [mvxGet('meta/owner').then(function(rec){ _mvxOwnerUser = (rec && rec.user) || ''; onl().ownerUser = _mvxOwnerUser; }).catch(function(){})];
+  if(!me) return Promise.all(jobs);
+  jobs.push(mvxGet('follows/' + me).then(function(d){ onl().following = (d && typeof d === 'object') ? d : {}; }).catch(function(){}));
+  jobs.push(mvxGet('followers/' + me).then(function(d){
+    var now = (d && typeof d === 'object') ? d : {};
+    var loadedBefore = !!onl().followersLoaded;
+    Object.keys(now).forEach(function(u){
+      var key = 'follow:' + u;
+      if(!onl().seenNotifs[key]){
+        onl().seenNotifs[key] = 1;
+        if(loadedBefore) pushNotif('⭐', '@' + u + ' followed you', 'Tap People to say hi — only add people you know in real life.', { dest: 'people' });
+      }
+    });
+    onl().followers = now;
+    onl().followersLoaded = true;
+  }).catch(function(){}));
+  jobs.push(mvxGet('blocks/' + me).then(function(d){ if(d && typeof d === 'object') onl().blocked = d; }).catch(function(){}));
+  jobs.push(mvxGet('banned/' + me).then(function(d){ _mvxBanned = !!d; }).catch(function(){}));
+  jobs.push(mvxGet('chatsIndex/' + me).then(function(idx){
+    if(!idx || typeof idx !== 'object') return;
+    var fetches = [];
+    Object.keys(idx).forEach(function(pk){
+      var entry = idx[pk]; if(!entry || !entry.peer) return;
+      if(onl().blocked[entry.peer]) return;
+      var c = mvxEnsureOnlineChat(entry.peer);
+      if((entry.lastTs || 0) > (c.lastFetchTs || 0)) fetches.push(mvxFetchChat(c));
+    });
+    return Promise.all(fetches);
+  }).catch(function(){}));
+  jobs.push(Promise.all(Object.keys(onl().following).slice(0, 30).map(function(u){
+    return mvxGet('users/' + u).then(function(rec){ if(rec) onl().userCache[u] = { name: rec.name || u, base: rec.base || '🌟', outfit: rec.outfit || 'gold', acc: rec.acc || '' }; }).catch(function(){});
+  })));
+  return Promise.all(jobs);
+}
+function mvxPoll(force){
+  if(!mvxConfigured()){ renderOnlineHome(); return; }
+  if(!S.account) return;
+  var app = document.getElementById('scrApp');
+  if(!app || !app.classList.contains('on')) return;
+  if(_mvxPolling && !force) return;
+  _mvxPolling = true;
+  var prev = (S.onlinePosts || []).slice();
+  mvxFetchPosts(false).then(function(){
+    _mvxOnline = true; S.onlineConnected = true; onl().lastSync = Date.now();
+    return mvxFetchSocial();
+  }).then(function(){
+    _mvxPolling = false;
+    mvxDiffPostNotifs(prev, S.onlinePosts);
+    save();
+    renderOnlineHome(); mvxComposerNote();
+    mvxRerenderFeed();
+    if(window._curTab === 'people') renderOnlinePeople();
+    if(window._curTab === 'profile' && mvxProfileSignature() !== _mvxProfileSig) renderOnlineProfile();
+    renderBadges();
+  }).catch(function(){
+    _mvxPolling = false;
+    _mvxOnline = false; S.onlineConnected = false;
+    renderOnlineHome(); mvxComposerNote();
+  });
+}
+function mvxInit(){
+  onl();
+  renderOnlineHome(); renderOnlineProfile(); renderOnlinePeople(); mvxComposerNote();
+  if(_mvxPollTimer) clearInterval(_mvxPollTimer);
+  if(_mvxChatTimer) clearInterval(_mvxChatTimer);
+  _mvxPollTimer = setInterval(function(){ if(document.visibilityState === 'visible') mvxPoll(false); }, 5000);
+  _mvxChatTimer = setInterval(function(){
+    var sheet = document.getElementById('chatSheet');
+    if(sheet && sheet.classList.contains('on') && document.visibilityState === 'visible'){
+      var c = findChat(currentChat);
+      if(c && c.online) mvxFetchChat(c);
+    }
+  }, 3000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') mvxPoll(true); });
+  mvxPoll(true);
+}
+function mvxStopTimers(){
+  if(_mvxPollTimer) clearInterval(_mvxPollTimer);
+  if(_mvxChatTimer) clearInterval(_mvxChatTimer);
+  _mvxPollTimer = null; _mvxChatTimer = null;
+}
+
+/* ---- Owner tools ---- */
+function mvxOwnerClaim(){
+  var err = document.getElementById('onlOwnerErr');
+  function fail(m){ if(err) err.textContent = m; }
+  var u = (document.getElementById('onlOwnerUser').value || '').trim().toLowerCase();
+  var code = document.getElementById('onlOwnerCode').value || '';
+  var code2 = document.getElementById('onlOwnerCode2').value || '';
+  if(!mvxValidUser(u)){ fail('Owner username must be a valid username (3–20 letters, numbers, or _).'); return; }
+  if(u !== mvxMe()){ fail('The owner username must be YOUR Online username (@' + mvxMe() + ').'); return; }
+  if(code.length < 6){ fail('Owner codes need at least 6 characters. Pick one only you know.'); return; }
+  if(code !== code2){ fail('The two owner codes do not match.'); return; }
+  fail('Claiming…');
+  mvxGet('meta/owner').then(function(rec){
+    if(rec && rec.user){ fail('An owner is already claimed (@' + rec.user + '). Use Unlock below.'); return; }
+    var hash = sha256hex('mvxowner$' + code);
+    return mvxPut('meta/owner', { user: u, codeHash: hash, ts: Date.now() }).then(function(){
+      onl().ownerCodeHash = hash; onl().ownerUser = u; _mvxOwnerUser = u; _mvxOwner = true;
+      save();
+      toast('👑 Owner tools unlocked. Keep your owner code secret!');
+      renderOnlineProfile(); _mvxFeedSig = ''; mvxRerenderFeed();
+      mvxOwnerLoadReports();
+    });
+  }).catch(function(){ fail('📴 Could not claim right now. Check your connection.'); });
+}
+function mvxOwnerUnlock(){
+  var err = document.getElementById('onlOwnerErr');
+  function fail(m){ if(err) err.textContent = m; }
+  var u = (document.getElementById('onlOwnerUser').value || '').trim().toLowerCase();
+  var code = document.getElementById('onlOwnerCode').value || '';
+  if(!u || !code){ fail('Type the owner username and owner code.'); return; }
+  fail('Unlocking…');
+  mvxGet('meta/owner').then(function(rec){
+    if(!rec || !rec.user){ fail('No owner claimed yet. Use Claim above.'); return; }
+    if(rec.user !== u || rec.codeHash !== sha256hex('mvxowner$' + code)){ fail('That username + code do not match the owner.'); return; }
+    onl().ownerCodeHash = rec.codeHash; onl().ownerUser = u; _mvxOwnerUser = u; _mvxOwner = true;
+    save();
+    toast('👑 Owner tools unlocked.');
+    renderOnlineProfile(); _mvxFeedSig = ''; mvxRerenderFeed();
+    mvxOwnerLoadReports();
+  }).catch(function(){ fail('📴 Could not unlock right now. Check your connection.'); });
+}
+function mvxOwnerLock(){
+  _mvxOwner = false;
+  renderOnlineProfile(); _mvxFeedSig = ''; mvxRerenderFeed();
+  toast('Owner tools locked 🔒');
+}
+function mvxOwnerLoadReports(){
+  var box = document.getElementById('onlReportsBox');
+  if(!box || !_mvxOwner) return;
+  box.innerHTML = '<p class="small">Loading reports…</p>';
+  mvxGet('reports').then(function(data){
+    var list = [];
+    if(data && typeof data === 'object') Object.keys(data).forEach(function(id){ var r = data[id]; if(r && typeof r === 'object') list.push({ rid: id, kind: r.kind || 'post', targetId: r.targetId || '', targetUser: r.targetUser || '', by: r.by || '', text: r.text || '', ts: +r.ts || 0 }); });
+    list.sort(function(a, b){ return b.ts - a.ts; });
+    if(!list.length){ box.innerHTML = '<p class="small">✅ No reports waiting. Metavexy is peaceful.</p>'; return; }
+    box.innerHTML = list.map(function(r){
+      var h = '<div class="peoplerow" style="align-items:flex-start;"><div style="flex:1;min-width:0;">'
+        + '<div style="font-weight:800;">🚩 ' + (r.kind === 'user' ? 'User' : 'Post') + ' report · @' + esc(r.targetUser) + '</div>'
+        + '<div class="small">by @' + esc(r.by) + ' · ' + relTime(r.ts) + (r.text ? '<br>“' + esc(r.text) + '”' : '') + '</div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
+      if(r.kind === 'post') h += '<button class="onlbtn danger" onclick="mvxOwnerDeletePost(\'' + esc(r.targetId) + '\',\'' + esc(r.rid) + '\')">🗑 Delete post</button>';
+      h += '<button class="onlbtn danger" onclick="mvxOwnerBan(\'' + esc(r.targetUser) + '\')">🚫 Ban @' + esc(r.targetUser) + '</button>';
+      h += '<button class="onlbtn" onclick="mvxOwnerDismiss(\'' + esc(r.rid) + '\')">✅ Dismiss</button>';
+      h += '</div></div></div>';
+      return h;
+    }).join('');
+  }).catch(function(){ box.innerHTML = '<p class="small">📴 Could not load reports.</p>'; });
+}
+function mvxOwnerDeletePost(sid, rid){
+  if(!confirm('Delete this post for everyone?')) return;
+  mvxDel('posts/' + sid).then(function(){
+    S.onlinePosts = (S.onlinePosts || []).filter(function(x){ return x.sid !== sid; });
+    save(); _mvxFeedSig = ''; renderFeed();
+    toast('Post deleted 🗑');
+    if(rid) return mvxDel('reports/' + rid);
+  }).then(function(){ mvxOwnerLoadReports(); }).catch(function(){ toast('📴 Could not delete.'); });
+}
+function mvxOwnerBan(u){
+  if(!u) return;
+  if(u === _mvxOwnerUser){ toast('The owner account cannot be banned.'); return; }
+  if(!confirm('Ban @' + u + '? They will not be able to sign in or post.')) return;
+  mvxPut('banned/' + u, true).then(function(){ toast('🚫 @' + u + ' is banned.'); mvxOwnerLoadReports(); })
+    .catch(function(){ toast('📴 Could not ban right now.'); });
+}
+function mvxOwnerUnban(u){
+  if(!u) return;
+  mvxDel('banned/' + u).then(function(){ toast('✅ @' + u + ' can sign in again.'); })
+    .catch(function(){ toast('📴 Could not unban right now.'); });
+}
+function mvxOwnerBanFromInput(){
+  var inp = document.getElementById('onlBanIn');
+  var u = (inp ? inp.value : '').trim().toLowerCase().replace(/^@/, '');
+  if(!mvxValidUser(u)){ toast('Type an exact username to ban.'); return; }
+  mvxOwnerBan(u);
+}
+function mvxOwnerUnbanFromInput(){
+  var inp = document.getElementById('onlBanIn');
+  var u = (inp ? inp.value : '').trim().toLowerCase().replace(/^@/, '');
+  if(!mvxValidUser(u)){ toast('Type an exact username to unban.'); return; }
+  mvxOwnerUnban(u);
+}
+function mvxOwnerDismiss(rid){
+  mvxDel('reports/' + rid).then(function(){ mvxOwnerLoadReports(); }).catch(function(){ toast('📴 Could not dismiss.'); });
+}
+
+/* ---- Rendering ---- */
+function mvxComposerNote(){
+  var el = document.getElementById('composerNote');
+  if(!el) return;
+  if(!mvxConfigured()) el.textContent = 'Posts save on your phone. Set up Metavexy Online to post for everyone 🌐';
+  else if(_mvxBanned) el.textContent = '🛡️ Your Online account is paused by the owner. Posts save on your phone.';
+  else if(!mvxSignedIn()) el.textContent = 'Posts save on your phone. Make your free Online account in Profile to post for everyone 🌐';
+  else if(!_mvxOnline) el.textContent = '📴 You are offline. Posts save on your phone and can go public when you reconnect.';
+  else el.textContent = '🌐 Posting as @' + mvxMe() + ' — your posts go public for everyone ✓ (photo posts stay on your phone in V12)';
+}
+function renderOnlineHome(){
+  var el = document.getElementById('onlineHomeZone');
+  if(!el) return;
+  try{
+    if(!mvxConfigured()){
+      el.innerHTML = '<div class="card" style="border-color:rgba(77,194,255,.5);"><div style="font-size:19px;font-weight:800;">🌐 Metavexy Online — post for real!</div>'
+        + '<p class="small">Right now your posts save on your phone. One free 5-minute setup with a grown-up connects Metavexy\'s post office, so your posts, likes, comments, and chats reach real people on other phones.</p>'
+        + '<button class="btn" onclick="openSheet(\'onlineSetupSheet\')">🌐 Set up Online (5 min, free)</button></div>';
+      return;
+    }
+    if(_mvxBanned){
+      el.innerHTML = '<div class="onlbar">🛡️ Your Online account is paused by the Metavexy owner. Games and phone posts still work.</div>';
+      return;
+    }
+    if(!mvxSignedIn()){
+      el.innerHTML = '<div class="onlbar">🌐 Online is connected! Make your free account to post for everyone.<button class="onlbtn primary" onclick="goTab(\'profile\')">Make account</button></div>';
+      return;
+    }
+    if(!_mvxOnline){
+      el.innerHTML = '<div class="onlbar">📴 You are offline — showing posts from your last sync' + (onl().lastSync ? ' (' + relTime(onl().lastSync) + ')' : '') + '. New posts save on your phone.<button class="onlbtn" onclick="mvxPoll(true)">🔄 Retry</button></div>';
+      return;
+    }
+    el.innerHTML = '<div class="onlbar">🌐 Online as <b>@' + esc(mvxMe()) + '</b> · posts go public ✓<button class="onlbtn" onclick="mvxPoll(true)">🔄 Refresh</button></div>';
+  }catch(e){}
+}
+function mvxKeepInputs(ids){
+  var kept = {};
+  ids.forEach(function(id){ var i = document.getElementById(id); if(i && i.value) kept[id] = i.value; });
+  return kept;
+}
+function mvxRestoreInputs(kept){
+  Object.keys(kept).forEach(function(id){ var i = document.getElementById(id); if(i) i.value = kept[id]; });
+}
+var _mvxProfileSig = '';
+function mvxProfileSignature(){
+  return [mvxConfigured() ? 1 : 0, mvxMe(), _mvxOnline ? 1 : 0, _mvxBanned ? 1 : 0, _mvxOwner ? 1 : 0, _mvxOwnerUser].join('|');
+}
+function renderOnlineProfile(){
+  var el = document.getElementById('onlineZone');
+  if(!el) return;
+  _mvxProfileSig = mvxProfileSignature();
+  var kept = mvxKeepInputs(['onlNewUser', 'onlNewName', 'onlSignUser', 'onlOwnerUser', 'onlBanIn']);
+  try{
+    var o = onl();
+    var html = '<div class="card"><div style="font-size:19px;font-weight:800;">🌐 Metavexy Online</div>';
+    if(!mvxConfigured()){
+      html += '<p class="small">Metavexy Online is the free add-on that makes posts <b>public for real</b>: your posts, likes, comments, follows, and chats travel between phones through a free post office (Google Firebase) that you set up once with a grown-up.</p>'
+        + '<p class="small">Until then, everything works on your phone only — posts save here and go public after setup.</p>'
+        + '<button class="btn" onclick="openSheet(\'onlineSetupSheet\')">🌐 Set up Online (5 min, free, with a grown-up)</button></div>';
+      el.innerHTML = html;
+      mvxRestoreInputs(kept);
+      return;
+    }
+    if(!mvxSignedIn()){
+      html += '<p class="small">✅ Connected to the post office. Make your free Online account — pick a username people can find you by. <b>Only add people you know in real life.</b> Never use your real name, address, or school as a username.</p>'
+        + '<div style="font-weight:800;margin-top:10px;">✨ Create your Online account</div>'
+        + '<input class="onlinp" id="onlNewUser" placeholder="Username (like metavex1)" maxlength="20" autocomplete="off">'
+        + '<input class="onlinp" id="onlNewName" placeholder="Display name" maxlength="30" value="' + esc(S.name || '') + '">'
+        + '<input class="onlinp" id="onlNewPass" type="password" placeholder="Password (6+ characters)" autocomplete="new-password">'
+        + '<input class="onlinp" id="onlNewPass2" type="password" placeholder="Password again" autocomplete="new-password">'
+        + '<div class="fberr" id="onlAcctErr"></div>'
+        + '<button class="btn" onclick="mvxCreateAccount()">Create my account 🌐</button>'
+        + '<p class="small">Your password is stored only as a scrambled SHA-256 code — never as plain text, never on this screen. No email or phone number needed. Ages 13+.</p>'
+        + '<div style="font-weight:800;margin-top:14px;">👋 Already have an account?</div>'
+        + '<input class="onlinp" id="onlSignUser" placeholder="Username" maxlength="20" autocomplete="off">'
+        + '<input class="onlinp" id="onlSignPass" type="password" placeholder="Password" autocomplete="current-password">'
+        + '<div class="fberr" id="onlSignErr"></div>'
+        + '<button class="btn ghost" onclick="mvxSignIn()">Sign in</button>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button class="onlbtn" onclick="openSheet(\'onlineSetupSheet\')">🔧 Change post office</button><button class="onlbtn danger" onclick="mvxDisconnect()">Disconnect</button></div>'
+        + '</div>';
+      el.innerHTML = html;
+      mvxRestoreInputs(kept);
+      return;
+    }
+    var me = mvxMe();
+    var ch = mvxMyChar();
+    html += '<div class="peoplerow">' + mvxAvatarHtml(ch.base, ch.outfit, ch.acc, 52)
+      + '<div style="flex:1;min-width:0;"><div style="font-weight:800;">' + esc(o.name || S.name || me) + (me === _mvxOwnerUser ? ' 👑' : '') + '</div>'
+      + '<div class="small">@' + esc(me) + (me === _mvxOwnerUser ? ' · Metavexy owner' : '') + ' · ' + (_mvxOnline ? '🌐 Online' : '📴 Offline — showing last sync') + '</div></div></div>'
+      + '<p class="small">Share your username <b>@' + esc(me) + '</b> with people you know in real life so they can find you. ⭐ Stars stay on your phone in V12 — Online does not move Stars between phones.</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">'
+      + '<button class="onlbtn" onclick="mvxSyncProfile()">🔄 Sync my name & character</button>'
+      + '<button class="onlbtn" onclick="goTab(\'people\')">👥 Find people</button>'
+      + '<button class="onlbtn" onclick="mvxSignOut()">Sign out</button>'
+      + '<button class="onlbtn" onclick="openSheet(\'onlineSetupSheet\')">🔧 Change post office</button>'
+      + '<button class="onlbtn danger" onclick="mvxDisconnect()">Disconnect</button></div>';
+    /* Owner tools */
+    html += '<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px;"><div style="font-weight:800;">👑 Owner tools</div>';
+    if(_mvxOwner){
+      html += '<p class="small">Unlocked for @' + esc(_mvxOwnerUser) + '. You can delete any post or comment (⋯ menu on posts) and ban usernames.</p>'
+        + '<div style="font-weight:800;margin-top:8px;">🚩 Reports waiting</div><div id="onlReportsBox"><p class="small">Loading…</p></div>'
+        + '<div style="font-weight:800;margin-top:12px;">🚫 Ban / unban</div>'
+        + '<input class="onlinp" id="onlBanIn" placeholder="Exact username" maxlength="20">'
+        + '<div style="display:flex;gap:8px;margin-top:8px;"><button class="onlbtn danger" onclick="mvxOwnerBanFromInput()">🚫 Ban</button><button class="onlbtn" onclick="mvxOwnerUnbanFromInput()">✅ Unban</button><button class="onlbtn" onclick="mvxOwnerLock()">🔒 Lock tools</button></div>';
+    } else if(!_mvxOwnerUser){
+      html += '<p class="small">No owner claimed yet. The Metavexy owner claims these tools once with their own username + a secret owner code. Only the owner should do this.</p>'
+        + '<input class="onlinp" id="onlOwnerUser" placeholder="Owner username (your @username)" maxlength="20" value="' + esc(me) + '">'
+        + '<input class="onlinp" id="onlOwnerCode" type="password" placeholder="Secret owner code (6+ characters)">'
+        + '<input class="onlinp" id="onlOwnerCode2" type="password" placeholder="Owner code again">'
+        + '<div class="fberr" id="onlOwnerErr"></div>'
+        + '<button class="btn ghost" onclick="mvxOwnerClaim()">👑 Claim owner tools</button>';
+    } else {
+      html += '<p class="small">Owner: @' + esc(_mvxOwnerUser) + '. Unlock with the owner username + secret owner code.</p>'
+        + '<input class="onlinp" id="onlOwnerUser" placeholder="Owner username" maxlength="20">'
+        + '<input class="onlinp" id="onlOwnerCode" type="password" placeholder="Secret owner code">'
+        + '<div class="fberr" id="onlOwnerErr"></div>'
+        + '<button class="btn ghost" onclick="mvxOwnerUnlock()">🔓 Unlock owner tools</button>';
+    }
+    html += '</div></div>';
+    el.innerHTML = html;
+    mvxRestoreInputs(kept);
+    if(_mvxOwner) mvxOwnerLoadReports();
+  }catch(e){}
+}
+function renderOnlinePeople(){
+  var el = document.getElementById('onlinePeopleZone');
+  if(!el) return;
+  try{
+    if(!mvxConfigured()){
+      el.innerHTML = '<div class="card"><div style="font-weight:800;">🌐 Real people arrive with Metavexy Online</div><p class="small">Your bots are here now. After the free 5-minute Online setup with a grown-up, you can find people you know by exact username, follow them, and chat for real.</p><button class="btn" onclick="openSheet(\'onlineSetupSheet\')">🌐 Set up Online</button></div>';
+      return;
+    }
+    if(!mvxSignedIn()){
+      el.innerHTML = '<div class="card"><div style="font-weight:800;">🌐 Metavexy Online is connected</div><p class="small">Make your free Online account in Profile to find people, follow friends, and chat for real.</p><button class="btn" onclick="goTab(\'profile\')">Make my account</button></div>';
+      return;
+    }
+    var o = onl();
+    var html = '<div class="card"><div style="font-size:19px;font-weight:800;">🌐 People</div>'
+      + '<p class="small">🛡️ <b>Only add people you know in real life.</b> Search is exact-username only — there is no public list of people. Never share your address, school, or password.</p>'
+      + '<div class="chatrow" style="margin-top:8px;"><input class="txt" id="onlFindIn" placeholder="Exact username (like grandma1)" maxlength="20"><button class="sendbtn" onclick="mvxFindUser()">Find</button></div>'
+      + '<div id="onlFindOut"></div>';
+    var following = Object.keys(o.following);
+    html += '<div style="font-weight:800;margin-top:14px;">⭐ People you follow (' + following.length + ')</div>';
+    if(!following.length) html += '<p class="small">No one yet. Ask a friend or family member for their exact username and find them above.</p>';
+    following.forEach(function(u){ html += mvxUserCard(u); });
+    var chats = (S.chats || []).filter(function(c){ return c.online && !o.blocked[c.peer]; });
+    chats.sort(function(a, b){
+      var la = a.msgs.length ? a.msgs[a.msgs.length - 1].ts : 0;
+      var lb = b.msgs.length ? b.msgs[b.msgs.length - 1].ts : 0;
+      return lb - la;
+    });
+    html += '<div style="font-weight:800;margin-top:14px;">💬 Online chats (' + chats.length + ')</div>';
+    if(!chats.length) html += '<p class="small">No chats yet. Find someone above and tap 💬 Message.</p>';
+    chats.forEach(function(c){
+      var rec = o.userCache[c.peer] || { name: c.name || c.peer, base: '🌟', outfit: 'gold', acc: '' };
+      var last = c.msgs.length ? c.msgs[c.msgs.length - 1] : null;
+      var unread = c.msgs.some(function(m){ return m.from === 'them' && m.ts > (c.lastSeen || 0); });
+      html += '<div class="peoplerow" onclick="mvxOpenOnlineChat(\'' + esc(c.peer) + '\')" style="cursor:pointer;">' + mvxAvatarHtml(rec.base, rec.outfit, rec.acc, 46)
+        + '<div style="flex:1;min-width:0;"><div style="font-weight:800;">' + esc(rec.name) + ' <span class="small">@' + esc(c.peer) + '</span>' + (unread ? ' <span class="badgeN" style="position:static;">●</span>' : '') + '</div>'
+        + '<div class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (last ? esc((last.from === 'me' ? 'You: ' : '') + last.text) : 'Say hi 👋') + '</div></div>'
+        + '<div class="small">' + (last ? relTime(last.ts) : '') + '</div></div>';
+    });
+    var blocked = Object.keys(o.blocked);
+    if(blocked.length){
+      html += '<div style="font-weight:800;margin-top:14px;">🚫 Blocked (' + blocked.length + ')</div>';
+      blocked.forEach(function(u){
+        var rec = o.userCache[u] || { name: u, base: '🌟', outfit: 'gold', acc: '' };
+        html += '<div class="peoplerow">' + mvxAvatarHtml(rec.base, rec.outfit, rec.acc, 40)
+          + '<div style="flex:1;min-width:0;"><div style="font-weight:800;">' + esc(rec.name) + '</div><div class="small">@' + esc(u) + '</div></div>'
+          + '<button class="onlbtn" onclick="mvxUnblockUser(\'' + esc(u) + '\')">Unblock</button></div>';
+      });
+    }
+    html += '</div>';
+    var keptFind = mvxKeepInputs(['onlFindIn']);
+    var findOut = document.getElementById('onlFindOut');
+    var keptOut = findOut ? findOut.innerHTML : '';
+    el.innerHTML = html;
+    mvxRestoreInputs(keptFind);
+    if(keptOut){ var fo = document.getElementById('onlFindOut'); if(fo) fo.innerHTML = keptOut; }
+  }catch(e){}
+}
+function onlinePostCard(p){
+  var me = mvxMe();
+  var dom = mvxDomId(p.sid);
+  var mine = p.author === me;
+  var likeCount = Object.keys(p.likes).length;
+  var liked = !!p.likes[me];
+  var isFriend = !!onl().following[p.author];
+  var html = '<div class="card" data-osid="' + esc(p.sid) + '">';
+  var nameLine = esc(p.authorName) + (p.author === _mvxOwnerUser ? ' 👑' : '') + (isFriend && !mine ? '<span class="friendchip">⭐ Friend</span>' : '');
+  var subLine = relTime(p.ts) + ' · 🌐 ' + (mine ? 'Posted for everyone ✓' : 'Online post') + ' · @' + esc(p.author);
+  html += '<div class="phead2">' + mvxAvatarHtml(p.base, p.outfit, p.acc, 0)
+    + '<div class="pmeta"><div class="pname">' + nameLine + '</div><div class="ptime">' + subLine + '</div></div>'
+    + '<button class="postmenu-btn" onclick="mvxToggleMenu(\'' + esc(p.sid) + '\')" aria-label="Post options">⋯</button>'
+    + '<button class="postx" onclick="mvxHideOnlinePost(\'' + esc(p.sid) + '\')" aria-label="Hide post">✕</button></div>';
+  html += '<div class="postmenu" id="pmenu-' + dom + '" style="display:none">'
+    + '<button onclick="mvxCopyOnlinePost(\'' + esc(p.sid) + '\')">📋 Copy text</button>'
+    + '<button onclick="mvxHideOnlinePost(\'' + esc(p.sid) + '\')">🙈 Hide post</button>';
+  if(mine || _mvxOwner) html += '<button onclick="mvxDeleteOnlinePost(\'' + esc(p.sid) + '\')">🗑 Delete post</button>';
+  if(!mine){
+    html += '<button onclick="mvxReportPost(\'' + esc(p.sid) + '\')">🚩 Report post</button>'
+      + '<button onclick="mvxReportUser(\'' + esc(p.author) + '\')">🚩 Report @' + esc(p.author) + '</button>'
+      + '<button onclick="mvxBlockUser(\'' + esc(p.author) + '\')">🚫 Block @' + esc(p.author) + '</button>';
+    if(_mvxOwner) html += '<button onclick="mvxOwnerBan(\'' + esc(p.author) + '\')">👑 Ban @' + esc(p.author) + '</button>';
+  }
+  html += '</div>';
+  if(p.text) html += '<div class="ptext">' + esc(p.text) + '</div>';
+  if(likeCount || p.comments.length) html += '<div class="likeline">' + (likeCount ? '❤️ ' + likeCount + (likeCount === 1 ? ' like' : ' likes') : '') + (likeCount && p.comments.length ? ' · ' : '') + (p.comments.length ? p.comments.length + (p.comments.length === 1 ? ' comment' : ' comments') : '') + '</div>';
+  html += '<div class="fbact">'
+    + '<button class="' + (liked ? 'liked' : '') + '" onclick="mvxLike(\'' + esc(p.sid) + '\')">' + (liked ? '❤️ Liked' : '👍 Like') + '</button>'
+    + '<button onclick="mvxToggleCmt(\'' + esc(p.sid) + '\')">💬 Comment</button>'
+    + '<button onclick="mvxShareOnlinePost(\'' + esc(p.sid) + '\')">↗ Share</button>'
+    + (mine || _mvxOwner ? '<button onclick="mvxDeleteOnlinePost(\'' + esc(p.sid) + '\')">🗑 Delete</button>' : '')
+    + '</div>';
+  html += '<div class="cmtbox" id="cmt-' + dom + '">';
+  html += p.comments.map(function(c){
+    var canDel = (c.by === me || _mvxOwner);
+    return '<div class="cmt"><div class="avatar" style="width:32px;height:32px;font-size:14px;">' + initial(c.byName) + '</div><div class="cb"><b>' + esc(c.byName) + ' · @' + esc(c.by) + '</b>' + esc(c.text)
+      + (canDel ? ' <button class="onlbtn" style="padding:2px 8px;font-size:11px;" onclick="mvxDeleteOnlineComment(\'' + esc(p.sid) + '\',\'' + esc(c.cid) + '\')">🗑</button>' : '')
+      + '</div></div>';
+  }).join('');
+  html += '<div class="chatrow" style="margin-top:8px;"><input class="txt" id="cmtIn-' + dom + '" maxlength="300" placeholder="Write a comment…"><button class="sendbtn" onclick="mvxAddComment(\'' + esc(p.sid) + '\')">Post</button></div>';
+  html += '</div></div>';
+  return html;
+}
+
+function mvxBotOnlineHelp(){
+  if(!mvxConfigured()) return 'Metavexy Online connects Metavexy to a free post office (Google Firebase) so your posts reach everyone 🌐 Setup takes 5 minutes with a grown-up: tap the 🌐 Set up Online card on Home or in Profile and follow the steps. Until then, posts save on your phone.';
+  if(!mvxSignedIn()) return 'The post office is connected 🌐 Now make your free Online account in 👤 Profile — pick a username and password. Then your posts go public for everyone.';
+  return 'You are online as @' + mvxMe() + ' 🌐 Your word posts go public for everyone, likes and comments sync, and chats travel between phones. Find people by exact username in the People tab — only add people you know in real life 🛡️';
 }
 
 /* ---- Init ---- */
@@ -6008,7 +7281,7 @@ function hidePost(id){
     if((S.hiddenPool||[]).indexOf(p.poolKey) === -1) S.hiddenPool.push(p.poolKey);
     save();
     feedExtras = feedExtras.filter(function(x){ return x.poolKey !== p.poolKey; });
-    document.querySelectorAll('#orbitFeed .card').forEach(function(el){
+    document.querySelectorAll('#orbitFeed .card[data-pid]').forEach(function(el){
       var ep = findPost(el.getAttribute('data-pid'));
       if(!ep) el.remove();
     });
@@ -6215,15 +7488,18 @@ function renderBadges(){
 function callInfo(kind, target){
   var card = document.getElementById(target === 'bot' ? 'callCardBot' : 'callCardChat');
   if(!card) return;
-  card.innerHTML = (kind === 'video' ? '🎥' : '📞') + ' Calls between Metavexy phones come with the online setup. For real calls today, use <b>GCG Call</b>.<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>';
+  card.innerHTML = (kind === 'video' ? '🎥' : '📞') + ' Calls between Metavexy phones are not in V12 yet — chats, posts, likes, and comments are. For real calls today, use <b>GCG Call</b>.<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>';
   card.style.display = 'block';
 }
 function chatInfo(target){
   var card = document.getElementById(target === 'bot' ? 'callCardBot' : 'callCardChat');
   if(!card) return;
+  var c = (target !== 'bot') ? findChat(currentChat) : null;
   card.innerHTML = target === 'bot'
     ? '🤖 The Metavexy Assistant is the helper bot inside your app — not a real person. Your chat with it is unlimited and saved on this phone.<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>'
-    : '💬 This chat is saved on your phone. Tap 📋 Copy chat to send it for real in your chat apps. Real Metavexy-to-Metavexy delivery comes with the online setup.<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>';
+    : (c && c.online)
+      ? '🌐 This is a real online chat with @' + esc(c.peer) + '. Messages travel between your phones through Metavexy\'s post office. <b>Sent ✓</b> means the post office accepted it; <b>Seen 👀</b> means their Metavexy showed it. Text only in V12 — photos stay on your phone.<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>'
+      : '💬 This chat is saved on your phone. Tap 📋 Copy chat to send it for real in your chat apps. Online chats with real people live in the People tab 🌐<br><button onclick="this.parentNode.style.display=\'none\'">OK</button>';
   card.style.display = 'block';
 }
 function togglePlus(target){ var m = document.getElementById(target === 'bot' ? 'plusMenuBot' : 'plusMenuChat'); if(m) m.style.display = (m.style.display === 'flex' ? 'none' : 'flex'); }
@@ -6258,6 +7534,7 @@ function chatPhotoPicked(input, target){
   input.value = '';
 }
 function addChatPhoto(dataUrl){
+  try{ var _cc = findChat(currentChat); if(_cc && _cc.online){ toast('📷 Online chats are text only in V12 — photos and voice stay on your phone.'); return; } }catch(e){}
   var c = findChat(currentChat); if(!c) return;
   c.msgs.push({ id: uid(), photo: dataUrl, text: '', ts: Date.now(), react: '' });
   save(); renderChatView(); renderChats();
@@ -6265,6 +7542,7 @@ function addChatPhoto(dataUrl){
 }
 var voiceRec = null, voiceChunks = [], voiceTarget = 'chat';
 function startVoice(target){
+  try{ var _cc = findChat(currentChat); if(_cc && _cc.online){ toast('📷 Online chats are text only in V12 — photos and voice stay on your phone.'); return; } }catch(e){}
   if(voiceRec && voiceRec.state === 'recording'){ voiceRec.stop(); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined'){
     toast('🎤 Voice notes need a mic your browser allows — try Chrome on your phone.');
@@ -6290,6 +7568,7 @@ function startVoice(target){
   }).catch(function(){ toast('🎤 Voice notes need a mic your browser allows — try Chrome on your phone.'); });
 }
 function addVoiceNote(dataUrl, target){
+  try{ var _cc = findChat(currentChat); if(_cc && _cc.online){ toast('📷 Online chats are text only in V12 — photos and voice stay on your phone.'); return; } }catch(e){}
   if(target === 'bot'){
     S.botMsgs.push({ from: 'me', audio: dataUrl, text: '', ts: Date.now() });
     save(); botTyping = true; renderBot();
