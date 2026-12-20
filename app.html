@@ -489,9 +489,11 @@ body.noanim .mvcardin{animation:none;}
 .mvcardin::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:200% 100%;animation:mvshimmer .9s ease 1;pointer-events:none;}
 @keyframes mvshimmer{from{background-position:180% 0}to{background-position:-60% 0}}
 body.noanim .mvcardin::after{display:none;}
-#ptrZone{position:fixed;top:-64px;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:var(--panel2);border:2px solid var(--gold);color:#4db2ff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:90;transition:top .25s ease;box-shadow:0 8px 24px rgba(0,0,0,.45);}
-#ptrZone.show{top:14px;}
-#ptrZone.spin{animation:mvspin .7s linear infinite;}
+#ptrZone{position:fixed;top:98px;left:50%;transform:translate(-50%,-14px);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;z-index:90;transition:transform .25s ease,opacity .2s ease;}
+#ptrZone.show{transform:translate(-50%,0);opacity:1;}
+#ptrZone .ptrinf{width:52px;height:52px;border-radius:50%;background:var(--panel2);border:2px solid var(--gold);color:#4db2ff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);}
+#ptrZone.spin .ptrinf{animation:mvspin .7s linear infinite;}
+#ptrZone .ptrlabel{font-size:12px;font-weight:800;color:var(--text);background:var(--panel2);border:1px solid var(--gold);border-radius:999px;padding:3px 11px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);}
 #infRain{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden;display:none;}
 #infRain span{position:absolute;top:-40px;font-weight:900;animation:mvfall linear forwards;}
 @keyframes mvfall{to{transform:translateY(110vh) rotate(320deg);opacity:.2}}
@@ -590,7 +592,7 @@ body.noanim .mvcardin::after{display:none;}
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is yours — infinitely.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V13 — DELETE FIX ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — PULL FIX ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -994,7 +996,7 @@ body.noanim .mvcardin::after{display:none;}
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — DELETE FIX ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — PULL FIX ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -1428,8 +1430,9 @@ var LOAD_TIPS = [
 document.addEventListener('click', function(e){ try{ if(e.target && e.target.closest && e.target.closest('button')) popSound(); }catch(err){} });
 var _pullY=null;
 document.addEventListener('touchstart', function(e){ if(window._curTab==='orbit' && window.scrollY===0) _pullY=e.touches[0].clientY; }, {passive:true});
-document.addEventListener('touchmove', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.touches[0].clientY-_pullY; if(dy>24) ptrShow(dy); } }, {passive:true});
+document.addEventListener('touchmove', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.touches[0].clientY-_pullY; if(dy>24) ptrShow(dy); else ptrHide(); } }, {passive:true});
 document.addEventListener('touchend', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.changedTouches[0].clientY-_pullY; if(dy>90) ptrFire(); else ptrHide(); } _pullY=null; }, {passive:true});
+document.addEventListener('touchcancel', function(e){ ptrHide(); _pullY=null; }, {passive:true});
 function enterApp(){
   if(!S.account){ show('scrSign'); refreshSign(); return; }
   if(!S.plus) S.plus={trialStart:0,active:false,until:0,unlimited:false};
@@ -7625,14 +7628,17 @@ function infRain(){
 function ptrShow(dy){
   var z = el('ptrZone'); if(!z) return;
   z.classList.add('show'); z.classList.remove('spin');
-  z.style.transform = 'rotate(' + Math.min(360, dy*2.2) + 'deg)';
+  var inf = z.querySelector('.ptrinf'); if(inf) inf.style.transform = 'rotate(' + Math.min(360, dy*2.2) + 'deg)';
+  var lab = z.querySelector('.ptrlabel'); if(lab) lab.textContent = dy > 90 ? 'Release to refresh' : 'Pull to refresh';
 }
 function ptrHide(){
   var z = el('ptrZone'); if(!z) return;
-  z.classList.remove('show'); z.classList.remove('spin'); z.style.transform = '';
+  z.classList.remove('show'); z.classList.remove('spin');
+  var inf = z.querySelector('.ptrinf'); if(inf) inf.style.transform = '';
+  var lab = z.querySelector('.ptrlabel'); if(lab) lab.textContent = 'Pull to refresh';
 }
 function ptrFire(){
-  var z = el('ptrZone'); if(z){ z.classList.add('show'); z.classList.add('spin'); }
+  var z = el('ptrZone'); if(z){ z.classList.add('show'); z.classList.add('spin'); var inf = z.querySelector('.ptrinf'); if(inf) inf.style.transform = ''; var lab = z.querySelector('.ptrlabel'); if(lab) lab.textContent = 'Refreshing\u2026'; }
   refreshFeed();
   setTimeout(ptrHide, 750);
 }
