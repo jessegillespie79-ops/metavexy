@@ -1,0 +1,14 @@
+{
+  "name": "Metavexy",
+  "short_name": "Metavexy",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b18",
+  "theme_color": "#0082fb",
+  "description": "Metavexy \u2014 The future is yours \u2014 infinitely. Social feed, smart assistant, videos and 50 games. Created by Jesse Gillespie, Global Console Group.",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
