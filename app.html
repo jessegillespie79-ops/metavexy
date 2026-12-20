@@ -478,6 +478,97 @@ body.bigtext .small{font-size:15px;}
 .peoplerow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .peoplerow:first-child{border-top:none}
 
+
+/* ===== V13 ENJOY ===== */
+body:not(.noanim) button{transition:transform .12s ease, box-shadow .15s ease;}
+body:not(.noanim) button:active{transform:scale(.95);}
+body.noanim .page.on{animation:none;}
+body.noanim .mvcardin{animation:none;}
+.mvcardin{animation:mvcardin .4s ease both;position:relative;}
+@keyframes mvcardin{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.mvcardin::after{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:200% 100%;animation:mvshimmer .9s ease 1;pointer-events:none;}
+@keyframes mvshimmer{from{background-position:180% 0}to{background-position:-60% 0}}
+body.noanim .mvcardin::after{display:none;}
+#ptrZone{position:fixed;top:-64px;left:50%;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:var(--panel2);border:2px solid var(--gold);color:#4db2ff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:90;transition:top .25s ease;box-shadow:0 8px 24px rgba(0,0,0,.45);}
+#ptrZone.show{top:14px;}
+#ptrZone.spin{animation:mvspin .7s linear infinite;}
+#infRain{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden;display:none;}
+#infRain span{position:absolute;top:-40px;font-weight:900;animation:mvfall linear forwards;}
+@keyframes mvfall{to{transform:translateY(110vh) rotate(320deg);opacity:.2}}
+.heartburst{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:76px;pointer-events:none;z-index:5;animation:mvheart .8s ease forwards;text-shadow:0 6px 24px rgba(255,60,120,.55);}
+@keyframes mvheart{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}55%{transform:translate(-50%,-58%) scale(1)}100%{transform:translate(-50%,-90%) scale(1.05);opacity:0}}
+.heartburst i{position:absolute;font-style:normal;font-size:20px;animation:mvheartmini .8s ease forwards;}
+@keyframes mvheartmini{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--hx),var(--hy)) scale(1);opacity:0}}
+.card{position:relative;}
+.ptextbg{border-radius:16px;padding:26px 16px;text-align:center;font-size:21px;font-weight:800;line-height:1.35;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4);margin:11px 0 4px;word-break:break-word;white-space:pre-wrap;}
+.feeling{font-weight:600;color:var(--muted);font-size:13.5px;}
+.comptools{margin-top:10px;}
+.emojirow{display:flex;gap:4px;overflow-x:auto;padding:4px 0;}
+.emojirow button{flex:0 0 auto;width:42px;height:42px;font-size:21px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);}
+.feelrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.feelchip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:700;min-height:38px;}
+.feelchip.on{background:var(--gold);color:#1a1405;border-color:var(--gold);}
+.bgswrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.bgsw{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);color:#fff;font-weight:900;font-size:15px;}
+.bgsw.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold);}
+.feedtools{display:flex;gap:8px;align-items:center;margin:4px 0 2px;flex-wrap:wrap;}
+.shufflebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;min-height:42px;}
+.shufflebtn.on{background:linear-gradient(135deg,#0082fb,#7b61ff);color:#fff;border-color:transparent;}
+.shufflelabel{text-align:center;color:var(--muted);font-size:13px;font-weight:700;padding:6px 0 2px;}
+.momstrip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;}
+.momcard{flex:0 0 auto;width:118px;height:150px;border-radius:16px;border:1px solid var(--line);position:relative;overflow:hidden;color:#fff;text-align:left;padding:0;background:var(--panel2);}
+.momcard .momscene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;}
+.momcard img.momimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.momcard .momcap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 7px;font-size:11.5px;font-weight:800;background:linear-gradient(transparent,rgba(0,0,0,.72));line-height:1.25;}
+.momcard .momdemo{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;}
+.motcard{background:linear-gradient(135deg,rgba(0,130,251,.22),rgba(123,97,255,.22));border:1px solid rgba(77,178,255,.4);border-radius:20px;padding:16px 18px;margin:14px 0;}
+.motcard .motq{font-size:18px;font-weight:800;line-height:1.4;margin:6px 0 10px;}
+.spinwheel{width:190px;height:190px;margin:12px auto;border-radius:50%;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:64px;background:conic-gradient(#f7b731 0 45deg,#fc4a1a 45deg 90deg,#7b61ff 90deg 135deg,#0082fb 135deg 180deg,#38ef7d 180deg 225deg,#ff5ca8 225deg 270deg,#f5c542 270deg 315deg,#4db2ff 315deg 360deg);box-shadow:0 12px 30px rgba(0,0,0,.4);}
+.spinwheel.spinning{transition:transform 2.6s cubic-bezier(.12,.8,.16,1);}
+.spinptr{text-align:center;font-size:24px;margin-bottom:-8px;}
+.questrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);}
+.questrow:first-of-type{border-top:none;}
+.questbar{height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:5px;}
+.questbar i{display:block;height:100%;background:linear-gradient(90deg,#38ef7d,#f5c542);transition:width .4s ease;}
+.weekrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);}
+.weekrow:first-of-type{border-top:none;}
+.streakflames{font-size:15px;letter-spacing:1px;}
+.storysegs{display:flex;gap:4px;padding:10px 10px 0;}
+.storysegs i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;display:block;}
+.storysegs i b{position:absolute;inset:0;width:0;background:#fff;display:block;}
+.storynav{position:absolute;top:0;bottom:0;width:34%;background:transparent;border:none;z-index:3;}
+.storyvhead{position:relative;z-index:4;}
+.storynav.prev{left:0;}
+.storynav.next{right:0;}
+.storyview{position:relative;min-height:74vh;}
+.realcard{border:1px solid rgba(77,178,255,.45);background:linear-gradient(180deg,rgba(0,130,251,.13),var(--panel));border-radius:20px;padding:16px;margin:14px 0;}
+.realrow{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 8px;}
+.realvid{flex:0 0 auto;width:210px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2);color:var(--text);text-align:left;padding:0;}
+.realvid .rthumb{height:118px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative;background:linear-gradient(160deg,#141e30,#243b55);}
+.realvid .rthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.realvid .rmeta{padding:9px 11px;}
+.realvid .rtitle{font-weight:800;font-size:14.5px;line-height:1.3;}
+.reallabel{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;margin-top:6px;}
+.reallabel.ai{background:rgba(252,74,26,.2);color:#ff9a7a;border:1px solid rgba(252,74,26,.55);}
+.reallabel.real{background:rgba(56,239,125,.16);color:#7dffb0;border:1px solid rgba(56,239,125,.5);}
+.reallabel.mine{background:rgba(77,178,255,.16);color:#9fd4ff;border:1px solid rgba(77,178,255,.5);}
+.realnote{font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px;}
+.partyrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;}
+.partybtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;min-height:40px;}
+.partybtn.on{background:linear-gradient(135deg,#0082fb,#7b61ff);color:#fff;border-color:transparent;}
+.bgpicks{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px;}
+.bgpicks button{width:56px;height:44px;border-radius:12px;border:2px solid var(--line);}
+.bgpicks button.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold);}
+.avatar.frame-frame-champ{box-shadow:0 0 0 3px #0b0b10,0 0 0 6px #f5c542,0 0 22px rgba(245,197,66,.9);}
+.avatar.frame-frame-streak{box-shadow:0 0 0 3px #0b0b10,0 0 0 6px #ff7a3c,0 0 20px rgba(255,122,60,.85);}
+.avatar.frame-frame-explorer{box-shadow:0 0 0 3px #0b0b10,0 0 0 6px #38ef7d,0 0 20px rgba(56,239,125,.8);}
+.avatar.frame-free-frost{box-shadow:0 0 0 3px #0b0b10,0 0 0 6px #aee9ff,0 0 20px rgba(174,233,255,.85);}
+.momview{border-radius:18px;min-height:56vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;position:relative;overflow:hidden;}
+.momview img{max-width:100%;border-radius:14px;}
+.momview .momscene2{font-size:110px;line-height:1.1;}
+.surprisequiz button{display:block;width:100%;margin-top:7px;}
+.tapstar{font-size:64px;background:none;border:none;padding:8px 20px;}
+
 </style>
 </head>
 <body>
@@ -494,11 +585,11 @@ body.bigtext .small{font-size:15px;}
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is yours — infinitely.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V12 — ONLINE ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — ENJOY ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
-      <div class="triocard"><div class="tic">🎮</div><b>Luxury Game</b><span>500 games, win ★ Stars</span></div>
+      <div class="triocard"><div class="tic">🎮</div><b>Luxury Game</b><span>505 games, win ★ Stars</span></div>
       <div class="triocard"><div class="tic">🧍</div><b>Character</b><span>Dress your star, buy luxury looks</span></div>
     </div>
     <div class="fbcard">
@@ -648,9 +739,9 @@ body.bigtext .small{font-size:15px;}
       <div class="stories" id="storiesRow"></div>
       <div id="acctHomeZone"></div>
       <div id="onlineHomeZone"></div>
-      <div class="card composer">
+      <div id="momentsZone"></div><div id="motivationZone"></div><div class="card composer">
         <div class="composerrow"><div class="avatar" id="compAvatar" style="width:42px;height:42px;font-size:19px;">J</div><textarea id="orbitText" class="comppill" rows="1" maxlength="600" placeholder="What's on your mind?"></textarea><button class="photoicon" onclick="document.getElementById('orbitPhoto').click()" title="Add a photo" aria-label="Add a photo">🖼️</button></div>
-        <div class="preview" id="orbitPreview"><img id="orbitPreviewImg" alt="Photo preview"></div>
+        <div class="preview" id="orbitPreview"><img id="orbitPreviewImg" alt="Photo preview"></div><div id="composerTools"></div>
         <div class="row" style="margin-top:12px;">
           <button class="photobtn" onclick="document.getElementById('orbitPhoto').click()">📷 Photo</button>
           <input type="file" id="orbitPhoto" accept="image/*" style="display:none" onchange="pickPhoto(this,'orbit')">
@@ -659,7 +750,7 @@ body.bigtext .small{font-size:15px;}
         <p class="small" id="composerNote" style="margin:10px 0 0;">Posts save on your phone. Set up Metavexy Online to post for everyone 🌐</p>
       </div>
       <button class="charcard" id="videosCard" onclick="goTab('videos')"><span class="cce">🎬</span><span><b>Videos</b><span>😂 Funny · 💡 Life Hacks · 🛠️ Helpful · 🎮 Gaming · 🎵 Music · 🐶 Animals + more — finish one for +10 ★</span></span><span class="ccgo">›</span></button>
-      <div id="orbitFeed"></div>
+      <div id="feedTools"></div><div id="orbitFeed"></div>
       <div id="feedSentinel" style="height:8px"></div>
     </div>
 
@@ -682,7 +773,7 @@ body.bigtext .small{font-size:15px;}
     <!-- GAMES -->
     <div class="page" id="page-games">
       <h2 class="pt">Luxury Arcade</h2>
-      <p class="psub">500 games. Win ★ Stars, spend them in the Vault. Stars are game points — never real money.</p>
+      <p class="psub">505 games. Win ★ Stars, spend them in the Vault. Stars are game points — never real money.</p>
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <div style="font-weight:900;font-size:17px;">★ Your Stars</div>
@@ -700,12 +791,12 @@ body.bigtext .small{font-size:15px;}
         <button class="btn" id="chestBtn" onclick="claimBonus()">OPEN CHEST — +100 ★</button>
       </div>
       <div id="gameHub">
-        <input class="txt" id="gameSearch" placeholder="🔍 Search 500 games" oninput="searchGames(this.value)">
+        <input class="txt" id="gameSearch" placeholder="🔍 Search 505 games" oninput="searchGames(this.value)">
         <div class="betrow" id="catChips" style="flex-wrap:wrap;"></div>
         <p class="small" id="hubCount"></p>
         <div id="dailyCard"></div>
         <div class="card" id="tournCard" style="margin:8px 0;"><div style="font-weight:900;font-size:17px;">🏆 Tournament</div><p class="small">3 rounds vs bot champions (Bot Rex 🤖 · Bot Nova 🤖 · Bot King 🤖). Win all 3 for the trophy + 150 ★. Opponents are bots, not real people.</p><button class="btn" onclick="tournStart()">PLAY TOURNAMENT</button></div>
-        <div id="rowsZone"></div>
+        <div id="spinZone"></div><div id="questsZone"></div><div id="weekZone"></div><div id="rowsZone"></div>
         <div id="gridHead"></div>
         <div class="gamegrid" id="gameGrid"></div>
         <div id="showMoreZone" style="text-align:center;margin:10px 0;"></div>
@@ -805,7 +896,7 @@ body.bigtext .small{font-size:15px;}
           <button class="btn ghost" style="width:auto;padding:10px 18px;" onclick="goTab('profile')">✏️ Edit profile</button>
         </div>
       </div>
-      <div id="plusZone"></div><div id="achZone"></div><div id="delightZone"></div><div id="holidayZone"></div>
+      <div id="bgZone"></div><div id="plusZone"></div><div id="achZone"></div><div id="delightZone"></div><div id="holidayZone"></div>
       <div id="acctProfileZone"></div>
       <div id="onlineZone"></div>
       
@@ -898,7 +989,7 @@ body.bigtext .small{font-size:15px;}
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V12 — ONLINE ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — ENJOY ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -908,8 +999,8 @@ body.bigtext .small{font-size:15px;}
     <!-- VIDEOS -->
     <div class="page" id="page-videos">
       <h2 class="pt">🎬 Videos</h2>
-      <p class="psub">Every category — Funny, Life Hacks for ages 14 to 100, Helpful, Christian, Cars, Gaming, Music, Food, Animals, Sports, Space & Science, Travel, and How Metavexy Was Made. Built-in videos work offline. Finish one for +10 ★ Stars (once per video per day).</p>
-      <input class="txt" id="vidSearch" placeholder="🔍 Search videos…" oninput="renderVideos()" style="margin-bottom:4px">
+      <p class="psub">Every category — Funny, Life Hacks for ages 14 to 100, Helpful, Christian, Cars, Gaming, Music, Food, Animals, Sports, Space & Science, Travel, and How Metavexy Was Made. Built-in videos work offline. Finish one for +10 ★ Stars (once per video per day). 🎥 Real Videos up top play real recordings from the internet.</p>
+      <div id="realShelf"></div><input class="txt" id="vidSearch" placeholder="🔍 Search videos…" oninput="renderVideos()" style="margin-bottom:4px">
       <div class="vidchips" id="vidChips">
         <button class="vidchip on" data-cat="all" onclick="vidChip('all')">All</button>
         <button class="vidchip" data-cat="funny" onclick="vidChip('funny')">😂 Funny</button>
@@ -935,7 +1026,7 @@ body.bigtext .small{font-size:15px;}
         <button class="agechip" data-age="41-65" onclick="vidAgeChip('41-65')">🌳 41–65</button>
         <button class="agechip" data-age="66-100" onclick="vidAgeChip('66-100')">👑 66–100</button>
       </div>
-      <div id="vidList"></div>
+      <div style="font-weight:900;font-size:16px;margin:14px 0 2px;">🎬 Metavexy animated videos</div><p class="psub" style="margin:0 0 8px;">Cartoons made by Metavexy — not real people. Finish one for +10 ★.</p><div id="vidList"></div>
       <div id="vidSentinel" style="height:8px"></div>
       <div class="card">
         <div style="font-weight:800;font-size:16px;">📁 Your videos</div>
@@ -1142,7 +1233,7 @@ body.bigtext .small{font-size:15px;}
       <button class="vidbtn ghost" id="vidLikeBtn" onclick="vidLike()">❤️ 0</button>
       <span class="small" id="vidPayNote"></span>
     </div>
-    <div id="vidSteps" style="display:none;margin-top:12px"></div>
+    <div class="partyrow"><button class="partybtn" id="partyBtn" onclick="toggleWatchParty()">📺 Watch Party</button><button class="partybtn" id="loopBtn" onclick="toggleVidLoop()">🔁 Loop</button></div><div class="small" id="vidPartyInfo" style="margin-top:6px;font-weight:700;"></div><div id="vidSteps" style="display:none;margin-top:12px"></div>
 
     <div class="small" id="vidBlocked" style="display:none;margin-top:8px;">🚫 This link video looks blocked on this network — the built-in videos still work offline.</div>
     <div style="font-weight:800;margin-top:16px;">Up next</div>
@@ -1151,13 +1242,14 @@ body.bigtext .small{font-size:15px;}
   </div>
 </div>
 
+<div class="sheet" id="momentSheet"><div class="sheetin" style="padding:0;overflow:hidden;max-width:520px;"><div class="momview" id="momentViewBox"><div id="momentViewBody"></div></div><div style="padding:12px 14px;"><div id="momentViewCap" style="font-weight:900;font-size:16px;"></div><div class="small" id="momentViewMeta" style="margin:2px 0 8px;"></div><div style="display:flex;gap:8px;"><button class="betbtn" id="momentLikeBtn" style="flex:0 0 auto;padding:9px 14px;" onclick="momentLike()">❤️ Like</button><button class="betbtn" style="flex:0 0 auto;padding:9px 14px;" onclick="closeSheet('momentSheet')">✕ Close</button></div></div></div></div>
 <!-- STORY SHEET -->
 <div class="sheet" id="storySheet">
   <div class="sheetin" style="padding:8px">
     <div class="storyview" id="storyViewBox">
-      <div class="storyprog"><i id="storyProg"></i></div>
+      <div class="storysegs" id="storySegs"></div><button class="storynav prev" onclick="storyNav(-1)" aria-label="Previous story"></button><button class="storynav next" onclick="storyNav(1)" aria-label="Next story"></button>
       <div class="storyvhead"><div class="avatar" id="storyAvatar" style="border:3px solid #1877f2">∞</div><div style="flex:1"><div style="font-weight:800" id="storyName">Metavexy Team</div><div style="font-size:12px;opacity:.85" id="storyMeta">Demo story</div></div><button class="headicon" style="color:#fff" onclick="closeStoryView()" aria-label="Close">✕</button></div>
-      <div class="storyvbody" id="storyBody" onclick="closeStoryView()"></div>
+      <div class="storyvbody" id="storyBody" onclick="storyBodyTap(event)"></div>
     </div>
   </div>
 </div>
@@ -1194,7 +1286,7 @@ body.bigtext .small{font-size:15px;}
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="ptrZone"><span class="ptrinf">∞</span><div class="ptrlabel">Pull to refresh</div></div><div id="infRain"></div><div class="toast" id="toast"></div>
 
 <script>
 var KEY = 'metavexy_v1';
@@ -1206,9 +1298,9 @@ var pendingPhoto = { orbit:'', moment:'' };
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
+    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; if(!d.quests)d.quests={day:'',list:[],prog:{},done:{}}; if(d.spinDay===undefined)d.spinDay=''; if(!d.weekTourn)d.weekTourn={week:'',stars:0,wins:0,claimed:{}}; if(d.teaserDay===undefined)d.teaserDay=''; if(!d.profileBg)d.profileBg='infinity'; if(d.animOn===undefined)d.animOn=true; if(d.heartBurst===undefined)d.heartBurst=true; if(d.uiSounds===undefined)d.uiSounds=true; if(d.vidLoop===undefined)d.vidLoop=false; if(d.watchParty===undefined)d.watchParty=true; if(d.feedShuffle===undefined)d.feedShuffle=false; if(d.motivationDay===undefined)d.motivationDay=''; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
   }catch(e){}
-  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[] };
+  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', quests:{day:'',list:[],prog:{},done:{}}, spinDay:'', weekTourn:{week:'',stars:0,wins:0,claimed:{}}, teaserDay:'', profileBg:'infinity', animOn:true, heartBurst:true, uiSounds:true, vidLoop:false, watchParty:true, feedShuffle:false, motivationDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[] };
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -1319,7 +1411,10 @@ var LOAD_TIPS = [
   'Tip: 💡 Life Hacks now cover ages 14 to 100 — find your band!',
   'Tip: 🛠️ Helpful teaches coding, filming, and money skills — finish one for +10 ★',
   'Tip: 🎥 How Metavexy Was Made tells the building story',
-  'Tip: 🎮 500 games! 55 featured + themed editions — search any game by name',
+  'Tip: 🎮 505 games! 60 featured + themed editions — search any game by name',
+  'Tip: ❤️ Double-tap a post to like it with a heart burst',
+  'Tip: 🎡 Spin the wheel every day for bonus Stars',
+  'Tip: 🎥 Real Videos plays real recordings — check the AI or Real label!',
   'Tip: 🤖 Four smart bots wait in the Bots tab — jokes, school, everyday, coach',
   'Tip: 🧱 Block Obby has 10 parkour stages — checkpoints save your spot',
   'Tip: 🎉 On holidays Plus is FREE for everyone — the whole Vault is 0 ★',
@@ -1328,7 +1423,8 @@ var LOAD_TIPS = [
 document.addEventListener('click', function(e){ try{ if(e.target && e.target.closest && e.target.closest('button')) popSound(); }catch(err){} });
 var _pullY=null;
 document.addEventListener('touchstart', function(e){ if(window._curTab==='orbit' && window.scrollY===0) _pullY=e.touches[0].clientY; }, {passive:true});
-document.addEventListener('touchend', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.changedTouches[0].clientY-_pullY; if(dy>90) refreshFeed(); } _pullY=null; }, {passive:true});
+document.addEventListener('touchmove', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.touches[0].clientY-_pullY; if(dy>24) ptrShow(dy); } }, {passive:true});
+document.addEventListener('touchend', function(e){ if(_pullY!==null && window._curTab==='orbit'){ var dy=e.changedTouches[0].clientY-_pullY; if(dy>90) ptrFire(); else ptrHide(); } _pullY=null; }, {passive:true});
 function enterApp(){
   if(!S.account){ show('scrSign'); refreshSign(); return; }
   if(!S.plus) S.plus={trialStart:0,active:false,until:0,unlimited:false};
@@ -1346,7 +1442,7 @@ function enterApp(){
     var p = Math.min(1, (Date.now() - start) / dur);
     document.getElementById('loadPct').textContent = Math.round(p * 100) + '%';
     if(p < 1){ requestAnimationFrame(step); }
-    else { clearInterval(tipTimer); show('scrApp'); ensureBotWelcome(); renderAll(); checkDailyNotifs(); startBreakClock(); setupEndless(); mvxInit(); toast('Welcome to Metavexy ★'); }
+    else { clearInterval(tipTimer); show('scrApp'); ensureBotWelcome(); renderAll(); checkDailyNotifs(); startBreakClock(); setupEndless(); mvxInit(); initDelight(); toast('Welcome to Metavexy ★'); }
   }
   requestAnimationFrame(step);
 }
@@ -1354,7 +1450,7 @@ function tone(freq, dur){ try{ var ctx=ensureRingCtx(); if(!ctx) return; if(ctx.
 function chime(){
   try{
     var ctx = ensureRingCtx(); if(!ctx) return; if(ctx.state==='suspended'){ unlockAudio(); return; }
-    var notes = [659.25, 783.99, 1046.5];
+    var _chimePats = [[659.25, 783.99, 1046.5],[523.25, 659.25, 783.99, 1046.5],[783.99, 659.25, 880, 1174.66]]; window.__chimeIdx = ((window.__chimeIdx||0) + 1) % 3; var notes = _chimePats[window.__chimeIdx];
     notes.forEach(function(f, i){
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine'; o.frequency.value = f;
@@ -1463,7 +1559,7 @@ window.__breakAdvance = function(ms){ breakActiveMs += ms; updateBreakChip(); ch
 window.__breakRestTick = function(){ breakRestTick(); };
 window.__breakState = function(){ return { activeMs: breakActiveMs, lastAt: breakLastAt, showing: breakShowing, restLeft: breakRestLeft }; };
 function goTab(name){
-  window._curTab=name; if(name==='orbit') gamesTabTap();
+  window._curTab=name; uiTap(); if(name==='orbit') gamesTabTap();
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   var pg=document.getElementById('page-' + name); if(pg) pg.classList.add('on');
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.getAttribute('data-tab') === name); });
@@ -1524,13 +1620,13 @@ function postOrbit(){
   var photo = pendingPhoto.orbit || '';
   if(!text && !photo){ toast('Write something or add a photo ★'); return; }
   if(text && !mvxTextOk(text, 'post')) return;
-  var p = { id: uid(), text: text, photo: photo, ts: Date.now(), starred: false, kind: 'orbit', author: S.name || 'Friend', demo: false, likes: 0, liked: false, comments: [] };
+  var p = { id: uid(), text: text, photo: photo, ts: Date.now(), starred: false, kind: 'orbit', author: S.name || 'Friend', demo: false, likes: 0, liked: false, comments: [], feeling: composerFeeling, bg: photo ? '' : composerBg };
   S.posts.unshift(p);
   save();
   document.getElementById('orbitText').value = '';
   pendingPhoto.orbit = '';
   document.getElementById('orbitPreview').style.display = 'none';
-  renderAll();
+  questBump('post'); resetComposerTools(); renderAll();
   if(photo){
     toast(mvxConfigured() ? '📷 Posted on your phone ★ Photo posts stay on your phone in V12' : 'Posted to your Orbit ★ Saved on your phone');
     return;
@@ -1572,13 +1668,14 @@ function deletePost(kind, id){
   else {
     var p = findPost(id);
     if(p && p.onlineId){ mvxDeleteOnlinePost(p.onlineId); return; }
-    S.posts = S.posts.filter(function(x){ return x.id !== id; });
+    S.posts = S.posts.filter(function(x){ return String(x.id) !== String(id); });
   }
   save(); renderAll(); toast('Deleted');
 }
 function postCard(p, kind){
   var author = p.author || S.name || 'Friend';
-  var html = '<div class="card" data-pid="' + p.id + '"' + (p.demo ? '' : ' data-own="1"') + '>';
+  var html = '<div class="card mvcardin" data-pid="' + p.id + '"' + (p.demo ? '' : ' data-own="1"') + '>';
+  var idArg = (typeof p.id === 'number') ? p.id : '\'' + p.id + '\'';
   var avInner = (!p.demo&&S.profilePic) ? '<img src="'+S.profilePic+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">' : (p.demo ? '∞' : initial(author));
   var nameLine = esc(author) + (p.demo ? '<span class="vbadge">✔</span> <a class="followlink" onclick="toggleFollowTeam()">· ' + (S.followingTeam ? 'Following' : 'Follow') + '</a><span class="demobadge">Demo post</span>' : '');
   var subLine;
@@ -1588,29 +1685,30 @@ function postCard(p, kind){
   else if(!mvxSignedIn()) subLine = relTime(p.ts) + ' · 🌐 · Saved on your phone — make your Online account to post for everyone';
   else subLine = relTime(p.ts) + ' · 🌐 · Saved on your phone';
   var canPublish = !p.demo && !p.photo && !p.onlineId && mvxConfigured() && mvxSignedIn() && !_mvxBanned;
-  html += '<div class="phead2"><div class="avatar' + (p.demo ? ' ringblue' : '') + '">' + avInner + '</div><div class="pmeta"><div class="pname">' + nameLine + '</div><div class="ptime">' + subLine + '</div></div><button class="postmenu-btn" onclick="togglePostMenu(' + p.id + ')" aria-label="Post options">⋯</button><button class="postx" onclick="hidePost(' + p.id + ')" aria-label="Hide post">✕</button></div>';
-  html += '<div class="postmenu" id="pmenu-' + p.id + '" style="display:none"><button onclick="copyPostText(' + p.id + ')">📋 Copy text</button><button onclick="hidePost(' + p.id + ')">🙈 Hide post</button>' + (canPublish ? '<button onclick="mvxPublishLocal(' + p.id + ')">🌐 Post for everyone</button>' : '') + (!p.demo ? '<button onclick="deletePost(\'' + kind + '\',' + p.id + ')">🗑 Delete post</button>' : '') + '</div>';
-  if(p.text) html += '<div class="ptext">' + esc(p.text) + '</div>';
+  if(p.feeling) nameLine += ' <span class="feeling">— feeling ' + esc(p.feeling) + '</span>';
+  html += '<div class="phead2"><div class="avatar' + (p.demo ? ' ringblue' : '') + '">' + avInner + '</div><div class="pmeta"><div class="pname">' + nameLine + '</div><div class="ptime">' + subLine + '</div></div><button class="postmenu-btn" onclick="togglePostMenu(' + idArg + ')" aria-label="Post options">⋯</button><button class="postx" onclick="hidePost(' + idArg + ')" aria-label="Hide post">✕</button></div>';
+  html += '<div class="postmenu" id="pmenu-' + p.id + '" style="display:none"><button onclick="copyPostText(' + idArg + ')">📋 Copy text</button><button onclick="hidePost(' + idArg + ')">🙈 Hide post</button>' + (canPublish ? '<button onclick="mvxPublishLocal(' + p.id + ')">🌐 Post for everyone</button>' : '') + (!p.demo ? '<button onclick="deletePost(\'' + kind + '\',' + idArg + ')">🗑 Delete post</button>' : '') + '</div>';
+  if(p.text) html += (p.bg && POST_BGS[p.bg]) ? '<div class="ptextbg" style="background:' + POST_BGS[p.bg] + '">' + esc(p.text) + '</div>' : '<div class="ptext">' + esc(p.text) + '</div>';
   if(p.photo) html += '<img class="postimg" src="' + p.photo + '" alt="Post photo">';
   var likes = (p.likes || 0) + (p.liked ? 1 : 0);
   var cmts = p.comments || [];
   if(likes || cmts.length) html += '<div class="likeline">' + (likes ? '❤️ ' + likes + (likes === 1 ? ' like' : ' likes') : '') + (likes && cmts.length ? ' · ' : '') + (cmts.length ? cmts.length + (cmts.length === 1 ? ' comment' : ' comments') : '') + '</div>';
   html += '<div class="fbact">';
-  html += '<button class="' + (p.liked ? 'liked' : '') + '" onclick="toggleLike(' + p.id + ')">' + (p.liked ? '❤️ Liked' : '👍 Like') + '</button>';
-  html += '<button onclick="toggleComments(' + p.id + ')">💬 Comment</button>';
-  html += '<button onclick="sharePost(\'' + kind + '\',' + p.id + ')">↗ Share</button>';
-  if(!p.demo) html += '<button onclick="deletePost(\'' + kind + '\',' + p.id + ')">🗑 Delete</button>';
+  html += '<button class="' + (p.liked ? 'liked' : '') + '" onclick="toggleLike(' + idArg + ')">' + (p.liked ? '❤️ Liked' : '👍 Like') + '</button>';
+  html += '<button onclick="toggleComments(' + idArg + ')">💬 Comment</button>';
+  html += '<button onclick="sharePost(\'' + kind + '\',' + idArg + ')">↗ Share</button>';
+  if(!p.demo) html += '<button onclick="deletePost(\'' + kind + '\',' + idArg + ')">🗑 Delete</button>';
   html += '</div>';
   if(canPublish) html += '<div class="onlpub"><button onclick="mvxPublishLocal(' + p.id + ')">🌐 Post for everyone</button></div>';
   html += '<div class="cmtbox" id="cmt-' + p.id + '">';
   html += cmts.map(function(c){ return '<div class="cmt"><div class="avatar" style="width:32px;height:32px;font-size:14px;">' + initial(c.by) + '</div><div class="cb"><b>' + esc(c.by) + '</b>' + esc(c.text) + '</div></div>'; }).join('');
-  html += '<div class="chatrow" style="margin-top:8px;"><input class="txt" id="cmtIn-' + p.id + '" maxlength="300" placeholder="Write a comment…"><button class="sendbtn" onclick="addComment(' + p.id + ')">Post</button></div>';
+  html += '<div class="chatrow" style="margin-top:8px;"><input class="txt" id="cmtIn-' + p.id + '" maxlength="300" placeholder="Write a comment…"><button class="sendbtn" onclick="addComment(' + idArg + ')">Post</button></div>';
   html += '</div></div>';
   return html;
 }
 function findPost(id){
-  for(var i = 0; i < S.posts.length; i++){ if(S.posts[i].id === id) return S.posts[i]; }
-  for(var j = 0; j < feedExtras.length; j++){ if(feedExtras[j].id === id) return feedExtras[j]; }
+  for(var i = 0; i < S.posts.length; i++){ if(String(S.posts[i].id) === String(id)) return S.posts[i]; }
+  for(var j = 0; j < feedExtras.length; j++){ if(String(feedExtras[j].id) === String(id)) return feedExtras[j]; }
   return null;
 }
 function refreshCardInPlace(p){
@@ -1628,7 +1726,7 @@ function notifyPostEngagement(p, kind, by, text){
 }
 function toggleLike(id){
   var p = findPost(id); if(!p) return;
-  p.liked = !p.liked;
+  p.liked = !p.liked; if(p.liked) questBump('like');
   if(p.liked) notifyPostEngagement(p, 'like', S.name || 'Friend');
   if(p.poolKey){ refreshCardInPlace(p); return; }
   save(); renderFeed();
@@ -1656,7 +1754,7 @@ function seedDemo(){
   var now = Date.now();
   var demos = [
     { text: 'Welcome to Metavexy Social ∞ This is a demo post from the Metavexy Team. Tap Like, add a comment, or write your own post above — with Metavexy Online, your posts reach everyone 🌐', likes: 12, ago: 86400e3 },
-    { text: '🎮 Arcade tip: all 500 games pay ★ Stars. Win = +25 ★. Spend Stars in the Vault on crowns and luxury looks — buying never resets your character.', likes: 7, ago: 2*86400e3 },
+    { text: '🎮 Arcade tip: all 505 games pay ★ Stars. Win = +25 ★. Spend Stars in the Vault on crowns and luxury looks — buying never resets your character.', likes: 7, ago: 2*86400e3 },
     { text: '🤖 Meet the Metavexy Assistant: tap the blue Chat bubble at the top and ask it anything — math, jokes, game tips. Unlimited chat, free forever.', likes: 18, ago: 3*3600e3 },
     { text: '🛡️ Safety first: real people only in Metavexy Online, and only add people you know in real life. The Assistant is a helper bot, demo posts are labeled, and your photos and Stars stay on your phone.', likes: 4, ago: 5*3600e3 }
   ];
@@ -1674,7 +1772,7 @@ var DEMO_POOL = [
   { key:'pool-crown', text:'👑 Crown tip (demo): Vault crowns show on your character everywhere — feed, chat, and games. Buying never resets your look.', likes: 6 },
   { key:'pool-video', text:'🎬 Video pick (demo): Robot Banana Slip in 😂 Funny has a laugh meter that fills as the gags land. Finish it for +10 ★.', likes: 14 },
   { key:'pool-hack', text:'💡 Life Hacks now cover ages 14 to 100 (demo). Tap 🎬 Videos → 💡 Life Hacks and pick your age band — Grandma has hacks too!', likes: 11 },
-  { key:'pool-gcg', text:'👑 Global Console Group news (demo): Metavexy is Jesse\'s luxury social app — 500 games, unlimited chat, and videos for every age. The future is yours — infinitely.', likes: 21 },
+  { key:'pool-gcg', text:'👑 Global Console Group news (demo): Metavexy is Jesse\'s luxury social app — 505 games, unlimited chat, and videos for every age. The future is yours — infinitely.', likes: 21 },
   { key:'pool-streak', text:'🔥 Star streak (demo): open the 🎁 Daily Chest every day for +100 ★. Hit 0 Stars and you get a free +50 refill.', likes: 8 },
   { key:'pool-code', text:'💻 Level up (demo): 🛠️ Helpful now teaches Your First Line of Code. Type <h1>Hello!</h1> and watch a real title appear.', likes: 13 },
   { key:'pool-film', text:'🎥 Creator tip (demo): Film a Business Video Like a Pro teaches the exact shots — street sign, name up close, hold 3 seconds.', likes: 7 },
@@ -1694,6 +1792,13 @@ function feedNextPool(){
 function feedAppendBatch(){
   var feed = document.getElementById('orbitFeed'); if(!feed) return;
   if((feedQuery || '').trim()) return;
+  if(feedPending && feedPending.length){
+    var take = feedPending.splice(0, 6);
+    feed.insertAdjacentHTML('beforeend', take.join(''));
+    if(!feedPending.length && _feedOlderBtn){ feed.insertAdjacentHTML('beforeend', _feedOlderBtn); _feedOlderBtn = ''; }
+    feedTrim();
+    return;
+  }
   var html = '';
   for(var i = 0; i < 6; i++){
     var d = feedNextPool(); if(!d) break;
@@ -1704,6 +1809,7 @@ function feedAppendBatch(){
   if(html) feed.insertAdjacentHTML('beforeend', html);
   feedTrim();
 }
+
 function feedTrim(){
   var feed = document.getElementById('orbitFeed'); if(!feed) return;
   while(feed.children.length > 120){
@@ -1742,19 +1848,26 @@ function renderFeed(){
   online.forEach(function(p){ real.push({ ts: p.ts, html: onlinePostCard(p) }); });
   own.forEach(function(p){ real.push({ ts: p.ts, html: postCard(p, 'post') }); });
   real.sort(function(a,b){ return b.ts - a.ts; });
-  feedExtras = []; feedPoolOrder = []; feedPoolPos = 0;
+  feedExtras = []; feedPoolOrder = []; feedPoolPos = 0; feedPending = []; _feedOlderBtn = '';
   if(!real.length && !demos.length){
     feed.innerHTML = '<div class="card empty"><div class="big">🪐</div><div style="font-weight:800;">Your feed is shining and empty</div><p class="small">Post your first photo or thought above. With Metavexy Online, it reaches everyone 🌐</p></div>';
   } else {
-    feed.innerHTML = real.map(function(m){ return m.html; }).join('') + demos.map(function(p){ return postCard(p, 'post'); }).join('');
-    if(mvxConfigured() && (S.onlinePosts || []).length >= 50) feed.innerHTML += '<div style="text-align:center;margin:10px 0;"><button class="onlbtn" onclick="mvxLoadOlder()">⬇️ Load older posts</button></div>';
+    var entries = real.map(function(m){ return m.html; }).concat(demos.map(function(p){ return postCard(p, 'post'); }));
+    if(S.feedShuffle) entries = shuffleArr(entries.slice());
+    feedPending = entries.slice(10);
+    feed.innerHTML = entries.slice(0, 10).join('');
+    if(mvxConfigured() && (S.onlinePosts || []).length >= 50){
+      _feedOlderBtn = '<div style="text-align:center;margin:10px 0;"><button class="onlbtn" onclick="mvxLoadOlder()">⬇️ Load older posts</button></div>';
+      if(!feedPending.length){ feed.innerHTML += _feedOlderBtn; _feedOlderBtn = ''; }
+    }
   }
   feedAppendBatch();
   setupEndless();
 }
+
 var DEMO_STORIES = [
   { name: 'Metavexy Team', emoji: '⭐', text: 'Welcome to Metavexy Social! Tap the blue chat bubble and say hi to the Assistant.', grad: 'linear-gradient(160deg,#1877f2,#00b2ff)' },
-  { name: 'Metavexy Team', emoji: '🎮', text: '500 games are live — every win pays ★ Stars!', grad: 'linear-gradient(160deg,#7b2ff7,#f107a3)' }
+  { name: 'Metavexy Team', emoji: '🎮', text: '505 games are live — every win pays ★ Stars!', grad: 'linear-gradient(160deg,#7b2ff7,#f107a3)' }
 ];
 function renderStories(){
   var row = document.getElementById('storiesRow');
@@ -1790,37 +1903,10 @@ function postStory(){
   var pv = document.getElementById('storyPreview'); if(pv) pv.style.display = 'none';
   closeSheet('storyCreator');
   renderStories();
-  toast('📸 Story posted!');
+  questBump('story'); toast('📸 Story posted!');
 }
 function storyCardFit(t){ var n = String(t||'').length; if(n <= 12) return 21; if(n <= 30) return 16.5; if(n <= 60) return 14; return 12.5; }
 function storyViewFit(t){ var n = String(t||'').length; if(n <= 20) return 30; if(n <= 50) return 24; if(n <= 90) return 20; return 17; }
-function openStoryView(kind, i){
-  var box = document.getElementById('storyViewBox');
-  var body = document.getElementById('storyBody');
-  if(kind === 'demo'){
-    var d = DEMO_STORIES[i]; if(!d) return;
-    box.style.background = d.grad;
-    document.getElementById('storyAvatar').textContent = '∞';
-    document.getElementById('storyName').textContent = d.name;
-    document.getElementById('storyMeta').textContent = 'Demo story';
-    body.style.fontSize = storyViewFit(d.text) + 'px';
-    body.innerHTML = '<div>' + d.emoji + '<br>' + esc(d.text) + '</div>';
-  } else {
-    var st = (S.stories||[])[i]; if(!st) return;
-    box.style.background = st.grad || 'linear-gradient(160deg,#1877f2,#00b2ff)';
-    document.getElementById('storyAvatar').innerHTML = S.profilePic ? '<img src="' + S.profilePic + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">' : initial(S.name);
-    document.getElementById('storyName').textContent = S.name || 'Friend';
-    document.getElementById('storyMeta').textContent = 'Your story · ' + relTime(st.ts);
-    body.style.fontSize = storyViewFit(st.text) + 'px';
-    body.innerHTML = st.photo ? '<img src="' + st.photo + '" alt="Story photo">' : '<div>' + esc(st.text) + '</div>';
-  }
-  openSheet('storySheet');
-  var prog = document.getElementById('storyProg');
-  if(prog){ prog.style.transition = 'none'; prog.style.width = '0'; void prog.offsetWidth; prog.style.transition = 'width 4.5s linear'; prog.style.width = '100%'; }
-  clearTimeout(storyTimer);
-  storyTimer = setTimeout(closeStoryView, 4600);
-}
-function closeStoryView(){ clearTimeout(storyTimer); closeSheet('storySheet'); }
 function focusComposer(){
   var t = document.getElementById('orbitText');
   if(t){ t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.focus(); }
@@ -1850,6 +1936,7 @@ var BOT_JOKES = [
   'What do robots eat for snacks? Computer chips! 🤖',
   'Why did the cookie go to the party? It wanted to be a smart cookie! 🍪'
 ];
+BOT_JOKES.push('Why did the gamer bring string to the game? To tie the score.','What do you call a snowman in summer? A puddle with memories.','Why did the phone go to the gym? To get more bars.','What did the ocean say to the beach? Nothing, it just waved.','Why did the cookie factory hire a robot? It was great at crunching numbers.','What do you call a bear with no teeth? A gummy bear.');
 var botJokeIdx = 0;
 var LAUGH_OPENERS = [
   '😂 Haha! Okay, here is one — ',
@@ -1971,6 +2058,7 @@ function sendBotText(text){
   var msgs = botMsgsOf(id);
   msgs.push({ from: 'me', text: text, ts: Date.now() });
   if(msgs.length > 400){ msgs = msgs.slice(-400); if(id==='assistant') S.botMsgs = msgs; else S.botChats[id] = msgs; }
+  questBump('bot');
   save(); botTyping = true; renderBot();
   setTimeout(function(){
     botReplySmart(id, text, function(reply){
@@ -2371,13 +2459,13 @@ function botReply(raw){
   if(/space|science|rocket|volcano|rainbow/.test(t)) return 'Tap 🎬 Videos, then the 🔭 Space & Science chip — Rocket to the Stars, Volcano Eruption, and Rainbow Colors Mix!';
   if(/travel|beach|train|trip/.test(t)) return 'Tap 🎬 Videos, then the ✈️ Travel chip — Beach Day Trip, Mountain Train Ride, and City Lights Tour!';
   if(/video|watch|reel|movie/.test(t)) return 'Tap 🎬 Videos on the Home screen — every category works offline: Funny (with a 😂 laugh meter), Life Hacks, Helpful, Christian, Cars, Gaming, Music, Food, Animals, Sports, Space & Science, Travel, and How Metavexy Was Made. Finish a built-in video for +10 ★ Stars, once per video per day. You can add your own videos too!';
-  if(/game|play|arcade/.test(t)) return 'There are 500 games in the 🎮 Arcade (55 featured + themed editions) — tap Games, search or pick a category, and tap a game to play. Every game pays ★ Stars. Try Star Slots or Memory Match first!';
+  if(/game|play|arcade/.test(t)) return 'There are 505 games in the 🎮 Arcade (60 featured + themed editions) — tap Games, search or pick a category, and tap a game to play. Every game pays ★ Stars. Try Star Slots or Memory Match first!';
   if(/sign in|log in|password|account/.test(t)) return 'You have two accounts: your phone account (lives on this phone — Log In with email-or-phone + password; "Forgot password?" resets it here) and your 🌐 Online account (username + password, made in Profile). Never send any password to anyone.';
   if(/your name|who are you/.test(t)) return 'I am the Metavexy Assistant 🤖 — Jesse\'s helper bot inside Metavexy. Not a real person, but always here and unlimited.';
   if(/thank/.test(t)) return _pick(THANKS_REPLIES, 'thanks');
   if(/bye|goodbye|see you|good ?night|gtg|gotta go/.test(t)){ var _hr = new Date().getHours(); if(_hr >= 21 || /good ?night/.test(t)) return 'Goodnight, ' + (S.name || 'Friend') + '! 🌙 Rest up — your Stars and posts are saved right here. See you tomorrow! ∞'; return _pick(BYE_REPLIES, 'bye'); }
   if(/how are you|how'?s it going|how do you feel/.test(t)) return _pick(HOWRU_REPLIES, 'howru');
-  if(/metavexy/.test(t)) return 'Metavexy is your luxury social app: Orbit feed, Moments, 500 games, unlimited chat, Character, and the Vault — all in one ∞.';
+  if(/metavexy/.test(t)) return 'Metavexy is your luxury social app: Orbit feed, Moments, 505 games, unlimited chat, Character, and the Vault — all in one ∞.';
   if(/^\s*(yes|yeah|yep|yup|no|nope|ok|okay|cool|nice|wow|great|awesome|alright|sure|k)\s*[.!]*\s*$/.test(String(raw || '').toLowerCase())) return _pick(ACK_REPLIES, 'ack');
   return _pick(FALLBACK_REPLIES, 'fb');
 }
@@ -2472,6 +2560,7 @@ function renderAll(){
   renderChats();
   renderChest();
   renderHub();
+  renderComposerTools(); renderFeedTools(); renderMoments(); renderMotivation(); renderQuests(); renderSpin(); renderWeek(); renderRealShelf(); applyProfileBg(); renderBgPicker();
 }
 function renderCoins(){
   var fs = document.getElementById('feedStars'); if(fs) fs.textContent = S.coins;
@@ -2488,7 +2577,7 @@ function renderCoins(){
   if(av){ av.className = 'avatar outfit-' + S.char.outfit + (S.frame ? ' frame-' + S.frame : ''); av.innerHTML = S.char.base + (S.char.acc ? '<span class="acc">' + S.char.acc + '</span>' : ''); }
 }
 function frameName(f){
-  var names = { gold:'Gold Frame', diamond:'Diamond Frame', neon:'Neon Frame', crown:'Crown Frame' };
+  var names = { gold:'Gold Frame', diamond:'Diamond Frame', neon:'Neon Frame', crown:'Crown Frame', 'free-frost':'Frost Frame', 'frame-champ':'Champion Frame', 'frame-streak':'Streak Frame', 'frame-explorer':'Explorer Frame' };
   return names[f] || 'None yet';
 }
 function addCoins(n){
@@ -2505,7 +2594,7 @@ function spendCoins(n){
   if(S.coins < n){ toast('Not enough Stars — win a free game first ★'); return false; }
   S.coins -= n; save(); renderCoins(); return true;
 }
-/* ---- Arcade: 500 games ---- */
+/* ---- Arcade: 505 games ---- */
 var GAMES = [
   {id:'obby', icon:'🧱', name:'Block Obby', cat:'Arcade', desc:'Parkour courses — 10 stages, checkpoints, lava!', isNew:true, featured:true},
   {id:'builder', icon:'⛏️', name:'Block Builder', cat:'Arcade', desc:'Build your own block world + house challenge', isNew:true, featured:true},
@@ -2561,7 +2650,12 @@ var GAMES = [
   {id:'gemlanes', icon:'💎', name:'Gem Lanes', cat:'Speed', desc:'Catch falling gems in 3 lanes'},
   {id:'crownrace', icon:'👑', name:'Crown Race', cat:'Speed', desc:'Tap-race the bot to the crown'},
   {id:'diceduell', icon:'⚔️', name:'Dice Duel', cat:'Luck', desc:'Best of 3 rolls vs the bot'},
-  {id:'wordguess', icon:'📖', name:'Word Guess', cat:'Brain', desc:'Guess the word from its hint'}
+  {id:'wordguess', icon:'📖', name:'Word Guess', cat:'Brain', desc:'Guess the word from its hint'},
+  {id:'gemdash', icon:'💎', name:'Gem Dash', cat:'Speed', desc:'Tap the glowing gem 12 times', isNew:true},
+  {id:'nummerge', icon:'🔢', name:'Number Merge', cat:'Brain', desc:'Merge matching numbers up to 32', isNew:true},
+  {id:'crownmemory', icon:'👑', name:'Crown Memory', cat:'Brain', desc:'Watch the crowns, then tap them back', isNew:true},
+  {id:'bubblepop', icon:'🫧', name:'Bubble Pop', cat:'Speed', desc:'Pop 15 bubbles before 5 escape', isNew:true},
+  {id:'luckyladder', icon:'🪜', name:'Lucky Ladder', cat:'Luck', desc:'Climb 5 rungs — cash out or risk it', isNew:true}
 ];
 var G = { id:'', bet:10, timers:[], filter:'All', query:'', seeAll:'' };
 
@@ -2870,7 +2964,12 @@ var ACH = [
 function unlockAch(id){ if(!S.ach) S.ach={}; if(S.ach[id]) return; S.ach[id]=Date.now(); var a=ACH.filter(function(x){ return x.id===id; })[0]; addCoins(10, '🏅 Achievement: ' + (a?a.name:id)); toast('🏅 Achievement unlocked: ' + (a?a.icon+' '+a.name:id) + ' +10 ★'); pushNotif('🏅','Achievement: ' + (a?a.name:id), '+10 Stars earned', { noToast:true }); save(); renderAch(); }
 function checkAchievements(){ if((S.totalWins||0)>=1) unlockAch('firstwin'); if((S.totalWins||0)>=10) unlockAch('wins10'); if((S.winStreak||0)>=5) unlockAch('streak5'); if((S.quizBest||0)>=5) unlockAch('quizwhiz'); if((S.coins||0)>=500) unlockAch('rich500'); if(Object.keys(S.playedGames||{}).length>=10) unlockAch('explorer'); var lv3=Object.keys(S.gameStats||{}).some(function(k){ return (S.gameStats[k].bestLevel||1)>=3; }); if(lv3) unlockAch('level3'); if((S.tournChamp||0)>=1) unlockAch('champion'); if(S.obby && S.obby.cleared && S.obby.cleared[5]) unlockAch('obbyMaster'); }
 function renderAch(){ var z=el('achZone'); if(!z) return; var got=Object.keys(S.ach||{}).length; z.innerHTML='<div class="card"><div style="font-weight:900;font-size:17px;">🏅 Achievements · ' + got + '/' + ACH.length + '</div><p class="small">Each badge pays +10 ★ once.</p><div class="achgrid">' + ACH.map(function(a){ var on=!!(S.ach&&S.ach[a.id]); return '<div class="achcell' + (on?'':' locked') + '"><div class="aic">' + a.icon + '</div><b>' + a.name + '</b><div class="small">' + (on?'Unlocked ✓':a.hint) + '</div></div>'; }).join('') + '</div></div>'; }
-var HOWTO = { obby:'Run and jump with ◀ ▶ and JUMP. Reach the 🚩 checkpoint, dodge lava and spikes, grab ⭐ stars, and touch the 🏁 flag. Clearing a stage unlocks the next. +25 ★ first clear, +10 ★ replay.', builder:'Move with the pad or tap a cell to place/break blocks. Pick blocks (grass, wood, stone, gold, glass, crown). Build a house for the challenge: walls with a roof marker (gold/crown), a wood door, and room inside — +50 ★ once a day.', crownconnect:'Tap a column to drop your 🔴 disc. Connect 4 in a row before the bot. The bot blocks and wins when it can!', starminesweeper:'Tap cells to reveal them. Numbers count nearby 💣 mines. Flag mode marks mines. Reveal every safe cell to win — first tap is always safe.', wordladder:'Change ONE letter at a time to reach the target word. Every step must be a real word. Fewer steps = more Stars.' };
+var HOWTO = { obby:'Run and jump with ◀ ▶ and JUMP. Reach the 🚩 checkpoint, dodge lava and spikes, grab ⭐ stars, and touch the 🏁 flag. Clearing a stage unlocks the next. +25 ★ first clear, +10 ★ replay.', builder:'Move with the pad or tap a cell to place/break blocks. Pick blocks (grass, wood, stone, gold, glass, crown). Build a house for the challenge: walls with a roof marker (gold/crown), a wood door, and room inside — +50 ★ once a day.', crownconnect:'Tap a column to drop your 🔴 disc. Connect 4 in a row before the bot. The bot blocks and wins when it can!', starminesweeper:'Tap cells to reveal them. Numbers count nearby 💣 mines. Flag mode marks mines. Reveal every safe cell to win — first tap is always safe.', wordladder:'Change ONE letter at a time to reach the target word. Every step must be a real word. Fewer steps = more Stars.',
+  gemdash:'One gem glows at a time. Tap it fast! Catch 12 glowing gems to win. 3 misses and the game ends.',
+  nummerge:'Tap two matching numbers to merge them into a bigger one. Build a 32 to win!',
+  crownmemory:'Watch 5 crowns light up in order. Then tap them back in the same order to win.',
+  bubblepop:'Bubbles float up and pop on their own after a moment. Tap 15 bubbles to win. If 5 escape, the game ends.',
+  luckyladder:'Pick Left or Right on each rung. Safe sides climb you up. Cash out anytime from rung 2, or risk it all for +50 Stars!' };
 function openGameDetail(id){ var g=gameById(id); if(!g) return; var st=statFor(id); var how=HOWTO[id] || (g.variant ? (ENGINE_META.filter(function(e){ return e.id===g.engine; })[0]||{}).desc + '. Themed edition — levels make it faster/harder and pay more.' : g.desc + '. Win to earn Stars; harder difficulty pays more.'); var pays=g.variant ? ('Wins pay ' + g.payout + ' ★ + level bonus · Hard ×1.5 · Daily ×2') : 'Wins pay Stars · Hard ×1.5 · Daily Challenge ×2'; el('gdTitle').textContent=g.icon+' '+g.name; el('gdBody').innerHTML='<p class="small">' + esc(how) + '</p><div class="kv"><span>🏆 Best score</span><b>' + (st.best?('+'+st.best+' ★'):'—') + '</b></div><div class="kv"><span>⬆️ Level</span><b>' + gameLevel(id) + ' (best ' + bestLevel(id) + ')</b></div><div class="kv"><span>★ Stars it pays</span><b>' + pays + '</b></div><div class="kv"><span>🎮 Times played</span><b>' + (st.played||0) + '</b></div>' + (id===dailyGameId()?'<p class="small">⭐ This is today\'s Daily Challenge — pays DOUBLE!</p>':'') + '<button class="btn" onclick="closeSheet(\'gameDetailSheet\');openGame(\'' + id + '\')">▶ PLAY</button>'; openSheet('gameDetailSheet'); }
 var tournState = null;
 var TOURN_BOTS = [{name:'Bot Rex', icon:'🤖'}, {name:'Bot Nova', icon:'🤖'}, {name:'Bot King', icon:'🤖'}];
@@ -2933,7 +3032,7 @@ function stageWin(text, stars){
     if(bonus>0){ total+=bonus; notes.push('🔥 streak +'+bonus); }
     st.wins++; S.totalWins=(S.totalWins||0)+1; if(total > st.best) st.best = total;
     G.won=true;
-    addCoins(total); chime();
+    addCoins(total); chime(); questBump('win'); weekAdd(total, true);
     if(total>=50) confettiBurst();
     text = text.replace(/\+\d+ Stars/, '+'+total+' Stars');
     if(notes.length) text += ' ('+notes.join(' · ')+')';
@@ -2988,7 +3087,7 @@ function freePlay(){ G.playedThisOpen=true; S.played++; statFor(G.id).played++; 
 var hubShown = 40;
 function renderHubStats(){
   var el2 = document.getElementById('hubCount');
-  if(el2){ var dg=gameById(dailyGameId()); var fl=(S.winStreak||0)>1 ? ' · ' + '🔥'.repeat(Math.min(3, 1+Math.floor(S.winStreak/3))) + ' Win streak ×' + S.winStreak : ''; el2.textContent = GAMES_ALL.length + ' games (55 featured + 445 themed editions) · ' + S.played + ' played · biggest win ' + S.bigWin + ' ★ · ⭐ Daily Challenge: ' + (dg?dg.name:'') + ' pays DOUBLE today' + fl; }
+  if(el2){ var dg=gameById(dailyGameId()); var fl=(S.winStreak||0)>1 ? ' · ' + '🔥'.repeat(streakInfo(S.winStreak).flames) + ' ' + streakInfo(S.winStreak).name + ' streak ×' + S.winStreak : ''; el2.textContent = GAMES_ALL.length + ' games (60 featured + 445 themed editions) · ' + S.played + ' played · biggest win ' + S.bigWin + ' ★ · ⭐ Daily Challenge: ' + (dg?dg.name:'') + ' pays DOUBLE today' + fl; }
 }
 function hubList(){
   var list;
@@ -3056,7 +3155,7 @@ function renderHub(){
     themeOrder.forEach(function(tid){ html+='<div data-lazyrow="' + tid + '"></div>'; });
     rz.innerHTML=html;
     lazyThemeRows();
-    if(gh) gh.innerHTML='<div class="growhead" style="margin-top:16px;"><b>🎲 All 500 Games</b></div>';
+    if(gh) gh.innerHTML='<div class="growhead" style="margin-top:16px;"><b>🎲 All 505 Games</b></div>';
   } else {
     if(rz) rz.innerHTML='';
     if(gh){ var head='Games'; if(G.query) head='🔍 Results for “' + esc(G.query) + '”'; else if(G.seeAll){ var sa=G.seeAll; head = sa.indexOf('cat:')===0 ? sa.slice(4) + ' Games' : sa.indexOf('theme:')===0 ? ((THEME_MAP[sa.slice(6)]||{}).name||'') + ' Games' : sa==='fav' ? '⭐ Favorites' : sa==='recent' ? '▶️ Continue Playing' : '🔥 Popular on Metavexy'; } else head=G.filter + ' Games'; gh.innerHTML='<div class="growhead" style="margin-top:10px;"><b>' + head + '</b><button class="seeall" onclick="backToRows()">← Back to rows</button></div>'; }
@@ -4459,7 +4558,7 @@ var RENDER = {
   streak:gStreak, diceover:gDiceOver, lucky7:gLucky7, bingo:gBingo, connect3:gConnect3,
   snake:gSnake, targetorder:gTargetOrder, whack:gWhack, rhythm:gRhythm, maze:gMaze,
   tower:gTower, fishing:gFishing, gemlanes:gGemLanes, crownrace:gCrownRace, diceduell:gDiceDuell,
-  crownconnect:gCrownConnect, starminesweeper:gStarMinesweeper, wordladder:gWordLadder, obby:gObby, builder:gBuilder
+  crownconnect:gCrownConnect, starminesweeper:gStarMinesweeper, wordladder:gWordLadder, obby:gObby, builder:gBuilder, gemdash:gGemDash, nummerge:gNumMerge, crownmemory:gCrownMemory, bubblepop:gBubblePop, luckyladder:gLuckyLadder
 };
 
 
@@ -4622,6 +4721,13 @@ var VAULT = [
   { id:'xmas-santa', name:'Santa Hat', icon:'🎅', kind:'acc', acc:'🎅', price:250, holiday:true },
   { id:'xmas-antlers', name:'Reindeer Antlers', icon:'🦌', kind:'acc', acc:'🦌', price:250, holiday:true },
   { id:'xmas-globe', name:'Snow Globe Frame', icon:'🔮', kind:'frame', price:350, holiday:true },
+  { id:'acc-beanie', name:'Snow Beanie', icon:'🎿', kind:'acc', price:0, acc:'🎿', holiday:true },
+  { id:'acc-scarf', name:'Cozy Scarf', icon:'🧣', kind:'acc', price:0, acc:'🧣', holiday:true },
+  { id:'acc-treehat', name:'Tree Hat', icon:'🎄', kind:'acc', price:0, acc:'🎄', holiday:true },
+  { id:'free-frost', name:'Frost Frame', icon:'❄️', kind:'frame', price:0 },
+  { id:'frame-champ', name:'Champion Frame', icon:'🏆', kind:'frame', price:0, ach:'champion' },
+  { id:'frame-streak', name:'Streak Frame', icon:'🔥', kind:'frame', price:0, ach:'streak5' },
+  { id:'frame-explorer', name:'Explorer Frame', icon:'🗺️', kind:'frame', price:0, ach:'explorer' },
 ];
 function renderVault(){
   var el = document.getElementById('vaultList');
@@ -4629,11 +4735,11 @@ function renderVault(){
   el.innerHTML = VAULT.filter(function(it){ return !it.holiday || holidayModeOn() || S.owned.indexOf(it.id)!==-1; }).map(function(it){
     var owned = S.owned.indexOf(it.id) !== -1;
     var worn = it.kind === 'frame' && S.frame === it.id;
-    var locked = it.plusOnly && !perksOn(); var eprice = effectivePrice(it); var holFree = holidayFreeToday();
+    var locked = it.plusOnly && !perksOn(); var eprice = effectivePrice(it); var holFree = holidayFreeToday(); var achLocked = it.ach && !(S.ach && S.ach[it.ach]); var achDef = it.ach ? ACH.filter(function(a){ return a.id === it.ach; })[0] : null;
     var btn = owned
       ? (it.kind === 'frame' ? '<button class="buybtn owned" onclick="wearFrame(\'' + it.id + '\')">' + (worn ? 'Wearing ★' : 'Wear') + '</button>' : '<button class="buybtn owned">Owned ★</button>')
-      : '<button class="buybtn" onclick="buyItem(\'' + it.id + '\')">' + (locked ? '👑 Plus' : (holFree ? 'FREE 🎉 Holiday' : eprice + ' ★')) + '</button>';
-    return '<div class="vaultitem"><div class="vic">' + it.icon + '</div><div class="meta"><div style="font-weight:800;">' + it.name + (it.plusOnly ? ' <span class="drafttag">👑 PLUS</span>' : '') + '</div><div class="small">' + (it.kind === 'frame' ? 'Avatar frame' : (it.kind === 'acc' ? 'Character accessory' : 'Profile luxury')) + ' · ' + (holFree ? 'FREE today 🎉 (was ' + it.price + ' Stars)' : eprice + ' Stars (points, not money)') + '</div></div>' + btn + '</div>';
+      : '<button class="buybtn" onclick="buyItem(\'' + it.id + '\')">' + (achLocked ? '🏅 Locked' : (locked ? '👑 Plus' : (holFree ? 'FREE 🎉 Holiday' : eprice + ' ★'))) + '</button>';
+    return '<div class="vaultitem"><div class="vic">' + it.icon + '</div><div class="meta"><div style="font-weight:800;">' + it.name + (it.plusOnly ? ' <span class="drafttag">👑 PLUS</span>' : '') + '</div><div class="small">' + (it.kind === 'frame' ? 'Avatar frame' : (it.kind === 'acc' ? 'Character accessory' : 'Profile luxury')) + ' · ' + (achLocked ? '🏅 Free after the ' + (achDef ? achDef.name : 'badge') + ' badge' : (holFree ? 'FREE today 🎉 (was ' + it.price + ' Stars)' : eprice + ' Stars (points, not money)')) + '</div></div>' + btn + '</div>';
   }).join('');
 }
 function buyItem(id){
@@ -4641,6 +4747,7 @@ function buyItem(id){
   for(var i = 0; i < VAULT.length; i++){ if(VAULT[i].id === id) it = VAULT[i]; }
   if(!it || S.owned.indexOf(id) !== -1) return;
   if(it.plusOnly && !perksOn()){ toast('👑 Plus perk — unlock Metavexy Plus to buy this'); openPlus(); return; }
+  if(it.ach && !(S.ach && S.ach[it.ach])){ var ad = ACH.filter(function(a){ return a.id === it.ach; })[0]; toast('🏅 Earn the ' + (ad ? ad.name : 'badge') + ' badge first — this frame is free after that!'); return; }
   var price = effectivePrice(it);
   var free = perksOn() && S.plus && S.plus.unlimited;
   if(!free && S.coins < price){ toast('Need ' + price + ' Stars — win games to earn more ★'); return; }
@@ -4649,7 +4756,7 @@ function buyItem(id){
   if(it.kind === 'frame') S.frame = id;
   if(it.kind === 'acc') S.char.acc = it.acc;
   save(); renderCoins(); renderVault();
-  toast(it.name + ' is yours ★ ' + (price===0 ? 'FREE Holiday claim — yours forever! 🎉' : (perksOn() && S.plus && S.plus.unlimited ? 'Unlimited Stars on — no deduction!' : 'Balance: ' + S.coins)));
+  toast(it.name + ' is yours ★ ' + (price===0 ? (it.holiday ? 'FREE Holiday claim — yours forever! 🎉' : 'FREE — yours forever! 🎉') : (perksOn() && S.plus && S.plus.unlimited ? 'Unlimited Stars on — no deduction!' : 'Balance: ' + S.coins)));
   chime();
 }
 function wearFrame(id){ S.frame = id; save(); renderCoins(); renderVault(); toast(frameName(id) + ' on ★'); }
@@ -4665,7 +4772,10 @@ var OUTFITS = [
 var ACCS = [
   { id:'', e:'🚫', n:'None', price:0 }, { id:'sparkle', e:'✨', n:'Sparkle', price:0 },
   { id:'acc-hat', e:'🎩', n:'Top Hat', price:100 }, { id:'acc-shades', e:'🕶️', n:'Shades', price:150 },
-  { id:'acc-phones', e:'🎧', n:'Headphones', price:200 }, { id:'acc-crown', e:'👑', n:'Crown', price:400 }
+  { id:'acc-phones', e:'🎧', n:'Headphones', price:200 }, { id:'acc-crown', e:'👑', n:'Crown', price:400 },
+  { id:'acc-beanie', e:'🎿', n:'Snow Beanie', price:0 },
+  { id:'acc-scarf', e:'🧣', n:'Cozy Scarf', price:0 },
+  { id:'acc-treehat', e:'🎄', n:'Tree Hat', price:0 }
 ];
 function avatarHTML(){
   return '<div class="avatar outfit-' + S.char.outfit + (S.frame ? ' frame-' + S.frame : '') + '">' + S.char.base + (S.char.acc ? '<span class="acc">' + S.char.acc + '</span>' : '') + '</div>';
@@ -4985,6 +5095,14 @@ var JOKE_LIB = {
   space:['How do you organize a space party? You planet! 🪐','Why did the sun go to school? To get brighter! ☀️','What do you call a tick on the moon? A luna-tick! 🌙','Why don\'t aliens eat clowns? They taste funny! 👽','How does the moon cut its hair? Eclipse it! 🌘','What did one star say to the other? I am feeling a little spacey! ⭐','Why did the astronaut break up with the comet? It needed space! 🚀','What is an astronaut\'s favorite key on a keyboard? The space bar! ⌨️'],
   sports:['Why did the baseball team hire a baker? They needed a good batter! ⚾','What do you call a soccer player with a big imagination? A goal-getter! ⚽','Why did the golfer bring two pairs of pants? In case he got a hole in one! ⛳','What do basketball players eat for breakfast? Hoop-la cereal! 🏀','Why did the tennis ball go to the doctor? It was feeling deflated! 🎾','What do you call a race between two snails? A slow-motion replay! 🐌','Why did the football coach go to the bank? To get his quarterback! 🏈','What is a runner\'s favorite subject? Jog-raphy! 🏃']
 };
+
+JOKE_LIB.school.push('Why did the math book look so sad? It had too many problems.','Why did the pencil go to school? To get a little sharper.','What did the ruler say to the pencil? You are looking a little pointy today.','Why did the student bring a ladder to school? To reach high school.','What is the smartest kind of bee? A spelling bee.','Why did the computer go to school? To improve its memory.');
+JOKE_LIB.animals.push('What do you call a fish without eyes? A fsh.','Why do birds fly south? Because it is too far to walk.','What do you call a sleeping bull? A bulldozer.','Why did the puppy sit in the shade? It did not want to be a hot dog.','What do frogs order at a restaurant? French flies.','Why did the turtle cross the road? To get to the shell station.');
+JOKE_LIB.food.push('Why did the cookie go to the doctor? It felt crumby.','What do you call cheese that is not yours? Nacho cheese.','Why did the banana go out with the prune? Because it could not find a date.','What did the bread say to the butter? You are on a roll.','Why did the tomato blush? It saw the salad dressing.','What do you call a fake noodle? An impasta.');
+JOKE_LIB.space.push('Why did the astronaut break up with the moon? It needed space.','What do you call a star that wears sunglasses? A movie star.','Why did the sun go to school? To get brighter.','What did Mars say to Saturn? Give me a ring sometime.','Why do rockets never get hungry? They have launch every day.','What do you call a planet that sings? Neptune-y.');
+JOKE_LIB.sports.push('Why did the baseball team hire a baker? They needed a good batter.','Why do golfers carry two pairs of pants? In case they get a hole in one.','What do you call a basketball player who loves music? A slam dunk drummer.','Why did the soccer ball quit the team? It was tired of being kicked around.','What is a runner favorite drink? Jog-a-cola.','Why did the tennis ball go to the doctor? It had a bad racket.');
+JOKE_LIB.metavexy=['Why does Metavexy never get lost? It always follows the infinity road.','What does a star say when it wins a game? I am shining today.','Why did the crown go to school? To become a ruler.','What do you call a robot who loves to dance? A boogie bot.','Why is the infinity sign so calm? It knows everything comes around.','What did the trophy say to the winner? You really shine.'];
+
 var KNOCKS = [
   {s:'Lettuce', p:'Lettuce in, it is freezing out here! 🥬'},
   {s:'Cow says', p:'No, a cow says MOO! 🐄'},
@@ -5005,7 +5123,7 @@ function serveJoke(cat){
   var pick=arr[Math.floor(Math.random()*arr.length)];
   var guard=0;
   while(pick===jm.lastText && guard<8){ pick=arr[Math.floor(Math.random()*arr.length)]; guard++; }
-  jm.lastCat=cat; jm.lastText=pick; save();
+  jm.lastCat=cat; jm.lastText=pick; save(); questBump('joke');
   return pick;
 }
 function jokeOfDay(){
@@ -5031,6 +5149,9 @@ function jokeReply(raw){
     if(jm.lastCat){ jm.likes[jm.lastCat]=(jm.likes[jm.lastCat]||0)+1; save(); }
     return '😄 Yes! I will remember you like '+ (jm.lastCat||'those') +' jokes. Here is another: '+serveJoke();
   }
+  if(/ok|okay|🙂|alright|fine/.test(t)){
+    return 'Got it — okay jokes noted. Try a category: school, animals, food, space, sports, or metavexy!';
+  }
   if(/meh|not funny|👎|bad joke|boring/.test(t)){
     if(jm.lastCat){ jm.likes[jm.lastCat]=(jm.likes[jm.lastCat]||0)-1; save(); }
     return '😅 Tough crowd! Switching it up: '+serveJoke();
@@ -5038,6 +5159,7 @@ function jokeReply(raw){
   var cat=null;
   if(/school/.test(t)) cat='school'; else if(/animal|dog|fish|frog/.test(t)) cat='animals';
   else if(/food|banana|pizza/.test(t)) cat='food'; else if(/space|star|moon|planet/.test(t)) cat='space';
+  else if(/metavexy|infinity|crown|robot/.test(t)) cat='metavexy';
   else if(/sport|soccer|baseball/.test(t)) cat='sports';
   if(/joke|funny|another|more|riddle/.test(t) || jm.laughMode){
     if(/riddle/.test(t)) return null; // shared riddle engine
@@ -5061,6 +5183,15 @@ function brainyReply(raw){
   var t=' '+String(raw||'').toLowerCase().trim()+' ';
   var name=S.name||'Jesse';
   var q=brainyQuizState();
+  if(S.teaserPending && !q.active){
+    var tr = teaserCheck(t);
+    if(tr) return tr;
+  }
+  if(/brain teaser|teaser/.test(t)){
+    if(S.teaserDay === todayStr()) return { text:'🧠 You already cracked today\'s Brain Teaser! A new one arrives tomorrow. Want a quiz instead?', chips:['Quiz me','Math help'] };
+    S.teaserPending = { idx: Math.floor(Date.now()/86400000) % BRAIN_TEASERS.length, tries: 0 }; save();
+    return { text:'🧠 Brain Teaser of the Day (+5 ★ if you crack it):\n' + BRAIN_TEASERS[S.teaserPending.idx].q + '\n\nType your answer!', chips:['Hint please','Give up'] };
+  }
   if(/stop quiz|end quiz/.test(t) && q.active){ q.active=false; save(); return 'Quiz stopped! 🎒 Score: '+q.score+' correct. Say "quiz me on science" (or math, english, history) anytime.'; }
   var qm=t.match(/quiz me( on| about)? (science|math|english|history)?/);
   if(/quiz me|start (a )?quiz/.test(t)){
@@ -5156,11 +5287,11 @@ function chipsFor(id, raw, reply){
   var t=' '+String(raw||'').toLowerCase()+' ';
   if(/quiz/.test(t) || /quiz question/i.test(reply)) return ['Quiz me on math','Quiz me on science','Stop quiz'];
   if(/%|percent|math|spell/.test(t)) return ['Explain simpler','Quiz me on math','Tell me more'];
-  if(/joke|funny|laugh/.test(t)) return ['Another joke','Knock knock','Make me laugh'];
+  if(/joke|funny|laugh/.test(t)) return ['😂 Funny!','🙂 OK','😐 Meh','Another joke'];
   if(/crush|friend|rejected/.test(t)) return ['What should I say','Good friend tips','Safety tips'];
   if(/hack|money|today/.test(t)) return ['What should I do today','Money tips','Paperclip hack'];
-  if(id==='brainy') return ['Explain simpler','Quiz me on science','Study tips'];
-  if(id==='jokemachine') return ['Another joke','Knock knock','Joke of the day'];
+  if(id==='brainy') return ['Quiz me','Brain teaser','Explain simpler','Study tips'];
+  if(id==='jokemachine') return ['😂 Funny!','🙂 OK','😐 Meh','Another joke','Knock knock'];
   if(id==='everyday') return ['What should I do today','Money tips','Business tips'];
   if(id==='coach') return ['How do I talk to my crush','Good friend tips','Safety tips'];
   return ['Tell me a joke','What is 15% of 80','Quiz me'];
@@ -5717,7 +5848,7 @@ function mvxNormPost(id, raw){
     });
     cmts.sort(function(a, b){ return a.ts - b.ts; });
   }
-  return { sid: id, author: String(raw.author || ''), authorName: String(raw.authorName || raw.author || 'Friend'), base: String(raw.base || '🌟'), outfit: String(raw.outfit || 'gold'), acc: String(raw.acc || ''), text: String(raw.text || ''), ts: +raw.ts || 0, likes: likes, comments: cmts };
+  return { sid: id, author: String(raw.author || ''), authorName: String(raw.authorName || raw.author || 'Friend'), base: String(raw.base || '🌟'), outfit: String(raw.outfit || 'gold'), acc: String(raw.acc || ''), text: String(raw.text || ''), ts: +raw.ts || 0, likes: likes, comments: cmts, feeling: String(raw.feeling || ''), bg: String(raw.bg || '') };
 }
 function mvxPostVisible(p){
   if(!p || !p.author) return false;
@@ -5790,7 +5921,7 @@ function mvxRefreshOnlineCard(sid){
 }
 function mvxPublishPost(p){
   var me = mvxMe(); var ch = mvxMyChar();
-  var rec = { author: me, authorName: (onl().name || S.name || 'Friend').slice(0, 30), base: ch.base, outfit: ch.outfit, acc: ch.acc, text: p.text, ts: p.ts };
+  var rec = { author: me, authorName: (onl().name || S.name || 'Friend').slice(0, 30), base: ch.base, outfit: ch.outfit, acc: ch.acc, text: p.text, ts: p.ts, feeling: (p.feeling || '').slice(0, 30), bg: (p.bg && POST_BGS[p.bg]) ? p.bg : '' };
   return mvxPost('posts', rec).then(function(res){
     var key = res && res.name;
     if(!key) return false;
@@ -6522,7 +6653,7 @@ function onlinePostCard(p){
   var liked = !!p.likes[me];
   var isFriend = !!onl().following[p.author];
   var html = '<div class="card" data-osid="' + esc(p.sid) + '">';
-  var nameLine = esc(p.authorName) + (p.author === _mvxOwnerUser ? ' 👑' : '') + (isFriend && !mine ? '<span class="friendchip">⭐ Friend</span>' : '');
+  var nameLine = esc(p.authorName) + (p.author === _mvxOwnerUser ? ' 👑' : '') + (isFriend && !mine ? '<span class="friendchip">⭐ Friend</span>' : '') + (p.feeling ? ' <span class="feeling">— feeling ' + esc(p.feeling) + '</span>' : '');
   var subLine = relTime(p.ts) + ' · 🌐 ' + (mine ? 'Posted for everyone ✓' : 'Online post') + ' · @' + esc(p.author);
   html += '<div class="phead2">' + mvxAvatarHtml(p.base, p.outfit, p.acc, 0)
     + '<div class="pmeta"><div class="pname">' + nameLine + '</div><div class="ptime">' + subLine + '</div></div>'
@@ -6539,7 +6670,7 @@ function onlinePostCard(p){
     if(_mvxOwner) html += '<button onclick="mvxOwnerBan(\'' + esc(p.author) + '\')">👑 Ban @' + esc(p.author) + '</button>';
   }
   html += '</div>';
-  if(p.text) html += '<div class="ptext">' + esc(p.text) + '</div>';
+  if(p.text) html += (p.bg && POST_BGS[p.bg]) ? '<div class="ptextbg" style="background:' + POST_BGS[p.bg] + '">' + esc(p.text) + '</div>' : '<div class="ptext">' + esc(p.text) + '</div>';
   if(likeCount || p.comments.length) html += '<div class="likeline">' + (likeCount ? '❤️ ' + likeCount + (likeCount === 1 ? ' like' : ' likes') : '') + (likeCount && p.comments.length ? ' · ' : '') + (p.comments.length ? p.comments.length + (p.comments.length === 1 ? ' comment' : ' comments') : '') + '</div>';
   html += '<div class="fbact">'
     + '<button class="' + (liked ? 'liked' : '') + '" onclick="mvxLike(\'' + esc(p.sid) + '\')">' + (liked ? '❤️ Liked' : '👍 Like') + '</button>'
@@ -6575,12 +6706,42 @@ vidLoadMine();
 
 /* ---- Videos ---- */
 var VIDEOS = [
-  { id:'v-banana', title:'Bouncing Banana Band', cat:'funny', emoji:'🍌', dur:24, scene:'banana', desc:'Bananas bounce, slip, and bonk to a silly beat', gags:[{at:5,cap:'Oopsie!'},{at:11,cap:'BONK!'},{at:17,cap:'Wheee!'},{at:21.5,cap:'Ta-da!'}] },
-  { id:'v-stardance', title:'Silly Star Dance', cat:'funny', emoji:'⭐', dur:24, scene:'stardance', desc:'Stars spin, trip, and conga', gags:[{at:6,cap:'Oopsie!'},{at:12,cap:'So dizzy!'},{at:18,cap:'Conga line!'},{at:22,cap:'Wheee!'}] },
-  { id:'v-crownparade', title:'Goofy Crown Parade', cat:'funny', emoji:'👑', dur:24, scene:'crownparade', desc:'Crowns bounce — one lands on a robot', gags:[{at:6,cap:'Boing!'},{at:12,cap:'New king!'},{at:18,cap:'Hooray!'}] },
-  { id:'v-robotbanana', title:'Robot Banana Slip', cat:'funny', emoji:'🤖', dur:24, scene:'robotbanana', desc:'A robot slips, beeps, then dances', gags:[{at:6,cap:'Oopsie!'},{at:11,cap:'Beep boop!'},{at:17,cap:'Robot dance!'},{at:22,cap:'Wheee!'}] },
-  { id:'v-dizzycrown', title:'Dizzy Crown Spin', cat:'funny', emoji:'🌀', dur:24, scene:'dizzycrown', desc:'Crowns spin faster and faster', gags:[{at:6,cap:'Faster!'},{at:12,cap:'So dizzy!'},{at:17,cap:'Whoa!'},{at:21,cap:'Got it!'}] },
-  { id:'v-wobblyrocket', title:'Wobbly Rocket Ride', cat:'funny', emoji:'🚀', dur:24, scene:'wobblyrocket', desc:'A wobbly rocket and giggling stars', gags:[{at:6,cap:'Wobble wobble!'},{at:12,cap:'Hold on!'},{at:18,cap:'Hee hee!'},{at:22,cap:'Wheee!'}] },
+  { id:'v-banana', cat:'funny', title:'Bouncing Banana Band', dur:24, emoji:'🍌', scene:'banana', desc:'Bananas bounce, slip, and bonk to a silly beat', bg:['#ffe259','#ffa751'],
+    rich:{ sky:['#ffe9a8','#ffb347'], ground:'#f4a259', hill:'#ffc46b', sun:true,
+      props:[['🎵',.16,.3,30],['🎵',.84,.26,28],['🌼',.3,.8,24],['🌼',.7,.82,24]],
+      chars:[{t:'star',x0:.18,x1:.5,y:.6,s:64},{t:'robot',x0:.82,x1:.62,y:.6,s:58}] },
+    rbeats:[{at:0,cap:'The banana band is warming up!',act:'talk',who:0},{at:3,cap:'Bounce, bounce, bounce!',act:'dance',who:1},{at:6,cap:'Oopsie! A slip!',act:'fall',who:0,gag:1},{at:9,cap:'Up and dancing again!',act:'jump',who:0},{at:12,cap:'BONK!',act:'spin',who:1,gag:1},{at:15,cap:'The crowd goes wild!',act:'wave',who:0},{at:18,cap:'Wheee! Big finish!',act:'jump',who:1,gag:1},{at:21,cap:'Ta-da! Encore!',act:'dance',who:0,gag:1}],
+    gags:[{at:6,cap:'Oopsie!'},{at:9,cap:'Bounce back!'},{at:12,cap:'BONK!'},{at:15,cap:'Wiggle wiggle!'},{at:18,cap:'Wheee!'},{at:21,cap:'Ta-da!'}] },
+  { id:'v-stardance', cat:'funny', title:'Silly Star Dance', dur:24, emoji:'⭐', scene:'stardance', desc:'Stars spin, trip, and conga', bg:['#141e30','#243b55'],
+    rich:{ sky:['#10182e','#2b3f6e'], ground:'#1d2b4d', hill:'#263a63', moon:true,
+      props:[['⭐',.14,.24,26],['⭐',.86,.2,24],['🎵',.5,.18,26]],
+      chars:[{t:'star',x0:.2,x1:.45,y:.58,s:66},{t:'star',x0:.8,x1:.6,y:.62,s:50}] },
+    rbeats:[{at:0,cap:'The stars are ready to boogie!',act:'talk',who:0},{at:3,cap:'Twinkle, twinkle, wiggle!',act:'dance',who:1},{at:6,cap:'Whoa! A tumble!',act:'fall',who:0,gag:1},{at:9,cap:'Back up, still shining!',act:'jump',who:0},{at:12,cap:'Dizzy spin time!',act:'spin',who:1,gag:1},{at:15,cap:'Double star jump!',act:'jump',who:0},{at:18,cap:'The star train rolls!',act:'dance',who:1,gag:1},{at:21,cap:'Shine on, stars!',act:'wave',who:0,gag:1}],
+    gags:[{at:6,cap:'Whoa!'},{at:9,cap:'Still shining!'},{at:12,cap:'Dizzy!'},{at:15,cap:'Boing!'},{at:18,cap:'All aboard!'},{at:21,cap:'Shine on!'}] },
+  { id:'v-crownparade', cat:'funny', title:'Goofy Crown Parade', dur:24, emoji:'👑', scene:'crownparade', desc:'Crowns bounce — one lands on a robot', bg:['#fdfbfb','#ebedee'],
+    rich:{ sky:['#dff3ff','#aee3ff'], ground:'#b9c4d0', hill:'#d5e9f7', sun:true,
+      props:[['🎈',.14,.26,30],['🎈',.86,.24,28],['🎉',.5,.16,26]],
+      chars:[{t:'robot',x0:.78,x1:.7,y:.6,s:58},{t:'star',x0:.16,x1:.4,y:.58,s:62}] },
+    rbeats:[{at:0,cap:'The parade is starting!',act:'talk',who:1},{at:3,cap:'March, march, march!',act:'dance',who:1},{at:6,cap:'A wobble!',act:'sneeze',who:0,gag:1},{at:9,cap:'Keep marching!',act:'jump',who:1},{at:12,cap:'A crown lands perfectly!',act:'wave',who:0,gag:1},{at:15,cap:'The robot looks royal!',act:'talk',who:0},{at:18,cap:'Confetti time!',act:'dance',who:1,gag:1},{at:21,cap:'Best parade ever!',act:'wave',who:1,gag:1}],
+    gags:[{at:6,cap:'Wobble!'},{at:9,cap:'March on!'},{at:12,cap:'Perfect fit!'},{at:15,cap:'So royal!'},{at:18,cap:'Confetti!'},{at:21,cap:'Hooray!'}] },
+  { id:'v-robotbanana', cat:'funny', title:'Robot Banana Slip', dur:24, emoji:'🤖', scene:'robotbanana', desc:'A robot slips, beeps, then dances', bg:['#dfe6e9','#b2bec3'],
+    rich:{ sky:['#e8f4ff','#cfe4f7'], ground:'#9fb2c4', hill:'#dbe9f5', sun:true,
+      props:[['🍌',.55,.8,30],['🌼',.2,.82,22],['🌼',.82,.82,22]],
+      chars:[{t:'robot',x0:.2,x1:.55,y:.6,s:64},{t:'puppy',x0:.86,x1:.68,y:.64,s:50}] },
+    rbeats:[{at:0,cap:'Beep boop, walk time!',act:'talk',who:0},{at:3,cap:'Watch the banana peel!',act:'talk',who:1},{at:6,cap:'SLIP!',act:'fall',who:0,gag:1},{at:9,cap:'Stars everywhere!',act:'sad',who:0},{at:12,cap:'Are you okay, robot?',act:'talk',who:1},{at:15,cap:'All good! Dance break!',act:'dance',who:0,gag:1},{at:18,cap:'Puppy joins the dance!',act:'jump',who:1,gag:1},{at:21,cap:'Best slip ever!',act:'wave',who:0,gag:1}],
+    gags:[{at:6,cap:'SLIP!'},{at:9,cap:'Stars!'},{at:12,cap:'You okay?'},{at:15,cap:'Dance break!'},{at:18,cap:'Puppy power!'},{at:21,cap:'Ta-da!'}] },
+  { id:'v-dizzycrown', cat:'funny', title:'Dizzy Crown Spin', dur:24, emoji:'🌀', scene:'dizzycrown', desc:'Crowns spin faster and faster', bg:['#a29bfe','#6c5ce7'],
+    rich:{ sky:['#c9b8ff','#8f7bf0'], ground:'#7a68d8', hill:'#a68ef5', sun:true,
+      props:[['⭐',.14,.22,26],['⭐',.86,.22,26],['🌀',.5,.16,26]],
+      chars:[{t:'star',x0:.3,x1:.5,y:.58,s:62},{t:'robot',x0:.74,x1:.62,y:.6,s:56}] },
+    rbeats:[{at:0,cap:'Spin time!',act:'talk',who:0},{at:3,cap:'Round and round!',act:'spin',who:1},{at:6,cap:'Faster!',act:'spin',who:0,gag:1},{at:9,cap:'So dizzy!',act:'sneeze',who:1,gag:1},{at:12,cap:'Wobble wobble!',act:'fall',who:0,gag:1},{at:15,cap:'Up again!',act:'jump',who:0},{at:18,cap:'The crown flies!',act:'jump',who:1,gag:1},{at:21,cap:'Perfect landing!',act:'wave',who:0,gag:1}],
+    gags:[{at:6,cap:'Faster!'},{at:9,cap:'Dizzy!'},{at:12,cap:'Wobble!'},{at:15,cap:'Up again!'},{at:18,cap:'It flies!'},{at:21,cap:'Perfect!'}] },
+  { id:'v-wobblyrocket', cat:'funny', title:'Wobbly Rocket Ride', dur:24, emoji:'🚀', scene:'wobblyrocket', desc:'A wobbly rocket and giggling stars', bg:['#0f0c29','#302b63'],
+    rich:{ sky:['#0d1030','#2a2f66'], ground:'#1c2048', hill:'#242a5c', moon:true,
+      props:[['⭐',.16,.2,26],['⭐',.84,.26,24],['🌙',.72,.14,28]],
+      chars:[{t:'robot',x0:.3,x1:.5,y:.56,s:60},{t:'star',x0:.78,x1:.64,y:.5,s:54}] },
+    rbeats:[{at:0,cap:'Blast off soon!',act:'talk',who:0},{at:3,cap:'Wobble wobble!',act:'sneeze',who:0,gag:1},{at:6,cap:'Hold on tight!',act:'talk',who:1},{at:9,cap:'Loop the loop!',act:'spin',who:0,gag:1},{at:12,cap:'We are flying!',act:'jump',who:1,gag:1},{at:15,cap:'Star waves hello!',act:'wave',who:1},{at:18,cap:'Giggle break!',act:'dance',who:0,gag:1},{at:21,cap:'Safe landing!',act:'jump',who:0,gag:1}],
+    gags:[{at:3,cap:'Wobble!'},{at:6,cap:'Hold on!'},{at:9,cap:'Loop!'},{at:12,cap:'Flying!'},{at:15,cap:'Hello!'},{at:18,cap:'Giggle!'},{at:21,cap:'Landed!'}] },
   { id:'v-code', title:'Your First Line of Code', cat:'helpful', emoji:'💻', dur:38, scene:'act', bg:['#141e30','#243b55'], desc:'Type one line of HTML and see it work', beats:[{c:'A blank page, waiting for you',p:[['💻',0.5,0.5,62],['📄',0.5,0.3,40]]},{c:'Type: <h1>Hello!</h1>',p:[['⌨️',0.5,0.62,48],['💻',0.5,0.42,56],['🔤',0.5,0.25,36]]},{c:'<h1> means: BIG TITLE!',p:[['💻',0.5,0.45,58],['🔠',0.5,0.25,46],['⭐',0.72,0.35,34]]},{c:'Press run — watch it appear!',p:[['▶️',0.35,0.4,44],['💻',0.58,0.5,58],['👀',0.5,0.25,38]]},{c:'HELLO! Your title is live!',p:[['🎉',0.35,0.35,42],['💻',0.55,0.52,60],['⭐',0.72,0.35,36]]},{c:'Every website starts just like this',p:[['🌐',0.5,0.4,52],['💻',0.5,0.65,48],['🚀',0.72,0.3,38]]}] },
   { id:'v-website', title:'How a Website Goes Live', cat:'helpful', emoji:'🌐', dur:38, scene:'act', bg:['#1877f2','#00b2ff'], desc:'From files on your computer to a link for everyone', beats:[{c:'Your site starts as files',p:[['📁',0.5,0.5,56],['📄',0.35,0.4,38],['🖼️',0.65,0.4,38]]},{c:'Upload them to a free host',p:[['⬆️',0.5,0.35,46],['📁',0.5,0.6,50],['☁️',0.5,0.22,42]]},{c:'The host keeps them online 24/7',p:[['☁️',0.5,0.4,56],['🌐',0.5,0.65,48],['🕐',0.72,0.3,34]]},{c:'You get your own link',p:[['🔗',0.5,0.4,50],['🌐',0.5,0.62,46],['✨',0.72,0.32,34]]},{c:'Anyone can tap and visit',p:[['📱',0.35,0.5,50],['📱',0.65,0.5,50],['🌐',0.5,0.3,42]]},{c:'That is how GCG AI goes live!',p:[['👑',0.5,0.35,50],['🌐',0.5,0.62,48],['🚀',0.72,0.3,38]]}] },
   { id:'v-filmpro', title:'Film a Business Video Like a Pro', cat:'helpful', emoji:'🎥', dur:42, scene:'act', bg:['#f7b731','#fc4a1a'], desc:'The exact shots that prove a real business', beats:[{c:'Start outside: street sign + building',p:[['🪧',0.35,0.45,48],['🏢',0.62,0.5,54],['🎥',0.5,0.28,40]]},{c:'Walk in, name up close',p:[['🎥',0.4,0.5,48],['👑',0.6,0.45,50],['🚶',0.3,0.62,38]]},{c:'Hold the name shot: 3 seconds',p:[['👑',0.5,0.45,58],['⏱️',0.5,0.25,42],['🎥',0.72,0.55,38]]},{c:'Unlock the door on camera',p:[['🔓',0.45,0.5,48],['🚪',0.62,0.5,52],['🎥',0.3,0.35,38]]},{c:'Show your tools working',p:[['🔧',0.4,0.5,46],['🖥️',0.62,0.5,50],['✨',0.5,0.3,34]]},{c:'End on your card — one smooth take!',p:[['🎬',0.5,0.35,48],['💳',0.5,0.58,46],['⭐',0.72,0.35,36]]}] },
@@ -6634,13 +6795,89 @@ var VIDEOS = [
   { id:'v-neondrive', title:'Neon Night Drive', cat:'cars', emoji:'🌃', dur:24, scene:'neondrive', desc:'A glowing night road trip' },
   { id:'v-goldenhwy', title:'Golden Highway', cat:'cars', emoji:'🛣️', dur:24, scene:'goldenhwy', desc:'Sunset cruise down the highway' },
   { id:'v-turboracer', title:'Turbo Star Racer', cat:'cars', emoji:'🏎️', dur:24, scene:'turboracer', desc:'Fast stars on the race track' }
+,
+  { id:'v-puppy', cat:'funny', title:'Puppy Bubble Chase', dur:26, emoji:'🐶', scene:'gen', bg:['#c8f4e4','#e8f8f5'],
+    rich:{ sky:['#b8ecff','#e6fbff'], ground:'#8fd8a8', hill:'#c9f2d4', sun:true,
+      props:[['🫧',.2,.3,26],['🫧',.8,.24,24],['🌼',.3,.82,22],['🌼',.72,.82,22]],
+      chars:[{t:'puppy',x0:.16,x1:.45,y:.62,s:62},{t:'star',x0:.84,x1:.62,y:.58,s:54}] },
+    rbeats:[{at:0,cap:'Bubbles everywhere!',act:'talk',who:1},{at:3,cap:'Puppy sees a bubble!',act:'jump',who:0},{at:6,cap:'POP!',act:'jump',who:0,gag:1},{at:9,cap:'One on the nose!',act:'sneeze',who:0,gag:1},{at:13,cap:'Chase that big one!',act:'dance',who:0},{at:16,cap:'Almost... POP!',act:'fall',who:0,gag:1},{at:19,cap:'Bubble shower!',act:'jump',who:1,gag:1},{at:22,cap:'Best bubble day ever!',act:'wave',who:0,gag:1}],
+    gags:[{at:6,cap:'POP!'},{at:9,cap:'Nose bubble!'},{at:13,cap:'Chase it!'},{at:16,cap:'So close!'},{at:19,cap:'Bubble rain!'},{at:22,cap:'Hooray!'}] },
+  { id:'v-danceoff', cat:'funny', title:'Robot Dance-Off', dur:26, emoji:'🕺', scene:'gen', bg:['#2b1055','#7597de'],
+    rich:{ sky:['#24104d','#5a3fae'], ground:'#3a2a6e', hill:'#4a3690', moon:true,
+      props:[['🎵',.16,.24,26],['🎵',.84,.24,26],['🪩',.5,.14,30]],
+      chars:[{t:'robot',x0:.24,x1:.38,y:.6,s:62},{t:'robot',x0:.78,x1:.64,y:.6,s:56}] },
+    rbeats:[{at:0,cap:'Dance-off time!',act:'talk',who:0},{at:3,cap:'Robot one busts a move!',act:'dance',who:0},{at:7,cap:'Robot two answers!',act:'spin',who:1,gag:1},{at:10,cap:'Beep boop groove!',act:'dance',who:0},{at:14,cap:'The spin move!',act:'spin',who:1,gag:1},{at:17,cap:'Both robots together!',act:'jump',who:0,gag:1},{at:20,cap:'Freeze pose!',act:'wave',who:1,gag:1},{at:23,cap:'Everybody wins!',act:'dance',who:0,gag:1}],
+    gags:[{at:7,cap:'Your turn!'},{at:10,cap:'Groove!'},{at:14,cap:'Spin move!'},{at:17,cap:'Together!'},{at:20,cap:'Freeze!'},{at:23,cap:'Winners!'}] },
+  { id:'v-penguin', cat:'funny', title:'Penguin Ice Slide', dur:26, emoji:'🐧', scene:'gen', bg:['#a8e6ff','#e8fbff'],
+    rich:{ sky:['#aee9ff','#eafcff'], ground:'#dff7ff', hill:'#ffffff', sun:true,
+      props:[['❄️',.16,.2,24],['❄️',.84,.26,24],['⛄',.86,.66,36]],
+      chars:[{t:'penguin',x0:.18,x1:.5,y:.62,s:60},{t:'penguin',x0:.82,x1:.64,y:.64,s:48}] },
+    rbeats:[{at:0,cap:'The ice is perfect today!',act:'talk',who:0},{at:3,cap:'Waddle, waddle...',act:'dance',who:0},{at:7,cap:'SLIDE!',act:'fall',who:0,gag:1},{at:10,cap:'Wheee!',act:'jump',who:1,gag:1},{at:14,cap:'Belly slide race!',act:'dance',who:0},{at:17,cap:'Snowball splash!',act:'sneeze',who:1,gag:1},{at:20,cap:'Double slide!',act:'jump',who:0,gag:1},{at:23,cap:'Ice champions!',act:'wave',who:0,gag:1}],
+    gags:[{at:7,cap:'SLIDE!'},{at:10,cap:'Wheee!'},{at:14,cap:'Race!'},{at:17,cap:'Splash!'},{at:20,cap:'Double!'},{at:23,cap:'Champions!'}] },
+  { id:'v-parrot', cat:'animals', title:'Parrot Talent Show', dur:26, emoji:'🦜', scene:'gen', bg:['#d4f5d0','#f0ffe8'],
+    rich:{ sky:['#b8f0ff','#eafff2'], ground:'#7ec850', hill:'#a8e063', sun:true,
+      props:[['🌴',.12,.55,44],['🌺',.85,.78,26],['🎤',.5,.3,26]],
+      chars:[{t:'parrot',x0:.3,x1:.5,y:.56,s:62},{t:'turtle',x0:.8,x1:.66,y:.66,s:52}] },
+    rbeats:[{at:0,cap:'Welcome to the talent show!',act:'talk',who:0},{at:3,cap:'Parrot sings a tune!',act:'dance',who:0},{at:7,cap:'Turtle taps the beat!',act:'jump',who:1},{at:10,cap:'Squawk solo!',act:'spin',who:0,gag:1},{at:14,cap:'Encore! Encore!',act:'wave',who:1},{at:17,cap:'The big note!',act:'jump',who:0,gag:1},{at:20,cap:'Flowers for the star!',act:'wave',who:0},{at:23,cap:'Talent show winners!',act:'dance',who:0,gag:1}],
+    gags:[{at:10,cap:'Squawk!'},{at:17,cap:'Big note!'},{at:23,cap:'Winners!'}] },
+  { id:'v-turtle', cat:'animals', title:'Turtle Race Day', dur:26, emoji:'🐢', scene:'gen', bg:['#d4f5d0','#f0ffe8'],
+    rich:{ sky:['#b8f0ff','#eafff2'], ground:'#7ec850', hill:'#a8e063', sun:true,
+      props:[['🏁',.88,.6,34],['🌼',.2,.82,22],['🌼',.6,.84,22]],
+      chars:[{t:'turtle',x0:.16,x1:.55,y:.64,s:60},{t:'puppy',x0:.3,x1:.7,y:.6,s:52}] },
+    rbeats:[{at:0,cap:'Race day is here!',act:'talk',who:1},{at:3,cap:'Ready... set... GO!',act:'jump',who:0},{at:7,cap:'Puppy zooms ahead!',act:'dance',who:1},{at:10,cap:'Turtle keeps going!',act:'talk',who:0},{at:14,cap:'Puppy takes a nap break!',act:'fall',who:1,gag:1},{at:17,cap:'Slow and steady wins!',act:'jump',who:0,gag:1},{at:20,cap:'Almost there!',act:'dance',who:0},{at:23,cap:'Turtle wins the race!',act:'wave',who:0,gag:1}],
+    gags:[{at:14,cap:'Nap time?'},{at:17,cap:'Steady!'},{at:23,cap:'Winner!'}] },
+  { id:'v-skate', cat:'sports', title:'Star Skateboard Tricks', dur:26, emoji:'🛹', scene:'gen', bg:['#ffd9a0','#fff3d6'],
+    rich:{ sky:['#ffd9a0','#fff6e0'], ground:'#c9ced6', hill:'#e8e2d0', sun:true,
+      props:[['🛹',.5,.8,34],['🏆',.88,.3,30],['⭐',.14,.22,24]],
+      chars:[{t:'star',x0:.2,x1:.5,y:.56,s:64},{t:'robot',x0:.82,x1:.66,y:.6,s:54}] },
+    rbeats:[{at:0,cap:'Skate park time!',act:'talk',who:0},{at:3,cap:'Rolling in!',act:'dance',who:0},{at:7,cap:'First trick: the hop!',act:'jump',who:0},{at:10,cap:'Robot cheers!',act:'wave',who:1},{at:14,cap:'The big spin!',act:'spin',who:0,gag:1},{at:17,cap:'Wobbly landing!',act:'sneeze',who:0,gag:1},{at:20,cap:'Perfect trick!',act:'jump',who:0,gag:1},{at:23,cap:'Skate champion!',act:'wave',who:0,gag:1}],
+    gags:[{at:14,cap:'Spin!'},{at:17,cap:'Wobble!'},{at:20,cap:'Perfect!'},{at:23,cap:'Champion!'}] },
+  { id:'v-moon', cat:'space', title:'Moon Landing Parade', dur:26, emoji:'🌙', scene:'gen', bg:['#0d1030','#2a2f66'],
+    rich:{ sky:['#0a0e2e','#232a5e'], ground:'#b8c4d8', hill:'#8fa3c4', moon:true,
+      props:[['⭐',.14,.2,24],['⭐',.86,.24,24],['🚀',.84,.6,44]],
+      chars:[{t:'robot',x0:.2,x1:.45,y:.6,s:60},{t:'star',x0:.6,x1:.62,y:.56,s:52}] },
+    rbeats:[{at:0,cap:'Touchdown on the Moon!',act:'talk',who:0},{at:3,cap:'First moon bounce!',act:'jump',who:0},{at:7,cap:'Floaty parade time!',act:'dance',who:1},{at:10,cap:'Moon dust poof!',act:'sneeze',who:0,gag:1},{at:14,cap:'Star waves from the Moon!',act:'wave',who:1},{at:17,cap:'Giant moon jump!',act:'jump',who:0,gag:1},{at:20,cap:'Parade across the craters!',act:'dance',who:0},{at:23,cap:'Moon mission complete!',act:'wave',who:0,gag:1}],
+    gags:[{at:10,cap:'Poof!'},{at:17,cap:'Giant jump!'},{at:23,cap:'Complete!'}] },
+  { id:'v-drum', cat:'music', title:'Drum Circle Party', dur:26, emoji:'🥁', scene:'gen', bg:['#3b1d5e','#7b2d8b'],
+    rich:{ sky:['#2e1650','#6e2a80'], ground:'#4a2560', hill:'#5e3280', moon:true,
+      props:[['🥁',.5,.78,40],['🎵',.16,.24,26],['🎵',.84,.24,26]],
+      chars:[{t:'star',x0:.26,x1:.4,y:.58,s:60},{t:'robot',x0:.76,x1:.62,y:.6,s:56}] },
+    rbeats:[{at:0,cap:'Feel the beat!',act:'talk',who:0},{at:3,cap:'Boom boom boom!',act:'dance',who:0},{at:7,cap:'Robot adds the rhythm!',act:'dance',who:1},{at:10,cap:'Faster now!',act:'jump',who:0,gag:1},{at:14,cap:'Spin solo!',act:'spin',who:1,gag:1},{at:17,cap:'Everybody clap!',act:'wave',who:0},{at:20,cap:'The big finish!',act:'jump',who:0,gag:1},{at:23,cap:'Encore!',act:'dance',who:1,gag:1}],
+    gags:[{at:10,cap:'Faster!'},{at:14,cap:'Solo!'},{at:20,cap:'Big finish!'},{at:23,cap:'Encore!'}] },
+  { id:'v-hack-desk', cat:'hacks', age:'14-17', ageLabel:'Ages 14–17', title:'Two-Minute Desk Reset', dur:28, emoji:'🧹', scene:'act', bg:['#dbeafe','#eff6ff'],
+    beats:[
+      { c:'Your desk is a mess. Two minutes fixes it!', p:[['🗑️',.3,.55,56],['📚',.55,.5,50],['📄',.72,.62,44]] },
+      { c:'Grab a trash bag. Everything trash goes in.', p:[['🗑️',.35,.55,64],['📄',.6,.45,40],['✨',.75,.35,36]] },
+      { c:'Stack books in one neat pile.', p:[['📚',.5,.55,64],['✨',.68,.4,36],['📄',.3,.65,36]] },
+      { c:'Pens and pencils go in one cup.', p:[['🥤',.5,.5,56],['✏️',.42,.42,36],['✏️',.58,.42,36]] },
+      { c:'Wipe the top clean.', p:[['🧽',.5,.55,56],['✨',.66,.4,40],['✨',.34,.4,36]] },
+      { c:'Done! A clean desk feels great.', p:[['✨',.5,.45,64],['⭐',.68,.35,40],['⭐',.32,.35,40]] }
+    ] },
+  { id:'v-hack-jar', cat:'hacks', age:'66-100', ageLabel:'Ages 66–100', title:'Easy Jar Opener Trick', dur:28, emoji:'🫙', scene:'act', bg:['#fef3c7','#fffbeb'],
+    beats:[
+      { c:'A tight jar lid? Try this gentle trick.', p:[['🫙',.5,.5,64],['💪',.3,.4,40]] },
+      { c:'Wrap a rubber band around the lid.', p:[['🫙',.5,.5,64],['⭕',.5,.42,48]] },
+      { c:'The band gives your hand extra grip.', p:[['✋',.35,.45,48],['🫙',.55,.5,60]] },
+      { c:'Hold the jar steady on a towel.', p:[['🧺',.5,.68,56],['🫙',.5,.5,56]] },
+      { c:'Twist slowly. No straining needed.', p:[['🔄',.5,.4,48],['🫙',.5,.55,56]] },
+      { c:'Pop! Open. Easy and safe.', p:[['✨',.5,.4,56],['🫙',.5,.58,56],['⭐',.7,.35,36]] }
+    ] },
+  { id:'v-help-pass', cat:'helpful', title:'Make a Strong Password', dur:28, emoji:'🔐', scene:'act', bg:['#e0e7ff','#eef2ff'],
+    beats:[
+      { c:'A strong password keeps your accounts safe.', p:[['🔐',.5,.5,64],['🛡️',.3,.4,40]] },
+      { c:'Pick 3 words you remember, like sunny-tiger-42.', p:[['☀️',.32,.45,48],['🐯',.5,.45,48],['4️⃣',.68,.45,40]] },
+      { c:'Long passwords are hard to guess.', p:[['📏',.5,.5,56],['🔐',.5,.35,40]] },
+      { c:'Never use your birthday or your name.', p:[['🚫',.35,.45,48],['🎂',.55,.5,48]] },
+      { c:'Never share your password with anyone.', p:[['🤐',.5,.45,56],['🔐',.68,.4,40]] },
+      { c:'Strong password, safe account!', p:[['✨',.5,.4,56],['🛡️',.5,.58,52],['⭐',.7,.35,36]] }
+    ] },
 ];
 var VID_CATS = { funny:'😂 Funny', hacks:'💡 Life Hacks', helpful:'🛠️ Helpful', christian:'✝️ Christian', cars:'🚗 Cars', gaming:'🎮 Gaming', music:'🎵 Music', food:'🍔 Food', animals:'🐶 Animals', sports:'⚽ Sports', space:'🔭 Space & Science', travel:'✈️ Travel', made:'🎥 How Metavexy Was Made', mine:'📁 Mine' };
 var vidCat = 'all';
 var vidAge = 'all';
 var vidCur = null, vidPlaying = false, vidT = 0, vidRaf = 0, vidLast = 0, vidAudio = null, vidEmbedTimer = 0;
 var vidObjUrls = {};
-function vidById(id){ for(var i=0;i<VIDEOS.length;i++) if(VIDEOS[i].id===id) return VIDEOS[i]; for(var j=0;j<(S.myVideos||[]).length;j++) if(S.myVideos[j].id===id) return S.myVideos[j]; return null; }
+function vidById(id){ var st = starterVideo(id); if(st) return st; for(var i=0;i<VIDEOS.length;i++) if(VIDEOS[i].id===id) return VIDEOS[i]; for(var j=0;j<(S.myVideos||[]).length;j++) if(S.myVideos[j].id===id) return S.myVideos[j]; return null; }
 function vidChip(c){ vidCat = c; document.querySelectorAll('.vidchip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-cat')===c); }); var ar = document.getElementById('vidAgeChips'); if(ar) ar.style.display = c === 'hacks' ? 'flex' : 'none'; renderVideos(); }
 function vidAgeChip(a){ vidAge = a; document.querySelectorAll('.agechip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-age')===a); }); renderVideos(); }
 function vidLikeCount(id){ return S.videoLikes[id] ? 1 : 0; }
@@ -6663,7 +6900,7 @@ function renderVideos(){
 function vidCardHTML(v){
     var thumb = v.cat === 'mine' ? (v.kind === 'link' ? '🔗' : '📁') : v.emoji;
     var bg = v.bg ? ('linear-gradient(160deg,' + v.bg[0] + ',' + v.bg[1] + ')') : v.cat === 'funny' ? 'linear-gradient(160deg,#f7b731,#fc4a1a)' : v.cat === 'helpful' ? 'linear-gradient(160deg,#11998e,#38ef7d)' : v.cat === 'christian' ? 'linear-gradient(160deg,#f7971e,#ffd200)' : v.cat === 'cars' ? 'linear-gradient(160deg,#232526,#414345)' : 'linear-gradient(160deg,#1877f2,#00b2ff)';
-    return '<button class="vidcard" onclick="openVideo(\'' + v.id + '\')"><span class="vidthumb" style="background:' + bg + '">' + thumb + '<span class="vidplay">▶</span></span><span class="vidmeta"><span class="vidlike">❤️ ' + vidLikeCount(v.id) + '</span><span class="vidtitle">' + esc(v.title) + '</span><br><span class="vidtag">' + (VID_CATS[v.cat] || '📁 Mine') + '</span>' + (v.ageLabel ? '<span class="agebadge">' + esc(v.ageLabel) + '</span>' : '') + ' <span class="small">' + esc(v.desc || (v.cat==='mine' ? 'Your video' : 'Metavexy built-in video')) + '</span></span></button>';
+    return '<button class="vidcard" onclick="openVideo(\'' + v.id + '\')"><span class="vidthumb" style="background:' + bg + '">' + thumb + (v.thumb ? '<img src="'+v.thumb+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">' : (v.yt ? '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'">' : '')) + '<span class="vidplay">▶</span></span><span class="vidmeta"><span class="vidlike">❤️ ' + vidLikeCount(v.id) + '</span><span class="vidtitle">' + esc(v.title) + '</span><br><span class="vidtag">' + (VID_CATS[v.cat] || '📁 Mine') + '</span>' + (v.ageLabel ? '<span class="agebadge">' + esc(v.ageLabel) + '</span>' : '') + ' <span class="small">' + esc(v.desc || (v.cat==='mine' ? 'Your video' : 'Metavexy built-in video')) + '</span></span></button>';
 }
 var vidLoopOrder = [], vidLoopPos = 0, vidLoopStarted = false;
 function vidAppendBatch(){
@@ -6735,7 +6972,7 @@ function openVideo(id){
   var v = vidById(id); if(!v) return;
   vidCur = v; vidT = 0; vidPlaying = false;
   document.getElementById('vidTitle').textContent = v.title;
-  document.getElementById('vidSub').textContent = (VID_CATS[v.cat] || '📁 Mine') + (v.ageLabel ? ' · ' + v.ageLabel : '') + (v.cat === 'mine' ? ' · your video' : ' · Metavexy built-in video');
+  document.getElementById('vidSub').textContent = v.starter ? ('🎥 Real Videos · ' + (v.ai ? '🤖 AI singer — not a real person' : '✅ Real singer · real recording')) : ((VID_CATS[v.cat] || '📁 Mine') + (v.ageLabel ? ' · ' + v.ageLabel : '') + (v.cat === 'mine' ? ' · your video' : ' · Metavexy animated video'));
   document.getElementById('vidBlocked').style.display = 'none';
   document.getElementById('vidEmbed').innerHTML = '';
   var nat = document.getElementById('vidNative'); nat.style.display = 'none'; nat.removeAttribute('src');
@@ -6744,7 +6981,7 @@ function openVideo(id){
   document.getElementById('vidLaugh').style.display = v.cat === 'funny' ? 'block' : 'none';
   var gc = document.getElementById('vidGagCap'); gc.style.display = (v.cat === 'funny' || v.beats) ? 'block' : 'none'; gc.style.color = v.cat === 'funny' ? '#e84118' : '#0b7285';
   document.getElementById('vidSteps').style.display = 'none';
-  vidRenderLike(); vidRenderUpNext(); vidUpdateProg();
+  vidRenderLike(); vidRenderUpNext(); vidUpdateProg(); vidPartyUI(); var _nat = document.getElementById('vidNative'); if(_nat) _nat.onended = function(){ vidPartyAdvance(); };
   openSheet('videoSheet');
   if(v.cat === 'mine' && v.kind === 'link'){ vidPlayLink(v); }
   else if(v.cat === 'mine'){ vidPlayFile(v); }
@@ -6820,8 +7057,11 @@ function vidFinish(){
   } else {
     document.getElementById('vidPayNote').textContent = 'Stars for this one come back tomorrow ★';
   }
+  questBump('watch');
   vidUpdateProg();
+  vidPartyAdvance();
 }
+
 /* gentle sounds, speaker-safe */
 function vidTone(freq, at, len, vol){
   if(!vidAudio) return;
@@ -6884,17 +7124,34 @@ function vidDraw(){
   var cv = document.getElementById('vidCanvas'); if(!cv || !vidCur) return;
   var x = cv.getContext('2d'); if(!x) return;
   var W = cv.width, H = cv.height, t = vidT, s = vidCur.scene;
+  if(vidCur.rich){ vidDrawRich(x, W, H, vidCur); return; }
   function bg(c1, c2){ var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(0, 0, W, H); }
   function emo(e, px, py, size){ x.font = size + 'px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, px, py); }
+  function emoS(e, px, py, size, rot){
+    x.save(); x.translate(px, py); if(rot) x.rotate(rot);
+    x.font = size + 'px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(e, 0, 0); x.restore();
+  }
   function title(txt, col){ x.fillStyle = col; x.font = 'bold 20px sans-serif'; x.textAlign = 'center'; x.fillText(txt, W/2, 30); }
   function caption(){
     var cap = vidGagNow(); if(!cap) return;
+    var age = 0; vidCur.gags.forEach(function(g){ if(cap === g.cap && t >= g.at) age = t - g.at; });
+    var pop = 1 + 0.18 * Math.exp(-age * 5);
     x.save();
-    x.font = 'bold 34px sans-serif'; x.textAlign = 'center';
+    x.translate(W/2, H - 34); x.scale(pop, pop);
+    x.font = 'bold 34px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.lineWidth = 7; x.strokeStyle = '#ffffff';
-    x.strokeText(cap, W/2, H - 34);
-    x.fillStyle = '#e84118'; x.fillText(cap, W/2, H - 34);
+    x.strokeText(cap, 0, 0);
+    x.fillStyle = '#e84118'; x.fillText(cap, 0, 0);
     x.restore();
+  }
+  function bigCap(txt){
+    if(!txt) return;
+    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, H - 68, W, 68);
+    x.fillStyle = '#fff'; x.font = 'bold 21px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    var cw = txt.split(' '), cl = [], ln3 = '';
+    cw.forEach(function(wd){ if((ln3 + ' ' + wd).length > 36){ cl.push(ln3); ln3 = wd; } else ln3 = ln3 ? ln3 + ' ' + wd : wd; });
+    if(ln3) cl.push(ln3);
+    cl.slice(0, 2).forEach(function(ln, li){ x.fillText(ln, W/2, H - 46 + li * 24); });
   }
   function confetti(n, seed){
     var cols = ['#ff3ca6','#ffd200','#2f7bff','#38ef7d','#ff8c42'];
@@ -6905,101 +7162,115 @@ function vidDraw(){
     x.fillStyle = night ? '#00e5ff' : '#ffd200';
     for(var i = 0; i < 8; i++){ var yy = H*0.55 + ((i * 34 + t * 160) % (H*0.45)); x.fillRect(W/2 - 4, yy, 8, 16); }
   }
+  var camOn = !(s === 'verse' || s === 'prayer' || s === 'grace');
+  if(camOn){
+    var zoom = 1 + 0.03 * Math.sin(t * 0.3);
+    var camX = Math.sin(t * 0.2) * 6;
+    x.save(); x.translate(W/2 + camX, H/2); x.scale(zoom, zoom); x.translate(-W/2, -H/2);
+  }
   if(s === 'banana'){
     bg('#ffe259', '#ffa751');
+    vidClouds(x, W, H, t, 0.5);
     for(var i = 0; i < 5; i++){
       var bx = 60 + i * 90, by = H*0.55 - Math.abs(Math.sin(t * 3 + i)) * 70;
-      if(i === 2 && t >= 5 && t < 8){ by = H*0.72; emo('🍌', bx, by, 52); emo('💫', bx + 30, by - 34, 26); }
-      else if(i === 2 && t >= 11 && t < 14){ emo('🍌', bx, H*0.6, 52); emo('💫', bx - 30, H*0.42, 28); emo('💫', bx + 30, H*0.42, 28); }
-      else if(i === 2 && t >= 17 && t < 20){ emo('🍌', bx + Math.sin(t * 8) * 12, H*0.62, 52); }
-      else { emo('🍌', bx, by, 52); emo('🎵', bx + 18, by - 46, 24); }
+      vidShadow(x, bx, H*0.74, 30);
+      if(i === 2 && t >= 5 && t < 8){ by = H*0.72; emoS('🍌', bx, by, 52, 0.5); emo('💫', bx + 30, by - 34, 26); }
+      else if(i === 2 && t >= 11 && t < 14){ emoS('🍌', bx, H*0.6, 52, Math.sin(t * 10) * 0.3); emo('💫', bx - 30, H*0.42, 28); emo('💫', bx + 30, H*0.42, 28); }
+      else if(i === 2 && t >= 17 && t < 20){ emoS('🍌', bx + Math.sin(t * 8) * 12, H*0.62, 52, Math.sin(t * 8) * 0.2); }
+      else { emoS('🍌', bx, by, 52, Math.sin(t * 3 + i) * 0.12); emo('🎵', bx + 18, by - 46, 24); }
     }
     if(t >= 21.5) confetti(26, 3);
     title('Bouncing Banana Band', '#7a3b00'); caption();
   } else if(s === 'stardance'){
     bg('#141e30', '#243b55');
+    for(var st2 = 0; st2 < 12; st2++){ x.fillStyle = 'rgba(255,255,255,' + (0.3 + 0.4 * Math.abs(Math.sin(t * 2 + st2))) + ')'; x.beginPath(); x.arc((st2 * 71) % W, (st2 * 37) % (H * 0.4), 2, 0, 7); x.fill(); }
     if(t >= 18 && t < 22){
-      for(var c = 0; c < 7; c++){ var cx2 = ((c * 70 + t * 90) % (W + 80)) - 40; emo('⭐', cx2, H*0.52 + Math.sin(t * 6 + c) * 14, 38); }
+      for(var c = 0; c < 7; c++){ var cx2 = ((c * 70 + t * 90) % (W + 80)) - 40; vidShadow(x, cx2, H*0.68, 24); emoS('⭐', cx2, H*0.52 + Math.sin(t * 6 + c) * 14, 38, Math.sin(t * 6 + c) * 0.2); }
       emo('🎵', W/2, H*0.24, 26);
     } else {
       for(var j = 0; j < 7; j++){
         var sx = 50 + j * 65, sy = H*0.5 + Math.sin(t * 4 + j * 1.3) * 42;
-        if(j === 3 && t >= 6 && t < 9){ sy = H*0.74; emo('⭐', sx, sy, 40); emo('💫', sx + 24, sy - 26, 22); }
-        else if(j === 3 && t >= 12 && t < 15){ emo('🌀', sx, sy, 44); }
-        else emo('⭐', sx, sy, 40 + Math.sin(t * 5 + j) * 7);
+        vidShadow(x, sx, H*0.72, 24);
+        if(j === 3 && t >= 6 && t < 9){ sy = H*0.74; emoS('⭐', sx, sy, 40, 0.6); emo('💫', sx + 24, sy - 26, 22); }
+        else if(j === 3 && t >= 12 && t < 15){ emoS('🌀', sx, sy, 44, t * 3); }
+        else emoS('⭐', sx, sy, 40 + Math.sin(t * 5 + j) * 7, Math.sin(t * 4 + j) * 0.15);
       }
     }
     title('Silly Star Dance', '#fff'); caption();
   } else if(s === 'crownparade'){
     bg('#fdfbfb', '#ebedee');
+    vidClouds(x, W, H, t, 0.4);
     x.fillStyle = '#c9ced6'; x.fillRect(0, H*0.72, W, H*0.28);
+    vidShadow(x, W*0.78, H*0.74, 30);
     emo('🤖', W*0.78, H*0.62, 46);
     for(var k = 0; k < 5; k++){
       var cx = ((k * 110 + t * 70) % (W + 90)) - 45, cy = H*0.62 + Math.sin(t * 6 + k * 2) * 8;
-      if(k === 0 && t >= 12 && t < 17){ emo('👑', W*0.78, H*0.44, 44); }
-      else emo('👑', cx, cy, 46);
+      vidShadow(x, cx, H*0.74, 26);
+      if(k === 0 && t >= 12 && t < 17){ emoS('👑', W*0.78, H*0.44, 44, Math.sin(t * 4) * 0.1); }
+      else emoS('👑', cx, cy, 46, Math.sin(t * 6 + k) * 0.12);
     }
     if(t >= 18) confetti(30, 5);
     title('Goofy Crown Parade', '#7a5b00'); caption();
   } else if(s === 'robotbanana'){
     bg('#dfe6e9', '#b2bec3');
+    vidClouds(x, W, H, t, 0.45);
     x.fillStyle = '#636e72'; x.fillRect(0, H*0.74, W, H*0.26);
     emo('🍌', W*0.55, H*0.78, 34);
-    if(t < 6){ emo('🤖', W*0.2 + t * 26, H*0.6, 56); }
-    else if(t < 10){ emo('🤖', W*0.55, H*0.7, 56); emo('💫', W*0.55 + 34, H*0.5, 26); }
-    else if(t < 17){ emo('🤖', W*0.55, H*0.6, 56); emo('💬', W*0.55 + 52, H*0.4, 30); }
-    else { emo('🤖', W*0.55 + Math.sin(t * 7) * 16, H*0.58 - Math.abs(Math.sin(t * 7)) * 18, 56); emo('🎵', W*0.55 - 52, H*0.4, 26); emo('🎵', W*0.55 + 52, H*0.36, 26); }
+    if(t < 6){ vidShadow(x, W*0.2 + t * 26, H*0.74, 32); emoS('🤖', W*0.2 + t * 26, H*0.6 + Math.abs(Math.sin(t * 9)) * -4, 56, Math.sin(t * 9) * 0.05); }
+    else if(t < 10){ vidShadow(x, W*0.55, H*0.76, 32); emoS('🤖', W*0.55, H*0.7, 56, 0.5); emo('💫', W*0.55 + 34, H*0.5, 26); emo('💫', W*0.55 - 34, H*0.46, 22); }
+    else if(t < 17){ vidShadow(x, W*0.55, H*0.74, 32); emo('🤖', W*0.55, H*0.6, 56); emo('💬', W*0.55 + 52, H*0.4, 30); }
+    else { vidShadow(x, W*0.55, H*0.74, 32); emoS('🤖', W*0.55 + Math.sin(t * 7) * 16, H*0.58 - Math.abs(Math.sin(t * 7)) * 18, 56, Math.sin(t * 7) * 0.15); emo('🎵', W*0.55 - 52, H*0.4, 26); emo('🎵', W*0.55 + 52, H*0.36, 26); }
     title('Robot Banana Slip', '#2d3436'); caption();
   } else if(s === 'dizzycrown'){
     bg('#a29bfe', '#6c5ce7');
+    vidClouds(x, W, H, t, 0.35);
     var spin = 1 + t * 0.35;
     for(var d = 0; d < 4; d++){
       var ang = t * spin + d * 1.57;
       var px = W/2 + Math.cos(ang) * 110, py = H*0.5 + Math.sin(ang) * 44;
       if(d === 0 && t >= 17 && t < 21){ px = W/2 + (t - 17) * 60; py = H*0.5 - (t - 17) * 22; }
       if(d === 0 && t >= 21){ px = W/2; py = H*0.34; }
-      emo('👑', px, py, 44);
+      vidShadow(x, px, H*0.76, 24);
+      emoS('👑', px, py, 44, ang * 0.4);
     }
-    if(t >= 12 && t < 17) emo('🌀', W/2, H*0.5, 40);
+    if(t >= 12 && t < 17) emoS('🌀', W/2, H*0.5, 40, t * 2);
     title('Dizzy Crown Spin', '#fff'); caption();
   } else if(s === 'wobblyrocket'){
     bg('#0f0c29', '#302b63');
     for(var st = 0; st < 14; st++){ emo('⭐', (st * 61) % W, (st * 43) % H, 16); }
     var wob = Math.sin(t * 5) * (t < 12 ? 16 : 8);
-    emo('🚀', W/2 + wob, H*0.52 - Math.sin(t * 1.4) * 14, 66);
+    emoS('🚀', W/2 + wob, H*0.52 - Math.sin(t * 1.4) * 14, 66, Math.sin(t * 5) * 0.12);
     emo('⭐', W/2 - 70 + wob, H*0.44, 30); emo('⭐', W/2 + 70 + wob, H*0.44, 30);
     if(t >= 18){ emo('💬', W/2 + 66, H*0.3, 30); emo('😂', W/2 - 66, H*0.3, 28); }
     title('Wobbly Rocket Ride', '#fff'); caption();
   } else if(s === 'act'){
     bg(vidCur.bg[0], vidCur.bg[1]);
+    vidClouds(x, W, H, t, 0.3);
     var B = vidBeats() || [];
     var bi = vidBeatIdx();
-    // ground
+    var seg = B.length ? vidCur.dur / B.length : 1;
+    var beatAge = t - bi * seg;
+    var pop = 1 + 0.14 * Math.exp(-beatAge * 4);
     x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(0, H * 0.78, W, H * 0.22);
     vidActProps().forEach(function(o){
-      if(o.s > 1) emo(o.e, o.x * W, o.y * H, o.s);
+      if(o.s > 1){ vidShadow(x, o.x * W, o.y * H + o.s * 0.42, o.s * 0.36); emoS(o.e, o.x * W, o.y * H + Math.sin(t * 2.4 + o.x * 6) * 2, o.s * pop, Math.sin(t * 2 + o.x * 5) * 0.05); }
     });
     if(vidT >= vidCur.dur - 2.5) confetti(22, 11);
-    // beat dots
     for(var di = 0; di < B.length; di++){
       x.fillStyle = di === bi ? '#ffffff' : 'rgba(255,255,255,.45)';
-      x.beginPath(); x.arc(W/2 + (di - (B.length - 1) / 2) * 18, H - 78, di === bi ? 5 : 3.5, 0, 7); x.fill();
+      x.beginPath(); x.arc(W/2 + (di - (B.length - 1) / 2) * 18, H - 82, di === bi ? 5 : 3.5, 0, 7); x.fill();
     }
-    x.fillStyle = 'rgba(0,0,0,.5)'; x.fillRect(0, H - 64, W, 64);
-    x.fillStyle = '#fff'; x.font = 'bold 18px sans-serif'; x.textAlign = 'center';
-    var capT = vidBeatCap();
-    var cw = capT.split(' '), cl = [], ln3 = '';
-    cw.forEach(function(wd){ if((ln3 + ' ' + wd).length > 40){ cl.push(ln3); ln3 = wd; } else ln3 = ln3 ? ln3 + ' ' + wd : wd; });
-    if(ln3) cl.push(ln3);
-    cl.slice(0, 2).forEach(function(ln, li){ x.fillText(ln, W/2, H - 40 + li * 21); });
+    bigCap(vidBeatCap());
     title(vidCur.title, '#fff');
   } else if(vidCur.cat === 'helpful'){
     bg('#e8f8f5', '#c8f4e4');
+    vidClouds(x, W, H, t, 0.3);
     var cur = vidStepNow();
     var done = t >= vidCur.dur - 0.01;
     var big = { shoes:'👟', lemonade:'🍋', teeth:'🪥', coins:'🪙', street:'🚸', hands:'🧼' }[s] || vidCur.emoji || '💡';
     var extra = vidCur.stepEms || { shoes:['🎀','🐰','🐰','🎀','✨','⭐'], lemonade:['🧼','🔪','🍋','🥤','💧','🥄'], teeth:['🪥','⬆️','⬇️','➡️','⬅️','✨'], coins:['🪙','🪙','🪙','🪙','➕','⭐'], street:['✋','⬅️','➡️','👂','⬅️','🚶'], hands:['💧','🧼','🫧','🫧','💧','🧺'] }[s] || [];
-    emo(big, W/2, H*0.42, 72);
+    vidShadow(x, W/2, H*0.62, 44);
+    emoS(big, W/2, H*0.42 + Math.sin(t * 2.2) * 3, 72, Math.sin(t * 2) * 0.05);
     if(extra[cur]) emo(extra[cur], W/2 + 74, H*0.42, 40);
     if(s === 'coins'){
       var totals = [25, 35, 40, 41, 41, 41];
@@ -7016,15 +7287,13 @@ function vidDraw(){
       x.fillStyle = '#0b7285'; x.font = 'bold 24px sans-serif'; x.textAlign = 'center';
       x.fillText('Scrub: ' + scrub + ' / 20 seconds', W/2, H*0.66);
     }
-    x.fillStyle = '#065f46'; x.font = 'bold 19px sans-serif'; x.textAlign = 'center';
     var stepText = done ? '⭐ You did it! ⭐' : ('Step ' + (cur + 1) + ': ' + (vidCur.steps[cur] || ''));
-    var words = stepText.split(' '), lines = [], line = '';
-    words.forEach(function(wd){ if((line + ' ' + wd).length > 38){ lines.push(line); line = wd; } else line = line ? line + ' ' + wd : wd; });
-    if(line) lines.push(line);
-    lines.slice(0, 3).forEach(function(ln, li){ x.fillText(ln, W/2, H - 52 + li * 22); });
+    bigCap(stepText);
     title(vidCur.title, '#065f46');
   } else if(s === 'gen'){
     bg(vidCur.bg[0], vidCur.bg[1]);
+    vidClouds(x, W, H, t, 0.35);
+    x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(0, H*0.72, W, H*0.28);
     var ems = vidCur.ems || [vidCur.emoji];
     var L2 = vidLines() || [];
     var curL = vidStepNow();
@@ -7036,17 +7305,13 @@ function vidDraw(){
       else if(vidCur.motion === 'swim'){ gx = W/2 + Math.sin(t * 1.6 + gi * 2.1) * 120; gy = H*0.44 + Math.cos(t * 2.2 + gi) * 30; }
       else if(vidCur.motion === 'float'){ gx = 80 + gi * 160; gy = H*0.44 + Math.sin(t * 2 + gi * 1.7) * 26; }
       else { gx = 80 + gi * 160; gy = H*0.5 - Math.abs(Math.sin(t * 3.4 + gi)) * 46; }
-      emo(e, gx, gy, gi === 1 ? 58 : 42);
+      vidShadow(x, gx, H*0.74, gi === 1 ? 34 : 26);
+      emoS(e, gx, gy, gi === 1 ? 58 : 42, Math.sin(t * 3 + gi * 2) * 0.1);
     }
     if(vidCur.cat === 'music'){ for(var mi = 0; mi < 4; mi++){ emo('🎵', 60 + mi * 120, H*0.78 - ((t * 30 + mi * 40) % 80), 24); } }
     if(t >= vidCur.dur - 2.5) confetti(22, 7);
-    x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, H - 64, W, 64);
-    x.fillStyle = '#fff'; x.font = 'bold 18px sans-serif'; x.textAlign = 'center';
     var capT = t >= vidCur.dur - 0.01 ? (vidCur.cat === 'hacks' ? '⭐ It works! ⭐' : (vidCur.cat === 'made' ? '∞ The future is yours — infinitely. ∞' : '⭐ You did it! ⭐')) : (L2[curL] || '');
-    var cw = capT.split(' '), cl = [], ln3 = '';
-    cw.forEach(function(wd){ if((ln3 + ' ' + wd).length > 40){ cl.push(ln3); ln3 = wd; } else ln3 = ln3 ? ln3 + ' ' + wd : wd; });
-    if(ln3) cl.push(ln3);
-    cl.slice(0, 2).forEach(function(ln, li){ x.fillText(ln, W/2, H - 40 + li * 21); });
+    bigCap(capT);
     title(vidCur.title, '#fff');
   } else if(s === 'verse' || s === 'prayer'){
     bg('#ff9a56', '#ffd194');
@@ -7065,21 +7330,26 @@ function vidDraw(){
     x.fillStyle = '#6b4e12'; x.font = 'bold 20px Georgia, serif'; x.textAlign = 'center'; x.fillText('Amazing Grace', W/2, H - 18);
   } else if(s === 'neondrive'){
     bg('#0f0c29', '#302b63'); road(true);
-    emo('🚗', W/2 + Math.sin(t * 2) * 26, H*0.68, 54);
+    vidShadow(x, W/2 + Math.sin(t * 2) * 26, H*0.76, 34);
+    emoS('🚗', W/2 + Math.sin(t * 2) * 26, H*0.68, 54, Math.sin(t * 2) * 0.04);
     title('Neon Night Drive', '#00e5ff');
   } else if(s === 'goldenhwy'){
     bg('#ff9966', '#ff5e62');
     x.fillStyle = '#fff3b0'; x.beginPath(); x.arc(W*0.78, H*0.3, 26, 0, 7); x.fill();
     road(false);
-    emo('🚙', W/2 + Math.sin(t * 1.6) * 18, H*0.68, 54);
+    vidShadow(x, W/2 + Math.sin(t * 1.6) * 18, H*0.76, 34);
+    emoS('🚙', W/2 + Math.sin(t * 1.6) * 18, H*0.68, 54, Math.sin(t * 1.6) * 0.04);
     title('Golden Highway', '#fff');
   } else if(s === 'turboracer'){
     bg('#232526', '#414345'); road(false);
     for(var r = 0; r < 6; r++){ var rx = ((r * 97 + t * 320) % (W + 60)) - 30; emo('💨', rx, H*0.42 + (r % 3) * 14, 22); }
+    vidShadow(x, W/2, H*0.76, 36);
     emo('🏎️', W/2, H*0.68, 60);
     title('Turbo Star Racer', '#ffd200');
   }
+  if(camOn) x.restore();
 }
+
 /* Mine: files (IndexedDB persistence) + links */
 function vidIdb(cb){
   try{
@@ -7096,7 +7366,7 @@ function vidFilePicked(input){
   vidObjUrls[id] = URL.createObjectURL(f);
   S.myVideos.unshift(meta); save();
   vidIdb(function(db){ if(db){ try{ db.transaction('vids', 'readwrite').objectStore('vids').put(f, id); }catch(e){} } });
-  vidChip('mine'); toast('🎬 Video added to Mine ★');
+  vidCaptureThumb(meta); vidChip('mine'); renderRealShelf(); toast('🎬 Video added to Mine ★');
 }
 function vidLoadMine(){
   vidIdb(function(db){
@@ -7125,18 +7395,26 @@ function vidParseLink(url){
   if(/^https?:\/\/.+\.(mp4|webm)(\?.*)?$/i.test(url)) return { kind: 'direct', url: url };
   return null;
 }
-function vidAddLink(){
-  var inp = document.getElementById('vidLinkIn');
+function vidAddLink(inputId){
+  var inp = document.getElementById(inputId || 'vidLinkIn');
   var parsed = vidParseLink(inp.value);
-  if(!parsed){ signErr('vidLinkErr', 'That link does not look like a video link — paste a video page link or a link ending in .mp4 / .webm.'); return; }
-  signErr('vidLinkErr', '');
+  if(!parsed){ signErr(inputId === 'realLinkIn' ? 'realLinkErr' : 'vidLinkErr', 'That link does not look like a video link — paste a video page link or a link ending in .mp4 / .webm.'); return; }
+  signErr(inputId === 'realLinkIn' ? 'realLinkErr' : 'vidLinkErr', '');
   var meta = { id: 'my-' + uid(), title: parsed.kind === 'youtube' ? 'Linked video' : 'Linked video', cat: 'mine', kind: 'link', yt: parsed.yt || '', url: parsed.url || '', desc: 'Your linked video' };
   S.myVideos.unshift(meta); save();
   inp.value = '';
-  vidChip('mine'); toast('🔗 Link video added to Mine ★');
+  vidChip('mine'); renderRealShelf(); toast('🔗 Link video added to Mine ★');
 }
 function vidPlayLink(v){
   document.getElementById('vidCanvas').style.display = 'none';
+  if(v.yt && typeof navigator !== 'undefined' && navigator.onLine === false){
+    var _emb = document.getElementById('vidEmbed'); _emb.style.display = 'none'; _emb.innerHTML = '';
+    var _blk = document.getElementById('vidBlocked');
+    _blk.innerHTML = '📴 You are offline right now. This is a real video on the internet — connect to Wi-Fi or data and tap Watch again. Your built-in Metavexy videos still work offline!';
+    _blk.style.display = 'block';
+    document.getElementById('vidPlayBtn').textContent = '▶ Play';
+    return;
+  }
   var nat = document.getElementById('vidNative');
   if(v.yt){
     nat.style.display = 'none';
@@ -7180,21 +7458,7 @@ function renderGreeting(){
   var cb=document.querySelector('.chest'); if(cb) cb.textContent=holidayModeOn()?'🎄':'🧰';
 }
 var SURPRISE_HACKS = ['Paperclip phone stand: bend a paperclip into a triangle — instant phone stand!','The 20-second rule: look 20 feet away for 20 seconds to rest your eyes.','Freeze a water bottle half-full, then top it up — ice-cold water all day.','Charge your phone in airplane mode — it fills up faster.','Put a wooden spoon across a boiling pot — it stops boil-overs.','Screenshot your homework list so you never lose it.'];
-function surpriseType(){ var d=new Date(); var day=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000); return ['bonus','joke','hack','challenge'][day%4]; }
-function renderSurprise(){
-  var z=el('surpriseZone'); if(!z) return; var today=new Date().toDateString(); var claimed=S.surpriseDay===today; var t=surpriseType();
-  var desc={ bonus:'Win any game today for +20 bonus Stars!', joke:'A fresh joke + 5 Stars, on the house.', hack:'A life hack you might not know + 5 Stars.', challenge:'Beat today\'s Daily Challenge game for +15 bonus Stars!' }[t];
-  z.innerHTML='<div class="card"><div style="font-weight:900;font-size:17px;">🎁 Surprise of the Day</div><p class="small">' + desc + '</p>' + (claimed?'<p class="small">✅ Claimed — new surprise tomorrow!</p>':'<button class="btn" onclick="claimSurprise()">OPEN SURPRISE</button>') + '<div id="surpriseOut"></div></div>';
-}
-function claimSurprise(){
-  var today=new Date().toDateString(); if(S.surpriseDay===today){ toast('Already claimed today — new surprise tomorrow! 🎁'); return; }
-  S.surpriseDay=today; var t=surpriseType(); var out=el('surpriseOut');
-  if(t==='joke'){ addCoins(5,'🎁 Surprise joke'); if(out) out.innerHTML='<p class="small">😂 ' + esc(jokeFor('any')) + ' (+5 ★)</p>'; }
-  else if(t==='hack'){ addCoins(5,'🎁 Surprise hack'); if(out) out.innerHTML='<p class="small">💡 ' + esc(SURPRISE_HACKS[rand(SURPRISE_HACKS.length)]) + ' (+5 ★)</p>'; }
-  else if(t==='bonus'){ S.surprisePending=20; if(out) out.innerHTML='<p class="small">⭐ Win ANY game now for +20 bonus Stars!</p>'; }
-  else { S.surprisePending=15; var dg=gameById(dailyGameId()); if(out) out.innerHTML='<p class="small">🏆 Win today\'s Daily Challenge (' + (dg?esc(dg.name):'') + ') for +15 bonus Stars — it already pays double!</p>'; }
-  save(); renderSurprise(); confettiBurst(); pushNotif('🎁','Surprise opened!','Today\'s Surprise of the Day is yours — a new one comes tomorrow.');
-}
+
 function renderSnow(){
   var layer=el('snowLayer'); if(!layer) return;
   if(!layer.dataset.built){ layer.dataset.built='1'; var html=''; for(var i=0;i<36;i++){ html+='<span class="flake" style="left:' + (i*2.7%100) + '%;font-size:' + (10+(i%4)*4) + 'px;animation-duration:' + (7+(i%6)) + 's;animation-delay:-' + (i%7) + 's;">❄</span>'; } layer.innerHTML=html; }
@@ -7210,8 +7474,15 @@ function renderDelight(){
     + cyc('📳 Win buzz', S.haptics!==false?'ON':'OFF', 'toggleHaptics()')
     + cyc('🌙 Night mode', S.nightMode==='on'?'ON':S.nightMode==='off'?'OFF':'Auto (9 PM)', 'cycleNight()')
     + cyc('🔠 Large text', S.largeText?'ON':'OFF', 'toggleLargeText()')
+    + cyc('🎞️ Smooth animations', S.animOn!==false?'ON':'OFF', 'toggleAnim()')
+    + cyc('❤️ Double-tap hearts', S.heartBurst!==false?'ON':'OFF', 'toggleHearts()')
+    + cyc('🔔 Navigation taps', S.uiSounds!==false?'ON':'OFF', 'toggleUiSounds()')
+    + cyc('📺 Watch Party', S.watchParty!==false?'ON':'OFF', 'toggleWatchParty()')
+    + cyc('🔁 Video loop', S.vidLoop?'ON':'OFF', 'toggleVidLoop()')
+    + cyc('🔀 For You shuffle', S.feedShuffle?'ON':'OFF', 'toggleShuffle()')
     + '</div>';
 }
+
 function cycleHoliday(){ S.holidayMode=S.holidayMode==='auto'?true:S.holidayMode===true?false:'auto'; save(); renderDelight(); renderSnow(); renderVault(); renderGreeting(); }
 function toggleSnow(){ S.snowOn=S.snowOn===false?true:false; save(); renderDelight(); renderSnow(); }
 function togglePop(){ S.soundPop=S.soundPop===false?true:false; save(); renderDelight(); }
@@ -7220,14 +7491,1016 @@ function cycleNight(){ S.nightMode=S.nightMode==='auto'?'on':S.nightMode==='on'?
 function toggleLargeText(){ S.largeText=!S.largeText; save(); renderDelight(); applyLargeText(); }
 function popSound(){ if(S.soundPop===false) return; window.__popCount=(window.__popCount||0)+1; try{ tone(620,.05); }catch(e){} }
 var _logoTaps=0, _logoLast=0;
-function logoTap(){ goTab('orbit'); window.scrollTo(0,0); var now=Date.now(); _logoTaps=(now-_logoLast<2000)?_logoTaps+1:1; _logoLast=now; if(_logoTaps>=5){ _logoTaps=0; confettiBurst(); toast('⭐ Secret tip: tap Games 3 times fast for a Tournament surprise!'); } }
+function logoTap(){ goTab('orbit'); window.scrollTo(0,0); var now=Date.now(); _logoTaps=(now-_logoLast<2000)?_logoTaps+1:1; _logoLast=now; if(_logoTaps>=5){ _logoTaps=0; confettiBurst(); infRain(); toast('∞ Infinity rain! Secret tip: tap Games 3 times fast for a Tournament surprise!'); } }
 var _gamesTaps=0, _gamesLast=0;
 function gamesTabTap(){ var now=Date.now(); _gamesTaps=(now-_gamesLast<1500)?_gamesTaps+1:1; _gamesLast=now; if(_gamesTaps>=3){ _gamesTaps=0; var tc=el('tournCard'); if(tc){ tc.classList.add('tournglow'); if(tc.scrollIntoView) tc.scrollIntoView(); } toast('🏆 Tournament unlocked glow — 3 rounds vs bot champions!'); } }
 function secretReply(botId){
   var m={ joke:'🤫 Secret: I know 40 jokes and I NEVER repeat the same one twice in a row. Also — tap the ∞ logo 5 times. You didn\'t hear it from me! 😂', brainy:'🤫 Secret study trick: teach what you learned to someone else — it locks it in your brain 2× faster. Also, ask me "quiz me" for Stars! 🎒', everyday:'🤫 Secret: the 🎁 Surprise of the Day on Home changes daily — joke, hack, bonus, or challenge. Check it every morning! 🌞', coach:'🤫 Secret: the best first message to a friend is about something you both like — a game, a song, a funny video. Real friends answer. 💬' };
-  return m[botId] || '🤫 Secret: there are 500 games in Metavexy now — and tapping the ∞ logo 5 times does something fun. Try it! ∞';
+  return m[botId] || '🤫 Secret: there are 505 games in Metavexy now — and tapping the ∞ logo 5 times does something fun. Try it! ∞';
 }
 function refreshFeed(){ feedPoolOrder=shuffleArr(DEMO_POOL.slice()); feedPoolPos=0; renderFeed(); toast('↻ Feed refreshed — demo posts shuffled'); }
+
+
+/* ===== V13 ENJOY module ===== */
+var feedPending = [], _feedOlderBtn = '';
+var composerFeeling = '', composerBg = '';
+var POST_BGS = {
+  sunset:'linear-gradient(160deg,#f7971e,#ff5e62)',
+  ocean:'linear-gradient(160deg,#2193b0,#6dd5ed)',
+  royal:'linear-gradient(160deg,#7b2ff7,#f107a3)',
+  candy:'linear-gradient(160deg,#ff9a9e,#fecfef)',
+  forest:'linear-gradient(160deg,#11998e,#38ef7d)',
+  galaxy:'linear-gradient(160deg,#0f0c29,#302b63)',
+  gold:'linear-gradient(160deg,#f5c542,#b8860b)'
+};
+var COMPOSER_EMOJIS = ['😀','😂','😍','👍','🔥','⭐','👑','🎮','🎵','💪','🙏','🎉','❤️','🚀','🍕','🐶'];
+var FEELINGS = ['😄 Happy','🎮 Gaming','🎵 Music','💪 Strong','🙏 Blessed','🔥 Excited','😴 Sleepy','❤️ Loved','🤔 Thinking','🏆 Winning'];
+var PROFILE_BGS = [
+  { id:'infinity', n:'Infinity', css:'linear-gradient(120deg,#0082fb,#7b61ff 55%,#ff5280)' },
+  { id:'sunset', n:'Sunset', css:'linear-gradient(120deg,#f7971e,#ff5e62)' },
+  { id:'ocean', n:'Ocean', css:'linear-gradient(120deg,#2193b0,#6dd5ed)' },
+  { id:'royal', n:'Royal', css:'linear-gradient(120deg,#7b2ff7,#f107a3)' },
+  { id:'candy', n:'Candy', css:'linear-gradient(120deg,#ff9a9e,#fecfef)' },
+  { id:'forest', n:'Forest', css:'linear-gradient(120deg,#11998e,#38ef7d)' },
+  { id:'galaxy', n:'Galaxy', css:'linear-gradient(120deg,#0f0c29,#302b63)' },
+  { id:'gold', n:'Gold', css:'linear-gradient(120deg,#f5c542,#b8860b)' }
+];
+var MOTIVATIONS = [
+  'You built this app. Every Star you earn is proof you can finish hard things. 👑',
+  'Small steps every day beat one giant leap. Win one game, learn one thing. ⭐',
+  'Champions practice when nobody is watching. Your streak is your superpower. 🔥',
+  'A bug is just a puzzle wearing a costume. You have solved them before. 🧩',
+  'Your future self is cheering for the choices you make today. 🚀',
+  'Kind words are free and priceless. Send one to a friend today. 💬',
+  'Rest is part of training. Rest your eyes, then come back stronger. 👀',
+  'You do not have to be perfect — you just have to keep going. ∞',
+  'Every expert was once a beginner who refused to quit. 🎮',
+  'Drink some water, stretch your shoulders, then take on the next level. 💧',
+  'Your ideas matter. Write one down before it floats away. ✏️',
+  'Grandma believes in you. So does your whole Metavexy. ❤️',
+  'Try the hard game today. Losing teaches faster than winning. 🏆',
+  'One good deed, one good laugh, one good win — that is a great day. 🌞'
+];
+function applyAnim(){ try{ document.body.classList.toggle('noanim', S.animOn===false); }catch(e){} }
+function uiTap(){ if(S.uiSounds===false) return; try{ tone(440,.05); }catch(e){} }
+function toggleAnim(){ S.animOn = S.animOn===false ? true : false; save(); applyAnim(); renderDelight(); }
+function toggleHearts(){ S.heartBurst = S.heartBurst===false ? true : false; save(); renderDelight(); }
+function toggleUiSounds(){ S.uiSounds = S.uiSounds===false ? true : false; save(); renderDelight(); if(S.uiSounds!==false) uiTap(); }
+function toggleWatchParty(){ S.watchParty = S.watchParty===false ? true : false; save(); renderDelight(); vidPartyUI(); }
+function toggleVidLoop(){ S.vidLoop = !S.vidLoop; save(); renderDelight(); vidPartyUI(); }
+function toggleShuffle(){ S.feedShuffle = !S.feedShuffle; save(); renderFeed(); renderFeedTools(); renderDelight(); }
+function heartBurst(cardEl){
+  if(S.heartBurst===false || !cardEl) return;
+  try{
+    var h = document.createElement('span'); h.className = 'heartburst'; h.textContent = '❤️';
+    var minis = ['💖','✨','💗','⭐'];
+    for(var i=0;i<4;i++){ var m = document.createElement('i'); m.textContent = minis[i]; m.style.setProperty('--hx', ((i%2?1:-1)*(30+i*14)) + 'px'); m.style.setProperty('--hy', (-(24+i*12)) + 'px'); h.appendChild(m); }
+    cardEl.appendChild(h);
+    buzz(15);
+    setTimeout(function(){ if(h.parentNode) h.parentNode.removeChild(h); }, 850);
+  }catch(e){}
+}
+function findPostByPid(pidStr){
+  pidStr = String(pidStr);
+  for(var i=0;i<S.posts.length;i++){ if(String(S.posts[i].id)===pidStr) return S.posts[i]; }
+  for(var j=0;j<feedExtras.length;j++){ if(String(feedExtras[j].id)===pidStr) return feedExtras[j]; }
+  return null;
+}
+function dblLikeLocal(pidStr, cardEl){
+  var p = findPostByPid(pidStr); if(!p) return;
+  if(!p.liked){
+    p.liked = true; p.likes = (p.likes || 0) + 1;
+    notifyPostEngagement(p, 'like', S.name || 'Friend');
+    questBump('like');
+    if(!p.poolKey) save();
+    refreshCardInPlace(p);
+    cardEl = document.querySelector('#orbitFeed .card[data-pid="' + p.id + '"]') || cardEl;
+  }
+  heartBurst(cardEl);
+}
+function dblLikeOnline(sid, cardEl){
+  try{
+    if(typeof mvxLike !== 'function' || typeof mvxMe !== 'function') return;
+    var p = null; (S.onlinePosts || []).forEach(function(x){ if(x.sid === sid) p = x; });
+    if(!p) return;
+    if(!p.likes[mvxMe()]){ mvxLike(sid); questBump('like'); }
+    heartBurst(cardEl);
+  }catch(e){}
+}
+function handleDblTap(e){
+  try{
+    var t = e.target; if(!t || !t.closest) return;
+    if(t.closest('button') || t.closest('input') || t.closest('textarea') || t.closest('a')) return;
+    if(!t.closest('.ptext') && !t.closest('.ptextbg') && !t.closest('.postimg')) return;
+    var card = t.closest('.card[data-pid], .card[data-osid]'); if(!card) return;
+    if(card.getAttribute('data-pid')) dblLikeLocal(card.getAttribute('data-pid'), card);
+    else if(card.getAttribute('data-osid')) dblLikeOnline(card.getAttribute('data-osid'), card);
+  }catch(err){}
+}
+var _lastTapAt = 0, _lastTapCard = null;
+function handleTouchTap(e){
+  try{
+    var t = e.target; if(!t || !t.closest) return;
+    var card = t.closest('.card[data-pid], .card[data-osid]'); if(!card) return;
+    var now = Date.now();
+    if(_lastTapCard === card && now - _lastTapAt < 380){ _lastTapAt = 0; _lastTapCard = null; handleDblTap(e); return; }
+    _lastTapAt = now; _lastTapCard = card;
+  }catch(err){}
+}
+function infRain(){
+  var layer = el('infRain'); if(!layer) return;
+  var cols = ['#4db2ff','#7b61ff','#ff5280','#f5c542','#38ef7d'];
+  var html = '';
+  for(var i=0;i<24;i++){ html += '<span style="left:' + ((i*41)%96) + '%;font-size:' + (18+(i%5)*7) + 'px;color:' + cols[i%cols.length] + ';animation-duration:' + (1.6+(i%4)*0.4) + 's;animation-delay:' + ((i%5)*0.09) + 's;">∞</span>'; }
+  layer.innerHTML = html; layer.style.display = 'block';
+  setTimeout(function(){ layer.style.display = 'none'; layer.innerHTML = ''; }, 3300);
+}
+function ptrShow(dy){
+  var z = el('ptrZone'); if(!z) return;
+  z.classList.add('show'); z.classList.remove('spin');
+  z.style.transform = 'rotate(' + Math.min(360, dy*2.2) + 'deg)';
+}
+function ptrHide(){
+  var z = el('ptrZone'); if(!z) return;
+  z.classList.remove('show'); z.classList.remove('spin'); z.style.transform = '';
+}
+function ptrFire(){
+  var z = el('ptrZone'); if(z){ z.classList.add('show'); z.classList.add('spin'); }
+  refreshFeed();
+  setTimeout(ptrHide, 750);
+}
+function initDelight(){
+  if(window.__delightInit) { applyAnim(); return; }
+  window.__delightInit = true;
+  applyAnim();
+  document.addEventListener('dblclick', handleDblTap);
+  document.addEventListener('touchend', handleTouchTap, { passive:true });
+  var stage = el('vidStage');
+  if(stage){
+    stage.addEventListener('dblclick', function(){ vidDblLike(); });
+    var _vsTap = 0;
+    stage.addEventListener('touchend', function(){ var now = Date.now(); if(now - _vsTap < 380){ _vsTap = 0; vidDblLike(); } else _vsTap = now; }, { passive:true });
+  }
+}
+/* ---- Composer tools ---- */
+function renderComposerTools(){
+  var z = el('composerTools'); if(!z) return;
+  var html = '<div class="emojirow">' + COMPOSER_EMOJIS.map(function(e){ return '<button onclick="insertEmoji(\'' + e + '\')" aria-label="Add ' + e + '">' + e + '</button>'; }).join('') + '</div>';
+  html += '<div class="feelrow">' + FEELINGS.map(function(f){ return '<button class="feelchip' + (composerFeeling===f?' on':'') + '" onclick="setFeeling(\'' + f + '\')">' + f + '</button>'; }).join('') + '</div>';
+  html += '<div class="bgswrow"><button class="bgsw' + (!composerBg?' on':'') + '" style="background:var(--panel2);color:var(--muted)" onclick="setComposerBg(\'\')" aria-label="No background">✕</button>' + Object.keys(POST_BGS).map(function(id){ return '<button class="bgsw' + (composerBg===id?' on':'') + '" style="background:' + POST_BGS[id] + '" onclick="setComposerBg(\'' + id + '\')" aria-label="Background ' + id + '"></button>'; }).join('') + '</div>';
+  html += '<p class="small" style="margin:6px 0 0;">😀 Emoji · feeling tags · 🎨 text-post backgrounds — make it yours!</p>';
+  z.innerHTML = html;
+  var ta = el('orbitText');
+  if(ta){ if(composerBg && POST_BGS[composerBg]){ ta.style.background = POST_BGS[composerBg]; ta.style.color = '#fff'; } else { ta.style.background = ''; ta.style.color = ''; } }
+}
+function insertEmoji(e){
+  var ta = el('orbitText'); if(!ta) return;
+  var s = ta.selectionStart || ta.value.length, en = ta.selectionEnd || s;
+  ta.value = ta.value.slice(0, s) + e + ta.value.slice(en);
+  ta.focus();
+  try{ ta.setSelectionRange(s + e.length, s + e.length); }catch(err){}
+}
+function setFeeling(f){ composerFeeling = composerFeeling === f ? '' : f; renderComposerTools(); }
+function setComposerBg(id){ composerBg = composerBg === id ? '' : id; renderComposerTools(); }
+function resetComposerTools(){ composerFeeling = ''; composerBg = ''; renderComposerTools(); }
+function renderFeedTools(){
+  var z = el('feedTools'); if(!z) return;
+  z.innerHTML = '<button class="shufflebtn' + (S.feedShuffle?' on':'') + '" onclick="toggleShuffle()">🔀 For You shuffle ' + (S.feedShuffle?'ON':'OFF') + '</button><span class="small">💡 Double-tap a post to ❤️ it</span>' + (S.feedShuffle ? '<div class="shufflelabel" style="width:100%;">🔀 For You shuffle is ON — your feed is mixed up just for fun (shuffled on your phone)</div>' : '');
+}
+/* ---- Moments strip ---- */
+var _moments = [], _momentIdx = -1;
+function buildMoments(){
+  var list = [];
+  (S.posts || []).filter(function(p){ return p.photo && !p.demo; }).slice(0, 8).forEach(function(p){
+    list.push({ type:'photo', photo:p.photo, cap:(p.text || 'My moment'), meta:relTime(p.ts) + ' · Saved on your phone', pid:String(p.id) });
+  });
+  var scenes = [
+    { grad:'linear-gradient(160deg,#f7971e,#ff5e62)', cap:'My star at sunset' },
+    { grad:'linear-gradient(160deg,#0f0c29,#302b63)', cap:'My star in the galaxy' },
+    { grad:'linear-gradient(160deg,#11998e,#38ef7d)', cap:'My star in the forest' }
+  ];
+  scenes.forEach(function(sc){
+    list.push({ type:'char', grad:sc.grad, cap:sc.cap, meta:'Your character · ' + outfitName(S.char.outfit) + ' outfit' });
+  });
+  list.push({ type:'demo', grad:'linear-gradient(160deg,#1877f2,#00b2ff)', emoji:'⭐', cap:'Welcome to Metavexy!', meta:'Metavexy Team · Demo moment' });
+  list.push({ type:'demo', grad:'linear-gradient(160deg,#7b2ff7,#f107a3)', emoji:'🎮', cap:'505 games to explore!', meta:'Metavexy Team · Demo moment' });
+  return list;
+}
+function renderMoments(){
+  var z = el('momentsZone'); if(!z) return;
+  _moments = buildMoments();
+  var charEm = (S.char ? S.char.base : '🌟') + (S.char && S.char.acc ? S.char.acc : '');
+  z.innerHTML = '<div style="font-weight:900;font-size:16px;margin:8px 2px 2px;">📸 Moments</div><div class="momstrip">' + _moments.map(function(m, i){
+    var inner = m.type === 'photo' ? '<img class="momimg" src="' + m.photo + '" alt="">' : '<span class="momscene" style="background:' + m.grad + '">' + (m.type === 'char' ? charEm : m.emoji) + '</span>';
+    return '<button class="momcard" onclick="openMomentView(' + i + ')">' + inner + (m.type === 'demo' ? '<span class="momdemo">Demo</span>' : '') + '<span class="momcap">' + esc(m.cap) + '</span></button>';
+  }).join('') + '</div>';
+}
+function openMomentView(i){
+  var m = _moments[i]; if(!m) return;
+  _momentIdx = i;
+  var box = el('momentViewBox'), body = el('momentViewBody'), cap = el('momentViewCap'), meta = el('momentViewMeta'), like = el('momentLikeBtn');
+  if(m.type === 'photo'){ box.style.background = '#0b0b10'; body.innerHTML = '<img src="' + m.photo + '" alt="Moment photo">'; }
+  else { box.style.background = m.grad; body.innerHTML = '<div class="momscene2">' + (m.type === 'char' ? ((S.char ? S.char.base : '🌟') + (S.char && S.char.acc ? S.char.acc : '')) : m.emoji) + '</div>'; }
+  cap.textContent = m.cap;
+  meta.textContent = m.meta;
+  if(like){
+    if(m.type === 'photo'){ var p = findPostByPid(m.pid); like.style.display = ''; like.textContent = (p && p.liked) ? '❤️ Liked' : '❤️ Like'; }
+    else like.style.display = 'none';
+  }
+  openSheet('momentSheet');
+}
+function momentLike(){
+  var m = _moments[_momentIdx]; if(!m || m.type !== 'photo') return;
+  var p = findPostByPid(m.pid); if(!p) return;
+  if(!p.liked){ p.liked = true; questBump('like'); save(); refreshCardInPlace(p); }
+  var like = el('momentLikeBtn'); if(like) like.textContent = '❤️ Liked';
+  heartBurst(el('momentViewBox'));
+}
+/* ---- Motivation of the Day ---- */
+function motivationOfDay(){
+  var day = Math.floor(Date.now() / 86400000);
+  return MOTIVATIONS[day % MOTIVATIONS.length];
+}
+function renderMotivation(){
+  var z = el('motivationZone'); if(!z) return;
+  var claimed = S.motivationDay === todayStr();
+  z.innerHTML = '<div class="motcard"><div style="font-weight:900;">🌞 Motivation of the Day <span class="small">· from Everyday Helper bot</span></div><div class="motq">' + esc(motivationOfDay()) + '</div>' + (claimed ? '<p class="small">✅ Got it — +2 ★ earned today. New motivation tomorrow!</p>' : '<button class="partybtn on" onclick="claimMotivation()">💪 Got it (+2 ★)</button>') + '</div>';
+}
+function claimMotivation(){
+  if(S.motivationDay === todayStr()) return;
+  S.motivationDay = todayStr(); save(); addCoins(2); renderMotivation();
+  toast('💪 Motivation claimed: +2 ★ Stars!');
+}
+/* ---- Daily Quests ---- */
+var QUEST_POOL = [
+  { id:'win2', evt:'win', icon:'🎮', text:'Win 2 games', target:2, pay:30 },
+  { id:'win4', evt:'win', icon:'🏆', text:'Win 4 games', target:4, pay:50 },
+  { id:'watch1', evt:'watch', icon:'🎬', text:'Watch 1 video to the end', target:1, pay:20 },
+  { id:'watch2', evt:'watch', icon:'📺', text:'Watch 2 videos to the end', target:2, pay:35 },
+  { id:'bot1', evt:'bot', icon:'🤖', text:'Chat with a bot', target:1, pay:15 },
+  { id:'like3', evt:'like', icon:'❤️', text:'Like 3 posts (double-tap works!)', target:3, pay:15 },
+  { id:'post1', evt:'post', icon:'📝', text:'Make 1 post', target:1, pay:20 },
+  { id:'spin1', evt:'spin', icon:'🎡', text:'Spin the bonus wheel', target:1, pay:10 },
+  { id:'story1', evt:'story', icon:'📸', text:'Post 1 story', target:1, pay:15 },
+  { id:'joke1', evt:'joke', icon:'😂', text:'Get a joke from Joke Machine', target:1, pay:10 }
+];
+function questById(id){ for(var i=0;i<QUEST_POOL.length;i++) if(QUEST_POOL[i].id===id) return QUEST_POOL[i]; return null; }
+function ensureQuests(){
+  var today = todayStr();
+  if(!S.quests || S.quests.day !== today){
+    var day = Math.floor(Date.now() / 86400000);
+    var seed = day * 2654435761 % 4294967296;
+    function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    var idxs = QUEST_POOL.map(function(q, i){ return i; });
+    for(var i = idxs.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = idxs[i]; idxs[i] = idxs[j]; idxs[j] = t; }
+    S.quests = { day: today, list: idxs.slice(0, 3).map(function(i){ return QUEST_POOL[i].id; }), prog: {}, done: {} };
+    save();
+  }
+  return S.quests;
+}
+function questBump(evt){
+  try{
+    var q = ensureQuests();
+    var changed = false;
+    q.list.forEach(function(id){
+      var def = questById(id); if(!def || def.evt !== evt || q.done[id]) return;
+      q.prog[id] = Math.min(def.target, (q.prog[id] || 0) + 1);
+      changed = true;
+      if(q.prog[id] >= def.target){
+        q.done[id] = true;
+        addCoins(def.pay);
+        toast('🎯 Quest complete: ' + def.text + ' +' + def.pay + ' ★');
+        pushNotif('🎯', 'Quest complete!', def.text + ' — +' + def.pay + ' ★ Stars earned.', { noToast:true });
+        confettiBurst();
+      }
+    });
+    if(changed){ save(); renderQuests(); }
+  }catch(e){}
+}
+function renderQuests(){
+  var z = el('questsZone'); if(!z) return;
+  var q = ensureQuests();
+  var doneCount = q.list.filter(function(id){ return q.done[id]; }).length;
+  z.innerHTML = '<div class="card"><div style="font-weight:900;font-size:17px;">🎯 Daily Quests <span class="small">· ' + doneCount + '/3 done · new quests tomorrow</span></div>' + q.list.map(function(id){
+    var def = questById(id); if(!def) return '';
+    var prog = q.prog[id] || 0, done = !!q.done[id];
+    return '<div class="questrow"><div style="font-size:26px;">' + def.icon + '</div><div style="flex:1;"><div style="font-weight:800;">' + def.text + ' <span class="small">· +' + def.pay + ' ★</span></div><div class="questbar"><i style="width:' + Math.round(prog / def.target * 100) + '%"></i></div><div class="small">' + (done ? '✅ Complete — Stars paid!' : prog + ' / ' + def.target) + '</div></div></div>';
+  }).join('') + '</div>';
+}
+/* ---- Spin Wheel bonus ---- */
+var SPIN_PRIZES = [5, 10, 15, 25, 50, 10, 20, 100];
+var _spinIdx = null;
+function renderSpin(){
+  var z = el('spinZone'); if(!z) return;
+  var spun = S.spinDay === todayStr();
+  z.innerHTML = '<div class="card"><div style="font-weight:900;font-size:17px;">🎡 Bonus Spin Wheel</div><p class="small">One free spin every day — win up to 100 ★ Stars (points, not money).</p><div class="spinptr">▼</div><div class="spinwheel" id="spinWheelEl">🎡</div>' + (spun ? '<p class="small" style="text-align:center;">✅ Spun today — come back tomorrow for another free spin!</p>' : '<button class="btn" id="spinBtn" onclick="spinWheel()">🎡 SPIN — FREE</button>') + '<p class="small" id="spinNote" style="text-align:center;"></p></div>';
+}
+function spinWheel(){
+  if(S.spinDay === todayStr()){ toast('Already spun today — new spin tomorrow! 🎡'); return false; }
+  S.spinDay = todayStr(); save();
+  _spinIdx = rand(SPIN_PRIZES.length);
+  var w = el('spinWheelEl'), b = el('spinBtn');
+  if(b) b.disabled = true;
+  if(w){ w.classList.add('spinning'); w.style.transform = 'rotate(' + (1440 + _spinIdx * 45 + 22) + 'deg)'; }
+  setTimeout(spinFinish, 2700);
+  return true;
+}
+function spinFinish(){
+  if(_spinIdx === null) return;
+  var pay = SPIN_PRIZES[_spinIdx]; _spinIdx = null;
+  addCoins(pay);
+  questBump('spin');
+  confettiBurst(); chime();
+  renderSpin();
+  var n = el('spinNote'); if(n) n.textContent = '🎉 You won +' + pay + ' ★ Stars!';
+  toast('🎡 Spin Wheel: +' + pay + ' ★ Stars!');
+  pushNotif('🎡', 'Spin Wheel win!', 'You won +' + pay + ' ★ Stars on the daily bonus wheel.', { noToast:true });
+}
+/* ---- Weekly Tournament board ---- */
+var WEEK_BOTS = [
+  { name:'Bot Rex 🤖', target:300, pay:25 },
+  { name:'Bot Nova 🤖', target:500, pay:50 },
+  { name:'Bot King 🤖', target:800, pay:100 }
+];
+function weekKey(){
+  var d = new Date();
+  var jan1 = new Date(d.getFullYear(), 0, 1);
+  var week = Math.ceil((((d - jan1) / 86400000) + jan1.getDay() + 1) / 7);
+  return d.getFullYear() + '-W' + week;
+}
+function ensureWeek(){
+  var wk = weekKey();
+  if(!S.weekTourn || S.weekTourn.week !== wk){ S.weekTourn = { week: wk, stars: 0, wins: 0, claimed: {} }; save(); }
+  return S.weekTourn;
+}
+function weekAdd(stars, won){
+  try{
+    var w = ensureWeek();
+    w.stars += stars; if(won) w.wins++;
+    save(); renderWeek();
+  }catch(e){}
+}
+function weekClaim(i){
+  var w = ensureWeek(); var bot = WEEK_BOTS[i]; if(!bot) return;
+  if(w.stars < bot.target || w.claimed[i]) return;
+  w.claimed[i] = true; save(); addCoins(bot.pay);
+  toast('🏆 Weekly Tournament: beat ' + bot.name + ' +' + bot.pay + ' ★!');
+  pushNotif('🏆', 'Weekly Tournament prize!', 'You passed ' + bot.name + ' this week — +' + bot.pay + ' ★ Stars.', { noToast:true });
+  confettiBurst(); renderWeek();
+}
+function renderWeek(){
+  var z = el('weekZone'); if(!z) return;
+  var w = ensureWeek();
+  z.innerHTML = '<div class="card"><div style="font-weight:900;font-size:17px;">🏆 Weekly Tournament</div><p class="small">Your real Stars won this week: <b>' + w.stars + ' ★</b> · ' + w.wins + ' wins. Pass each bot\'s target score to claim bonus Stars. Bots are labeled bots — their targets are fixed scores, not real people.</p>' + WEEK_BOTS.map(function(bot, i){
+    var pct = Math.min(100, Math.round(w.stars / bot.target * 100));
+    var claimed = !!w.claimed[i], reached = w.stars >= bot.target;
+    return '<div class="weekrow"><div style="font-size:24px;">🤖</div><div style="flex:1;"><div style="font-weight:800;">' + bot.name + ' <span class="small">· target ' + bot.target + ' ★ · prize +' + bot.pay + ' ★</span></div><div class="questbar"><i style="width:' + pct + '%"></i></div><div class="small">' + w.stars + ' / ' + bot.target + ' ★' + (claimed ? ' · ✅ Prize claimed!' : '') + '</div></div>' + (reached && !claimed ? '<button class="partybtn on" onclick="weekClaim(' + i + ')">Claim +' + bot.pay + ' ★</button>' : '') + '</div>';
+  }).join('') + '</div>';
+}
+/* ---- Streak flame levels ---- */
+function streakInfo(n){
+  n = n || 0;
+  if(n >= 12) return { flames:5, name:'Supernova' };
+  if(n >= 8) return { flames:4, name:'Inferno' };
+  if(n >= 5) return { flames:3, name:'Blazing' };
+  if(n >= 3) return { flames:2, name:'Hot' };
+  if(n >= 2) return { flames:1, name:'Warm' };
+  return { flames:0, name:'' };
+}
+/* ---- Story viewer (queue + segments + tap nav) ---- */
+var storyQueue = [], storyPos = 0;
+function buildStoryQueue(){
+  var q = [];
+  (S.stories || []).forEach(function(st, i){ q.push({ kind:'mine', idx:i }); });
+  DEMO_STORIES.forEach(function(d, i){ q.push({ kind:'demo', idx:i }); });
+  return q;
+}
+function openStoryView(kind, i){
+  storyQueue = buildStoryQueue();
+  storyPos = 0;
+  for(var k = 0; k < storyQueue.length; k++){ if(storyQueue[k].kind === kind && storyQueue[k].idx === i){ storyPos = k; break; } }
+  openSheet('storySheet');
+  storyShow();
+}
+function storyShow(){
+  var entry = storyQueue[storyPos];
+  if(!entry){ closeStoryView(); return; }
+  var box = el('storyViewBox'), body = el('storyBody');
+  if(entry.kind === 'demo'){
+    var d = DEMO_STORIES[entry.idx]; if(!d){ closeStoryView(); return; }
+    box.style.background = d.grad;
+    el('storyAvatar').textContent = '∞';
+    el('storyName').textContent = d.name;
+    el('storyMeta').textContent = 'Demo story';
+    body.style.fontSize = storyViewFit(d.text) + 'px';
+    body.innerHTML = '<div>' + d.emoji + '<br>' + esc(d.text) + '</div>';
+  } else {
+    var st = (S.stories || [])[entry.idx]; if(!st){ closeStoryView(); return; }
+    box.style.background = st.grad || 'linear-gradient(160deg,#1877f2,#00b2ff)';
+    el('storyAvatar').innerHTML = S.profilePic ? '<img src="' + S.profilePic + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">' : initial(S.name);
+    el('storyName').textContent = S.name || 'Friend';
+    el('storyMeta').textContent = 'Your story · ' + relTime(st.ts);
+    body.style.fontSize = storyViewFit(st.text) + 'px';
+    body.innerHTML = st.photo ? '<img src="' + st.photo + '" alt="Story photo">' : '<div>' + esc(st.text) + '</div>';
+  }
+  var segs = el('storySegs');
+  if(segs){
+    segs.innerHTML = storyQueue.map(function(q2, i2){
+      if(i2 < storyPos) return '<i><b style="width:100%"></b></i>';
+      if(i2 === storyPos) return '<i><b id="storyProg"></b></i>';
+      return '<i><b></b></i>';
+    }).join('');
+    var prog = el('storyProg');
+    if(prog){ prog.style.transition = 'none'; prog.style.width = '0'; void prog.offsetWidth; prog.style.transition = 'width 4.5s linear'; prog.style.width = '100%'; }
+  }
+  clearTimeout(storyTimer);
+  storyTimer = setTimeout(function(){ storyNav(1); }, 4600);
+}
+function storyNav(dir){
+  uiTap();
+  storyPos += dir;
+  if(storyPos < 0) storyPos = 0;
+  if(storyPos >= storyQueue.length){ closeStoryView(); return; }
+  storyShow();
+}
+function storyBodyTap(e){
+  try{
+    var r = el('storyViewBox').getBoundingClientRect();
+    var x = (e.clientX - r.left) / Math.max(1, r.width);
+    storyNav(x < 0.33 ? -1 : 1);
+  }catch(err){ storyNav(1); }
+}
+function closeStoryView(){ clearTimeout(storyTimer); closeSheet('storySheet'); }
+/* ---- Profile backgrounds ---- */
+function profileBgCss(id){
+  for(var i=0;i<PROFILE_BGS.length;i++) if(PROFILE_BGS[i].id===id) return PROFILE_BGS[i].css;
+  return PROFILE_BGS[0].css;
+}
+function applyProfileBg(){
+  var c = document.querySelector('.covergrad');
+  if(c) c.style.background = profileBgCss(S.profileBg || 'infinity');
+}
+function setProfileBg(id){ S.profileBg = id; save(); applyProfileBg(); renderBgPicker(); toast('🎨 Profile background changed!'); }
+function renderBgPicker(){
+  var z = el('bgZone'); if(!z) return;
+  z.innerHTML = '<div class="card"><div style="font-weight:900;font-size:16px;">🎨 Profile background</div><p class="small">Pick a gradient scene for your profile header.</p><div class="bgpicks">' + PROFILE_BGS.map(function(b){ return '<button class="' + ((S.profileBg||'infinity')===b.id?'on':'') + '" style="background:' + b.css + '" onclick="setProfileBg(\'' + b.id + '\')" aria-label="' + b.n + '" title="' + b.n + '"></button>'; }).join('') + '</div></div>';
+}
+/* ---- Surprises expanded ---- */
+var SURPRISE_TYPES = ['bonus','joke','hack','challenge','quiz','minigame','motivate'];
+function surpriseType(){ var d = new Date(); var day = Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000); return SURPRISE_TYPES[day % SURPRISE_TYPES.length]; }
+function renderSurprise(){
+  var z = el('surpriseZone'); if(!z) return;
+  var today = new Date().toDateString(); var claimed = S.surpriseDay === today; var t = surpriseType();
+  var desc = { bonus:'Win any game today for +20 bonus Stars!', joke:'A fresh joke + 5 Stars, on the house.', hack:'A life hack you might not know + 5 Stars.', challenge:'Beat today\'s Daily Challenge game for +15 bonus Stars!', quiz:'A mini-quiz! Answer right for +10 Stars.', minigame:'A tap mini-game! Tap the star 5 times for +10 Stars.', motivate:'A motivation boost + 5 Stars.' }[t];
+  z.innerHTML = '<div class="card"><div style="font-weight:900;font-size:17px;">🎁 Surprise of the Day</div><p class="small">' + desc + '</p>' + (claimed ? '<p class="small">✅ Claimed — new surprise tomorrow!</p>' : '<button class="btn" onclick="claimSurprise()">OPEN SURPRISE</button>') + '<div id="surpriseOut"></div></div>';
+}
+var _surpriseQuiz = null, _surpriseTaps = 0;
+function claimSurprise(){
+  var today = new Date().toDateString();
+  if(S.surpriseDay === today){ toast('Already claimed today — new surprise tomorrow! 🎁'); return; }
+  S.surpriseDay = today; var t = surpriseType(); var out = el('surpriseOut');
+  if(t === 'joke'){ addCoins(5,'🎁 Surprise joke'); if(out) out.innerHTML = '<p class="small">😂 ' + esc(jokeFor('any')) + ' (+5 ★)</p>'; }
+  else if(t === 'hack'){ addCoins(5,'🎁 Surprise hack'); if(out) out.innerHTML = '<p class="small">💡 ' + esc(SURPRISE_HACKS[rand(SURPRISE_HACKS.length)]) + ' (+5 ★)</p>'; }
+  else if(t === 'bonus'){ S.surprisePending = 20; if(out) out.innerHTML = '<p class="small">⭐ Win ANY game now for +20 bonus Stars!</p>'; }
+  else if(t === 'challenge'){ S.surprisePending = 15; var dg = gameById(dailyGameId()); if(out) out.innerHTML = '<p class="small">🏆 Win today\'s Daily Challenge (' + (dg ? esc(dg.name) : '') + ') for +15 bonus Stars — it already pays double!</p>'; }
+  else if(t === 'quiz'){
+    _surpriseQuiz = QUIZ_BANK[rand(QUIZ_BANK.length)];
+    if(out) out.innerHTML = '<div class="surprisequiz"><p class="small" style="font-weight:800;">🧠 ' + esc(_surpriseQuiz.q) + '</p>' + _surpriseQuiz.o.map(function(o, i){ return '<button class="partybtn" onclick="surpriseQuizAns(' + i + ')">' + esc(o) + '</button>'; }).join('') + '</div>';
+  }
+  else if(t === 'minigame'){
+    _surpriseTaps = 0;
+    if(out) out.innerHTML = '<div style="text-align:center;"><button class="tapstar" onclick="surpriseTap()">⭐</button><p class="small" id="surpriseTapNote">Tap the star 5 times!</p></div>';
+  }
+  else { addCoins(5,'🎁 Surprise motivation'); if(out) out.innerHTML = '<p class="small">🌞 ' + esc(motivationOfDay()) + ' (+5 ★)</p>'; }
+  save(); renderSurprise();
+  var out2 = el('surpriseOut');
+  if(out2 && out && out.innerHTML) out2.innerHTML = out.innerHTML;
+  confettiBurst(); pushNotif('🎁','Surprise opened!','Today\'s Surprise of the Day is yours — a new one comes tomorrow.');
+}
+function surpriseQuizAns(i){
+  var out = el('surpriseOut'); if(!_surpriseQuiz) return;
+  if(i === _surpriseQuiz.a){ addCoins(10,'🎁 Surprise quiz'); if(out) out.innerHTML = '<p class="small">✅ Correct! +10 ★ Stars!</p>'; confettiBurst(); }
+  else { addCoins(2,'🎁 Surprise quiz'); if(out) out.innerHTML = '<p class="small">Good try! The answer was <b>' + esc(_surpriseQuiz.o[_surpriseQuiz.a]) + '</b>. +2 ★ for trying!</p>'; }
+  _surpriseQuiz = null;
+}
+function surpriseTap(){
+  _surpriseTaps++;
+  var n = el('surpriseTapNote');
+  if(_surpriseTaps >= 5){ addCoins(10,'🎁 Surprise mini-game'); if(n) n.textContent = '🎉 5 taps! +10 ★ Stars!'; confettiBurst(); chime(); }
+  else if(n) n.textContent = 'Tap the star ' + (5 - _surpriseTaps) + ' more time' + (5 - _surpriseTaps === 1 ? '' : 's') + '!';
+}
+/* ---- Brain Teaser ---- */
+var BRAIN_TEASERS = [
+  { q:'I have keys but open no locks. What am I?', a:['piano','keyboard'] },
+  { q:'What gets wetter the more it dries?', a:['towel'] },
+  { q:'How many months have 28 days?', a:['12','twelve','all'] },
+  { q:'What has a head and a tail but no body?', a:['coin'] },
+  { q:'What runs but never walks, has a mouth but never talks?', a:['river'] },
+  { q:'If you have me, you want to share me. If you share me, you do not have me. What am I?', a:['secret'] },
+  { q:'What has hands but cannot clap?', a:['clock','watch'] },
+  { q:'What comes once in a minute, twice in a moment, but never in a thousand years?', a:['m','letter m'] },
+  { q:'The more of me you take, the more you leave behind. What am I?', a:['footsteps','steps'] },
+  { q:'What has one eye but cannot see?', a:['needle'] },
+  { q:'What belongs to you, but everyone else uses it more?', a:['name','your name'] },
+  { q:'What gets bigger the more you take away from it?', a:['hole'] },
+  { q:'What can you catch, but never throw?', a:['cold','a cold'] },
+  { q:'What has many teeth but cannot bite?', a:['comb'] }
+];
+function teaserOfDay(){
+  var day = Math.floor(Date.now() / 86400000);
+  return BRAIN_TEASERS[day % BRAIN_TEASERS.length];
+}
+function teaserCheck(t){
+  if(!S.teaserPending) return null;
+  var tz = BRAIN_TEASERS[S.teaserPending.idx % BRAIN_TEASERS.length];
+  var ans = t.replace(/[^a-z0-9 ]/g, ' ');
+  var right = tz.a.some(function(a){ return ans.indexOf(a) >= 0; });
+  if(right){
+    S.teaserPending = null;
+    if(S.teaserDay !== todayStr()){ S.teaserDay = todayStr(); save(); addCoins(5); return '🎉 YES! The answer is ' + tz.a[0] + '! +5 ★ Stars for today\'s Brain Teaser. Come back tomorrow for a new one!'; }
+    save(); return '🎉 YES! The answer is ' + tz.a[0] + '! (Today\'s +5 ★ already earned — new teaser tomorrow!)';
+  }
+  S.teaserPending.tries = (S.teaserPending.tries || 0) + 1;
+  if(S.teaserPending.tries >= 2){ S.teaserPending = null; save(); return 'Good try! The answer is: ' + tz.a[0] + '. 🧠 Say "brain teaser" tomorrow for a fresh one (+5 ★)!'; }
+  save(); return 'Not quite — one more try! 🧠 Hint: think about what the words really mean.';
+}
+/* ---- New featured games (5) ---- */
+var gdState = null;
+function gGemDash(){ freePlay(); G.levelUpOnWin = true; gdState = { lit: rand(9), score: 0, miss: 0, need: 12 }; gdRender(); }
+function gdRender(){
+  stage('<p class="small">Tap the shining 💎 gem — ' + gdState.score + '/' + gdState.need + ' · misses ' + gdState.miss + '/3</p>' + eGrid(3, [0,1,2,3,4,5,6,7,8].map(function(i){ return '<button class="ecell" onclick="gxGemDash(' + i + ')">' + (i === gdState.lit ? '💎' : '·') + '</button>'; }).join('')));
+}
+function gxGemDash(i){
+  if(!gdState) return;
+  if(i === gdState.lit){ gdState.score++; gdState.lit = rand(9); if(gdState.score >= gdState.need){ stageWin('💎 Gem Dash complete! +25 Stars!', 25); gdState = null; return; } }
+  else { gdState.miss++; if(gdState.miss >= 3){ stageMsg('💎 Three misses — the gems got away! <button class="betbtn" style="flex:none;padding:6px 12px;" onclick="gGemDash()">↻ Try again</button>'); gdState = null; return; } }
+  gdRender();
+}
+var nmState = null;
+function gNumMerge(){
+  freePlay(); G.levelUpOnWin = true;
+  var base = [2,2,4,2,8,4,2,4,2];
+  nmState = { grid: shuffle(base.slice()), sel: -1 };
+  nmRender();
+}
+function nmRender(){
+  stage('<p class="small">Tap two matching numbers to merge them — reach 32 to win!</p>' + eGrid(3, nmState.grid.map(function(v, i){ return '<button class="ecell' + (nmState.sel === i ? ' sel' : '') + '" onclick="gxNumMerge(' + i + ')">' + v + '</button>'; }).join('')));
+}
+function gxNumMerge(i){
+  if(!nmState) return;
+  if(nmState.sel === -1){ nmState.sel = i; nmRender(); return; }
+  var a = nmState.sel; nmState.sel = -1;
+  if(a === i){ nmRender(); return; }
+  if(nmState.grid[a] === nmState.grid[i]){
+    nmState.grid[i] = nmState.grid[i] * 2;
+    nmState.grid[a] = rand(3) === 0 ? 4 : 2;
+    if(nmState.grid[i] >= 32){ stageWin('🔢 You merged to 32! +30 Stars!', 30); nmState = null; return; }
+    nmRender(); stageMsg('🔀 Merged! Keep going — reach 32.');
+  } else { nmRender(); stageMsg('Those do not match — pick two of the same number.'); }
+}
+var cmState = null;
+function gCrownMemory(){
+  freePlay(); G.levelUpOnWin = true;
+  var seq = []; for(var i = 0; i < 5; i++) seq.push(rand(9));
+  cmState = { seq: seq, pos: 0, showing: true, flash: -1 };
+  cmRender();
+  var step = 0;
+  gTimer(function(){
+    if(!cmState) return;
+    if(step < cmState.seq.length){ cmState.flash = cmState.seq[step]; step++; cmRender(); }
+    else { cmState.flash = -1; cmState.showing = false; cmRender(); stageMsg('👑 Your turn — tap the crowns in the same order!'); }
+  }, 650, true);
+}
+function cmRender(){
+  stage('<p class="small">' + (cmState.showing ? '👀 Watch the crowns flash…' : '👑 Repeat the pattern — ' + cmState.pos + '/5') + '</p>' + eGrid(3, [0,1,2,3,4,5,6,7,8].map(function(i){ return '<button class="ecell" onclick="gxCrownMem(' + i + ')">' + (cmState.flash === i ? '👑' : '·') + '</button>'; }).join('')));
+}
+function gxCrownMem(i){
+  if(!cmState || cmState.showing) return;
+  if(i === cmState.seq[cmState.pos]){
+    cmState.pos++; cmState.flash = i; cmRender();
+    if(cmState.pos >= cmState.seq.length){ stageWin('👑 Perfect memory! +30 Stars!', 30); cmState = null; return; }
+    gTimer(function(){ if(cmState){ cmState.flash = -1; cmRender(); } }, 250);
+  } else {
+    stageMsg('👑 Wrong crown — the pattern was ' + cmState.seq.map(function(x){ return x + 1; }).join('-') + '. <button class="betbtn" style="flex:none;padding:6px 12px;" onclick="gCrownMemory()">↻ Watch again</button>');
+    cmState = null;
+  }
+}
+var bpState = null;
+function gBubblePop(){
+  freePlay(); G.levelUpOnWin = true;
+  bpState = { cells: {}, popped: 0, escaped: 0, need: 15 };
+  bpSpawn(); bpRender();
+  gTimer(function(){
+    if(!bpState) return;
+    var now = Date.now(), changed = false;
+    Object.keys(bpState.cells).forEach(function(k){
+      if(now - bpState.cells[k] > 1500){ delete bpState.cells[k]; bpState.escaped++; changed = true; }
+    });
+    if(bpState.escaped >= 5){ stageMsg('🫧 Five bubbles floated away! <button class="betbtn" style="flex:none;padding:6px 12px;" onclick="gBubblePop()">↻ Try again</button>'); bpState = null; return; }
+    if(changed || Object.keys(bpState.cells).length < 2){ bpSpawn(); bpRender(); }
+  }, 500, true);
+}
+function bpSpawn(){
+  if(!bpState) return;
+  var tries = 0;
+  while(Object.keys(bpState.cells).length < 3 && tries < 12){ bpState.cells[rand(12)] = Date.now(); tries++; }
+}
+function bpRender(){
+  stage('<p class="small">Pop the 🫧 bubbles — ' + bpState.popped + '/' + bpState.need + ' · escaped ' + bpState.escaped + '/5</p>' + eGrid(4, [0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){ return '<button class="ecell" onclick="gxBubble(' + i + ')">' + (bpState.cells[i] ? '🫧' : '·') + '</button>'; }).join('')));
+}
+function gxBubble(i){
+  if(!bpState) return;
+  if(bpState.cells[i]){
+    delete bpState.cells[i]; bpState.popped++;
+    if(bpState.popped >= bpState.need){ stageWin('🫧 Bubble Pop champion! +25 Stars!', 25); bpState = null; return; }
+    bpSpawn(); bpRender();
+  }
+}
+var llState = null;
+function gLuckyLadder(){
+  freePlay(); G.levelUpOnWin = true;
+  var safe = []; for(var i = 0; i < 5; i++) safe.push(rand(2));
+  llState = { rung: 0, safe: safe };
+  llRender();
+}
+function llRender(){
+  var ladder = '';
+  for(var r = 4; r >= 0; r--){
+    ladder += '<div style="text-align:center;font-size:22px;">' + (r < llState.rung ? '✅' : (r === llState.rung ? '🧍' : '🪜')) + ' Rung ' + (r + 1) + ' · ' + ((r + 1) * 10) + ' ★</div>';
+  }
+  stage('<p class="small">Climb the Lucky Ladder! Each rung, pick the safe side. Cash out anytime after rung 2.</p>' + ladder + '<div class="betrow"><button class="betbtn" onclick="gxLadder(0)">⬅ Left</button><button class="betbtn" onclick="gxLadder(1)">Right ➡</button></div>' + (llState.rung >= 2 ? '<button class="btn ghost" onclick="gxLadderCash()">💰 Cash out +' + (llState.rung * 10) + ' ★</button>' : ''));
+}
+function gxLadder(side){
+  if(!llState) return;
+  if(side === llState.safe[llState.rung]){
+    llState.rung++;
+    if(llState.rung >= 5){ stageWin('🪜 Top of the Lucky Ladder! +50 Stars!', 50); llState = null; return; }
+    llRender(); stageMsg('🪜 Safe! Rung ' + llState.rung + ' reached — keep climbing or cash out.');
+  } else {
+    stageMsg('🪜 Oops — that side was wobbly! You climbed ' + llState.rung + ' rung' + (llState.rung === 1 ? '' : 's') + '. <button class="betbtn" style="flex:none;padding:6px 12px;" onclick="gLuckyLadder()">↻ Climb again</button>');
+    llState = null;
+  }
+}
+function gxLadderCash(){
+  if(!llState || llState.rung < 2) return;
+  var pay = llState.rung * 10;
+  stageWin('💰 Cashed out on rung ' + llState.rung + '! +' + pay + ' Stars!', pay);
+  llState = null;
+}
+
+
+/* ===== V13 ENJOY: richer video engine + Real Videos ===== */
+function vidEz(t){ t = Math.max(0, Math.min(1, t)); return 1 - Math.pow(1 - t, 3); }
+function vidEzIO(t){ t = Math.max(0, Math.min(1, t)); return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+function vidShadow(x, px, py, w){
+  x.save(); x.fillStyle = 'rgba(0,0,0,.22)';
+  x.beginPath(); x.ellipse(px, py, w, w * 0.22, 0, 0, 7); x.fill(); x.restore();
+}
+function vidClouds(x, W, H, t, par){
+  x.save(); x.fillStyle = 'rgba(255,255,255,.75)';
+  var off = (t * 6 * par) % (W + 160);
+  for(var i = 0; i < 4; i++){
+    var cx = ((i * 150 + off) % (W + 160)) - 80, cy = 26 + (i % 2) * 26 + par * 6;
+    x.beginPath();
+    x.ellipse(cx, cy, 34, 12, 0, 0, 7); x.ellipse(cx + 24, cy + 3, 24, 9, 0, 0, 7); x.ellipse(cx - 24, cy + 4, 22, 8, 0, 0, 7);
+    x.fill();
+  }
+  x.restore();
+}
+function vidFace(x, px, py, s, opt){
+  var blink = ((opt.t * 0.45 + (opt.seed || 0)) % 3) < 0.13;
+  x.save();
+  x.fillStyle = '#2d3436';
+  if(blink){
+    x.strokeStyle = '#2d3436'; x.lineWidth = Math.max(1.6, s * 0.045); x.lineCap = 'round';
+    x.beginPath(); x.moveTo(px - s*0.2, py - s*0.05); x.lineTo(px - s*0.08, py - s*0.05); x.stroke();
+    x.beginPath(); x.moveTo(px + s*0.08, py - s*0.05); x.lineTo(px + s*0.2, py - s*0.05); x.stroke();
+  } else {
+    x.beginPath(); x.arc(px - s*0.14, py - s*0.05, s*0.055, 0, 7); x.fill();
+    x.beginPath(); x.arc(px + s*0.14, py - s*0.05, s*0.055, 0, 7); x.fill();
+    x.fillStyle = '#fff';
+    x.beginPath(); x.arc(px - s*0.12, py - s*0.075, s*0.02, 0, 7); x.fill();
+    x.beginPath(); x.arc(px + s*0.16, py - s*0.075, s*0.02, 0, 7); x.fill();
+  }
+  x.fillStyle = 'rgba(255,120,150,.55)';
+  x.beginPath(); x.arc(px - s*0.26, py + s*0.08, s*0.07, 0, 7); x.fill();
+  x.beginPath(); x.arc(px + s*0.26, py + s*0.08, s*0.07, 0, 7); x.fill();
+  x.strokeStyle = '#2d3436'; x.lineWidth = Math.max(1.8, s * 0.05); x.lineCap = 'round';
+  if(opt.talk){
+    var open = 0.5 + 0.5 * Math.abs(Math.sin(opt.t * 9));
+    x.fillStyle = '#7a2b2b';
+    x.beginPath(); x.ellipse(px, py + s*0.14, s*0.09, s*0.05 + s*0.06*open, 0, 0, 7); x.fill();
+  } else if(opt.mood === 'wow'){
+    x.fillStyle = '#7a2b2b';
+    x.beginPath(); x.arc(px, py + s*0.15, s*0.08, 0, 7); x.fill();
+  } else if(opt.mood === 'sad'){
+    x.beginPath(); x.arc(px, py + s*0.26, s*0.13, Math.PI * 1.15, Math.PI * 1.85); x.stroke();
+  } else {
+    x.beginPath(); x.arc(px, py + s*0.08, s*0.15, Math.PI * 0.15, Math.PI * 0.85); x.stroke();
+  }
+  x.restore();
+}
+function vidChar(x, type, px, py, s, opt){
+  opt = opt || {}; opt.t = (opt.t === undefined ? vidT : opt.t);
+  x.save();
+  x.translate(px, py);
+  if(opt.rot) x.rotate(opt.rot);
+  var sq = opt.sq || 1;
+  x.scale(2 - sq > 1.25 ? 1.25 : (1 / Math.sqrt(sq)), sq);
+  if(type === 'star'){
+    x.beginPath();
+    for(var i = 0; i < 10; i++){
+      var r = i % 2 === 0 ? s * 0.52 : s * 0.24;
+      var a = -Math.PI / 2 + i * Math.PI / 5;
+      var vx = Math.cos(a) * r, vy = Math.sin(a) * r;
+      if(i === 0) x.moveTo(vx, vy); else x.lineTo(vx, vy);
+    }
+    x.closePath();
+    var g = x.createLinearGradient(0, -s/2, 0, s/2); g.addColorStop(0, '#ffe9a8'); g.addColorStop(1, '#f5c542');
+    x.fillStyle = g; x.fill();
+    x.strokeStyle = '#b8912f'; x.lineWidth = 2.5; x.stroke();
+    vidFace(x, 0, 0, s * 0.72, opt);
+  } else if(type === 'robot'){
+    x.fillStyle = '#bfe9ff';
+    x.beginPath(); x.roundRect(-s*0.34, -s*0.42, s*0.68, s*0.78, s*0.16); x.fill();
+    x.strokeStyle = '#4a7fa5'; x.lineWidth = 2.5; x.stroke();
+    x.strokeStyle = '#4a7fa5'; x.lineWidth = 3;
+    x.beginPath(); x.moveTo(0, -s*0.42); x.lineTo(0, -s*0.58); x.stroke();
+    x.fillStyle = '#ff5ca8'; x.beginPath(); x.arc(0, -s*0.62, s*0.07, 0, 7); x.fill();
+    x.fillStyle = '#0b2a3d';
+    x.beginPath(); x.roundRect(-s*0.26, -s*0.3, s*0.52, s*0.44, s*0.1); x.fill();
+    x.save(); x.translate(0, -s*0.08); vidFace(x, 0, 0, s * 0.62, opt); x.restore();
+    x.fillStyle = '#7cc4ff';
+    x.beginPath(); x.roundRect(-s*0.42, -s*0.34, s*0.08, s*0.2, 4); x.fill();
+    x.beginPath(); x.roundRect(s*0.34, -s*0.34, s*0.08, s*0.2, 4); x.fill();
+  } else if(type === 'puppy'){
+    x.fillStyle = '#e8b36a';
+    x.beginPath(); x.ellipse(-s*0.3, -s*0.18, s*0.13, s*0.24, 0.4, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(s*0.3, -s*0.18, s*0.13, s*0.24, -0.4, 0, 7); x.fill();
+    x.beginPath(); x.arc(0, 0, s*0.36, 0, 7); x.fill();
+    x.strokeStyle = '#b57e3a'; x.lineWidth = 2.5; x.stroke();
+    x.fillStyle = '#fff3e0';
+    x.beginPath(); x.ellipse(0, s*0.14, s*0.2, s*0.15, 0, 0, 7); x.fill();
+    x.fillStyle = '#2d3436';
+    x.beginPath(); x.ellipse(0, s*0.07, s*0.07, s*0.05, 0, 0, 7); x.fill();
+    vidFace(x, 0, -s*0.1, s * 0.66, opt);
+  } else if(type === 'penguin'){
+    x.fillStyle = '#2d3a4a';
+    x.beginPath(); x.ellipse(0, 0, s*0.32, s*0.44, 0, 0, 7); x.fill();
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.ellipse(0, s*0.1, s*0.2, s*0.3, 0, 0, 7); x.fill();
+    x.fillStyle = '#f7b731';
+    x.beginPath(); x.moveTo(-s*0.07, -s*0.18); x.lineTo(s*0.07, -s*0.18); x.lineTo(0, -s*0.08); x.closePath(); x.fill();
+    x.beginPath(); x.ellipse(-s*0.14, s*0.46, s*0.1, s*0.04, 0, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(s*0.14, s*0.46, s*0.1, s*0.04, 0, 0, 7); x.fill();
+    vidFace(x, 0, -s*0.24, s * 0.58, opt);
+  } else if(type === 'parrot'){
+    x.fillStyle = '#38b24a';
+    x.beginPath(); x.ellipse(0, 0, s*0.3, s*0.42, 0, 0, 7); x.fill();
+    x.strokeStyle = '#1e7a2f'; x.lineWidth = 2.5; x.stroke();
+    x.fillStyle = '#7dd87d';
+    x.beginPath(); x.ellipse(0, s*0.08, s*0.18, s*0.26, 0, 0, 7); x.fill();
+    x.fillStyle = '#ff8c42';
+    x.beginPath(); x.moveTo(s*0.1, -s*0.28); x.lineTo(s*0.3, -s*0.2); x.lineTo(s*0.1, -s*0.12); x.closePath(); x.fill();
+    x.fillStyle = '#ff5ca8';
+    x.beginPath(); x.ellipse(0, -s*0.44, s*0.16, s*0.09, 0, 0, 7); x.fill();
+    vidFace(x, -s*0.06, -s*0.22, s * 0.56, opt);
+  } else if(type === 'turtle'){
+    x.fillStyle = '#4a9e4a';
+    x.beginPath(); x.ellipse(0, s*0.05, s*0.42, s*0.3, 0, Math.PI, 0); x.fill();
+    x.strokeStyle = '#2f6e2f'; x.lineWidth = 2.5; x.stroke();
+    x.strokeStyle = 'rgba(47,110,47,.6)'; x.lineWidth = 2;
+    x.beginPath(); x.arc(0, s*0.05, s*0.24, Math.PI, 0); x.stroke();
+    x.beginPath(); x.arc(0, s*0.05, s*0.12, Math.PI, 0); x.stroke();
+    x.fillStyle = '#8fd18f';
+    x.beginPath(); x.arc(s*0.44, -s*0.05, s*0.15, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(-s*0.24, s*0.3, s*0.1, s*0.06, 0, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(s*0.24, s*0.3, s*0.1, s*0.06, 0, 0, 7); x.fill();
+    vidFace(x, s*0.44, -s*0.08, s * 0.42, opt);
+  }
+  x.restore();
+}
+function vidRichBeat(v){
+  var B = v.rbeats || [];
+  if(!B.length) return { idx: -1, beat: null, age: 0, prog: 0 };
+  var idx = 0;
+  for(var i = 0; i < B.length; i++){ if(vidT >= B[i].at) idx = i; }
+  var start = B[idx].at;
+  var end = idx + 1 < B.length ? B[idx + 1].at : v.dur;
+  var age = vidT - start;
+  return { idx: idx, beat: B[idx], age: age, prog: Math.min(1, age / Math.max(0.5, end - start)) };
+}
+function vidDrawRich(x, W, H, v){
+  var t = vidT, spec = v.rich;
+  var rb = vidRichBeat(v);
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, spec.sky[0]); g.addColorStop(1, spec.sky[1]);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if(spec.sun){
+    var sg = x.createRadialGradient(W*0.82, H*0.2, 4, W*0.82, H*0.2, 60);
+    sg.addColorStop(0, 'rgba(255,243,176,.95)'); sg.addColorStop(1, 'rgba(255,243,176,0)');
+    x.fillStyle = sg; x.beginPath(); x.arc(W*0.82, H*0.2, 60, 0, 7); x.fill();
+    x.fillStyle = '#fff3b0'; x.beginPath(); x.arc(W*0.82, H*0.2, 24, 0, 7); x.fill();
+  }
+  if(spec.moon){
+    x.fillStyle = '#f5f1e6'; x.beginPath(); x.arc(W*0.8, H*0.2, 22, 0, 7); x.fill();
+    x.fillStyle = spec.sky[0]; x.beginPath(); x.arc(W*0.8 + 10, H*0.18, 18, 0, 7); x.fill();
+    for(var si = 0; si < 16; si++){ x.fillStyle = 'rgba(255,255,255,' + (0.4 + 0.4 * Math.abs(Math.sin(t * 2 + si))) + ')'; x.beginPath(); x.arc((si * 67) % W, (si * 41) % (H * 0.5), 2, 0, 7); x.fill(); }
+  }
+  vidClouds(x, W, H, t, 0.6);
+  var camX = Math.sin(t * 0.22) * 7;
+  var gagPulse = rb.beat && rb.beat.gag ? Math.exp(-rb.age * 2.2) : 0;
+  var zoom = 1 + 0.03 * Math.sin(t * 0.3) + 0.07 * gagPulse;
+  x.save();
+  x.translate(W/2 + camX, H/2); x.scale(zoom, zoom); x.translate(-W/2, -H/2);
+  x.fillStyle = spec.hill || 'rgba(255,255,255,.18)';
+  x.beginPath(); x.moveTo(0, H*0.66);
+  for(var hx = 0; hx <= W; hx += 20){ x.lineTo(hx, H*0.66 - Math.sin(hx * 0.02 + t * 0.15) * 10 - 8); }
+  x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill();
+  x.fillStyle = spec.ground || '#3a3a3a'; x.fillRect(0, H*0.74, W, H*0.26);
+  x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(0, H*0.74, W, 4);
+  (spec.props || []).forEach(function(p){
+    var pe = Array.isArray(p) ? p[0] : p.e, pxx = Array.isArray(p) ? p[1] : p.x, pyy = Array.isArray(p) ? p[2] : p.y, pss = Array.isArray(p) ? p[3] : p.s;
+    var px = pxx * W + Math.sin(t * 0.3) * 7 * 0.4;
+    var py = pyy * H - Math.abs(Math.sin(t * 3.2 + pxx * 9)) * 10;
+    vidShadow(x, px, H*0.76, pss * 0.4);
+    x.font = pss + 'px serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(pe, px, py);
+  });
+  (spec.chars || []).forEach(function(c, ci){
+    var moveT = vidEzIO(Math.min(1, Math.max(0, (t - (c.from || 0)) / Math.max(1, (c.to || v.dur) - (c.from || 0)))));
+    var px = (c.x0 + (c.x1 - c.x0) * moveT) * W;
+    var py = c.y * H;
+    var walking = Math.abs(c.x1 - c.x0) > 0.02 && moveT > 0.01 && moveT < 0.99;
+    var bob = walking ? Math.abs(Math.sin(t * 9 + ci * 2)) * -5 : Math.sin(t * 2 + ci * 1.7) * 2.5;
+    var opt = { t: t, seed: ci * 0.7, mood: 'happy' };
+    var act = (rb.beat && (rb.beat.who === undefined || rb.beat.who === ci)) ? rb.beat.act : null;
+    if(act === 'jump'){ py -= Math.sin(rb.prog * Math.PI) * 44; opt.sq = 1 + Math.sin(rb.prog * Math.PI) * 0.12; if(rb.prog > 0.9) opt.sq = 0.88; }
+    else if(act === 'spin'){ opt.rot = rb.prog * Math.PI * 2; }
+    else if(act === 'fall'){ py += rb.prog * 26; opt.rot = rb.prog * 1.1; opt.mood = 'wow'; }
+    else if(act === 'dance'){ py += -Math.abs(Math.sin(t * 8 + ci)) * 14; opt.rot = Math.sin(t * 8 + ci) * 0.14; opt.sq = 1 + Math.sin(t * 16) * 0.05; }
+    else if(act === 'wave'){ opt.rot = Math.sin(t * 6) * 0.12; }
+    else if(act === 'sneeze'){ opt.sq = 1 + Math.sin(rb.prog * Math.PI * 3) * 0.1; opt.mood = 'wow'; }
+    else if(act === 'talk'){ opt.talk = true; }
+    else if(act === 'sad'){ opt.mood = 'sad'; }
+    vidShadow(x, px, H*0.76, c.s * 0.42);
+    vidChar(x, c.type || c.t, px, py + bob, c.s, opt);
+    if(act === 'fall'){ x.font = '24px serif'; x.textAlign = 'center'; x.fillText('💫', px + c.s*0.4, py - c.s*0.5); x.fillText('💫', px - c.s*0.4, py - c.s*0.42); }
+    if(act === 'wave'){ x.font = '26px serif'; x.textAlign = 'center'; x.fillText('👋', px + c.s*0.55, py - c.s*0.3); }
+    if(act === 'sneeze' && rb.prog > 0.3){ x.font = '24px serif'; x.textAlign = 'center'; x.fillText('🤧', px + c.s*0.45, py - c.s*0.35); }
+    if(walking){ x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.ellipse(px - c.s*0.2, H*0.76, 7, 3, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(px + c.s*0.2, H*0.76, 7, 3, 0, 0, 7); x.fill(); }
+  });
+  x.restore();
+  if(gagPulse > 0.05){
+    var lg = x.createRadialGradient(W/2, H*0.5, 30, W/2, H*0.5, W*0.62);
+    lg.addColorStop(0, 'rgba(255,240,180,' + (0.22 * gagPulse) + ')'); lg.addColorStop(1, 'rgba(255,240,180,0)');
+    x.fillStyle = lg; x.fillRect(0, 0, W, H);
+  }
+  if(rb.beat && rb.beat.cap){
+    var pop = 1 + 0.16 * Math.exp(-rb.age * 5);
+    x.save();
+    x.translate(W/2, H - 30); x.scale(pop, pop);
+    x.font = 'bold 25px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    var tw = x.measureText(rb.beat.cap).width + 34;
+    x.fillStyle = 'rgba(0,0,0,.55)';
+    x.beginPath(); x.roundRect(-tw/2, -19, tw, 38, 19); x.fill();
+    x.fillStyle = '#fff'; x.fillText(rb.beat.cap, 0, 1);
+    x.restore();
+  }
+  var B = v.rbeats || [];
+  for(var di = 0; di < B.length; di++){
+    x.fillStyle = di === rb.idx ? '#ffffff' : 'rgba(255,255,255,.45)';
+    x.beginPath(); x.arc(W/2 + (di - (B.length - 1) / 2) * 15, H - 62, di === rb.idx ? 4.5 : 3, 0, 7); x.fill();
+  }
+  x.fillStyle = 'rgba(255,255,255,.92)'; x.font = 'bold 19px sans-serif'; x.textAlign = 'center';
+  x.fillText(v.title, W/2, 26);
+}
+/* ---- Watch Party + Loop + double-tap like ---- */
+function vidPartyQueue(){
+  var all = VIDEOS.concat(S.myVideos || []);
+  var q = (document.getElementById('vidSearch') ? document.getElementById('vidSearch').value : '').toLowerCase();
+  var list = all.filter(function(v){
+    if(vidCat === 'mine' && v.cat !== 'mine') return false;
+    if(vidCat !== 'all' && vidCat !== 'mine' && v.cat !== vidCat) return false;
+    if(vidCat === 'hacks' && vidAge !== 'all' && v.age !== vidAge) return false;
+    if(q && v.title.toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  return list.length ? list : all;
+}
+function vidPartyNext(){
+  if(!vidCur) return null;
+  var list = vidPartyQueue();
+  var idx = -1;
+  for(var i = 0; i < list.length; i++){ if(list[i].id === vidCur.id) idx = i; }
+  if(idx === -1) return list[0] || null;
+  return list[(idx + 1) % list.length] || null;
+}
+function vidPartyUI(){
+  var pb = el('partyBtn'), lb = el('loopBtn'), info = el('vidPartyInfo');
+  if(pb) pb.classList.toggle('on', S.watchParty !== false);
+  if(lb) lb.classList.toggle('on', !!S.vidLoop);
+  if(info && vidCur){
+    if(S.vidLoop) info.textContent = '🔁 Loop ON — this video repeats';
+    else if(S.watchParty !== false){ var n = vidPartyNext(); info.textContent = n ? '📺 Up next: ' + n.title : ''; }
+    else info.textContent = '';
+  }
+}
+function vidDblLike(){
+  if(!vidCur) return;
+  var stage = el('vidStage');
+  if(!S.videoLikes[vidCur.id]){ vidLike(); }
+  heartBurst(stage);
+}
+function vidPartyAdvance(){
+  if(vidCur && vidCur.cat === 'mine' && S.vidLoop){
+    var nat = el('vidNative');
+    if(nat && nat.style.display !== 'none'){ nat.currentTime = 0; nat.play().catch(function(){}); return true; }
+  }
+  if(S.vidLoop && vidCur && vidCur.cat !== 'mine'){
+    var note = el('vidPayNote'); if(note) note.textContent = '🔁 Looping — playing again!';
+    vidT = 0; vidStartBuiltin();
+    return true;
+  }
+  if(S.watchParty === false) return false;
+  var next = vidPartyNext();
+  if(!next || next.id === vidCur.id) return false;
+  var note2 = el('vidPayNote'); if(note2) note2.textContent = '📺 Watch Party — next up: ' + next.title;
+  var curId = vidCur.id;
+  setTimeout(function(){
+    var sh = el('videoSheet');
+    if(vidCur && vidCur.id === curId && sh && sh.classList.contains('on')) openVideo(next.id);
+  }, 1500);
+  return true;
+}
+/* ---- Real Videos shelf ---- */
+var REAL_STARTERS = [
+  { id:'real-bennett', title:'Michael Bennett — "Are You Getting Old, Dad?"', yt:'ggwxbamAznQ', label:'🤖 AI singer — Jesse caught him!', ai:true, note:'Michael Bennett is an AI-made singer, not a real person. Watch with detective eyes: lips, eyes, voices.' },
+  { id:'real-stapleton', title:'Chris Stapleton — "Tennessee Whiskey"', yt:'4zAThXFOy2c', label:'✅ Real singer', ai:false, note:'A real country singer with a real voice — no AI tricks.' },
+  { id:'real-kodilee', title:'Kodi Lee — "A Song for You" (AGT)', yt:'pDPdRYF7hTQ', label:'✅ Real singer', ai:false, note:'Kodi Lee really sang this live on America\'s Got Talent and won the Golden Buzzer.' }
+];
+function starterVideo(id){
+  for(var i = 0; i < REAL_STARTERS.length; i++){
+    var s = REAL_STARTERS[i];
+    if(s.id === id) return { id: s.id, title: s.title, cat: 'mine', kind: 'link', yt: s.yt, desc: s.note, starter: true, label: s.label, ai: s.ai, note: s.note };
+  }
+  return null;
+}
+function realThumbHTML(v){
+  if(v.thumb) return '<img src="' + v.thumb + '" alt="">';
+  if(v.yt) return '<img src="https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg" alt="" onerror="this.style.display=\'none\'">';
+  return '';
+}
+function renderRealShelf(){
+  var z = el('realShelf'); if(!z) return;
+  var mine = (S.myVideos || []);
+  var mineCards = mine.map(function(v){
+    return '<button class="realvid" onclick="openVideo(\'' + v.id + '\')"><span class="rthumb">' + (v.kind === 'link' ? '🔗' : '📁') + realThumbHTML(v) + '<span class="vidplay">▶</span></span><span class="rmeta"><span class="rtitle">' + esc(v.title) + '</span><br><span class="reallabel mine">📁 Mine — your real video</span></span></button>';
+  }).join('');
+  var starterCards = REAL_STARTERS.map(function(s){
+    var inMine = mine.some(function(v){ return v.yt === s.yt; });
+    return '<div class="realvid"><button style="display:block;width:100%;background:none;border:none;padding:0;color:inherit;text-align:left;" onclick="openVideo(\'' + s.id + '\')"><span class="rthumb">🎬' + realThumbHTML(s) + '<span class="vidplay">▶</span></span><span class="rmeta"><span class="rtitle">' + esc(s.title) + '</span><br><span class="reallabel ' + (s.ai ? 'ai' : 'real') + '">' + s.label + '</span><span class="realnote" style="display:block;">' + esc(s.note) + '</span></span></button><div style="padding:0 11px 11px;"><button class="partybtn" onclick="addStarterToMine(\'' + s.id + '\')">' + (inMine ? '✅ In Mine' : '➕ Add to Mine') + '</button></div></div>';
+  }).join('');
+  z.innerHTML = '<div class="realcard">'
+    + '<div style="font-weight:900;font-size:18px;">🎥 Real Videos</div>'
+    + '<p class="small">Real people, real recordings. These play from the internet — the built-in Metavexy cartoons below work offline. No fake people, ever.</p>'
+    + '<div style="font-weight:800;margin-top:10px;">📁 Mine — your videos</div>'
+    + (mine.length ? '<div class="realrow">' + mineCards + '</div>' : '<p class="small">No videos yet — add your first real video below!</p>')
+    + '<div class="row" style="flex-wrap:wrap;"><button class="btn" style="flex:1;min-width:150px;" onclick="document.getElementById(\'vidFileIn\').click()">➕ Add my video</button><button class="btn ghost" style="flex:1;min-width:150px;" onclick="document.getElementById(\'vidFilmIn\').click()">🎥 Film a video</button></div>'
+    + '<input type="file" id="vidFilmIn" accept="video/*" capture="environment" style="display:none" onchange="vidFilePicked(this)">'
+    + '<label class="lbl" for="realLinkIn">🔗 Paste a real video link (plays from the internet)</label>'
+    + '<div class="row"><input class="txt" id="realLinkIn" placeholder="Paste a video link…" autocomplete="off" style="flex:1;"><button class="photobtn" onclick="vidAddLink(\'realLinkIn\')">Add</button></div>'
+    + '<div class="fberr" id="realLinkErr"></div>'
+    + '<div style="font-weight:800;margin-top:14px;">⭐ Starter real videos</div>'
+    + '<div class="realrow">' + starterCards + '</div>'
+    + '<div style="font-weight:800;margin-top:12px;">🎬 Film your own — 3 quick tips</div>'
+    + '<p class="small">☀️ Light on your face — face a window or the sun.<br>🤲 Hold the phone steady with two hands.<br>🙋 Ask people before filming them — always.</p>'
+    + '</div>';
+}
+function addStarterToMine(id){
+  var s = null;
+  REAL_STARTERS.forEach(function(x){ if(x.id === id) s = x; });
+  if(!s) return;
+  if((S.myVideos || []).some(function(v){ return v.yt === s.yt; })){ toast('Already in Mine 📁'); return; }
+  S.myVideos.unshift({ id: 'my-' + uid(), title: s.title, cat: 'mine', kind: 'link', yt: s.yt, url: '', desc: s.note });
+  save(); renderRealShelf(); renderVideos();
+  toast('📁 Added to Mine ★');
+}
+function vidCaptureThumb(meta){
+  try{
+    var url = vidObjUrls[meta.id]; if(!url) return;
+    var tv = document.createElement('video');
+    tv.muted = true; tv.playsInline = true; tv.src = url;
+    tv.addEventListener('loadeddata', function(){ try{ tv.currentTime = Math.min(0.6, (tv.duration || 1) / 2); }catch(e){} });
+    tv.addEventListener('seeked', function(){
+      try{
+        var c = document.createElement('canvas'); c.width = 320; c.height = 180;
+        c.getContext('2d').drawImage(tv, 0, 0, 320, 180);
+        meta.thumb = c.toDataURL('image/jpeg', 0.7);
+        save(); renderRealShelf(); renderVideos();
+      }catch(e){}
+    });
+  }catch(e){}
+}
 
 /* ===== Search ===== */
 var VID_CAT_LABEL = { funny:'😂 Funny', hacks:'💡 Life Hacks', helpful:'🛠️ Helpful', christian:'✝️ Christian', cars:'🚗 Cars', gaming:'🎮 Gaming', music:'🎵 Music', food:'🍔 Food', animals:'🐶 Animals', sports:'⚽ Sports', space:'🔭 Space & Science', travel:'✈️ Travel', made:'🎥 How Metavexy Was Made', mine:'📁 Mine' };
