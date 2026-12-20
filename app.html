@@ -556,6 +556,11 @@ body.noanim .mvcardin::after{display:none;}
 .partyrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;}
 .partybtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px;min-height:40px;}
 .partybtn.on{background:linear-gradient(135deg,#0082fb,#7b61ff);color:#fff;border-color:transparent;}
+.vidcardwrap{position:relative;margin:12px 0}
+.vidcardwrap .vidcard{margin:0}
+.viddelbtn{position:absolute;top:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(10,14,26,.75);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.viddelbtn.armed{width:auto;border-radius:999px;padding:0 14px;background:#e84118;font-size:13.5px;font-weight:800;border-color:transparent}
+.partybtn.armed{background:#e84118;color:#fff;border-color:transparent}
 .bgpicks{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px;}
 .bgpicks button{width:56px;height:44px;border-radius:12px;border:2px solid var(--line);}
 .bgpicks button.on{border-color:#fff;box-shadow:0 0 0 2px var(--gold);}
@@ -585,7 +590,7 @@ body.noanim .mvcardin::after{display:none;}
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is yours — infinitely.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V13 — ENJOY ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — DELETE FIX ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -989,7 +994,7 @@ body.noanim .mvcardin::after{display:none;}
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — ENJOY ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — DELETE FIX ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -6900,7 +6905,9 @@ function renderVideos(){
 function vidCardHTML(v){
     var thumb = v.cat === 'mine' ? (v.kind === 'link' ? '🔗' : '📁') : v.emoji;
     var bg = v.bg ? ('linear-gradient(160deg,' + v.bg[0] + ',' + v.bg[1] + ')') : v.cat === 'funny' ? 'linear-gradient(160deg,#f7b731,#fc4a1a)' : v.cat === 'helpful' ? 'linear-gradient(160deg,#11998e,#38ef7d)' : v.cat === 'christian' ? 'linear-gradient(160deg,#f7971e,#ffd200)' : v.cat === 'cars' ? 'linear-gradient(160deg,#232526,#414345)' : 'linear-gradient(160deg,#1877f2,#00b2ff)';
-    return '<button class="vidcard" onclick="openVideo(\'' + v.id + '\')"><span class="vidthumb" style="background:' + bg + '">' + thumb + (v.thumb ? '<img src="'+v.thumb+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">' : (v.yt ? '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'">' : '')) + '<span class="vidplay">▶</span></span><span class="vidmeta"><span class="vidlike">❤️ ' + vidLikeCount(v.id) + '</span><span class="vidtitle">' + esc(v.title) + '</span><br><span class="vidtag">' + (VID_CATS[v.cat] || '📁 Mine') + '</span>' + (v.ageLabel ? '<span class="agebadge">' + esc(v.ageLabel) + '</span>' : '') + ' <span class="small">' + esc(v.desc || (v.cat==='mine' ? 'Your video' : 'Metavexy built-in video')) + '</span></span></button>';
+    var card = '<button class="vidcard" onclick="openVideo(\'' + v.id + '\')"><span class="vidthumb" style="background:' + bg + '">' + thumb + (v.thumb ? '<img src="'+v.thumb+'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">' : (v.yt ? '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'">' : '')) + '<span class="vidplay">▶</span></span><span class="vidmeta"><span class="vidlike">❤️ ' + vidLikeCount(v.id) + '</span><span class="vidtitle">' + esc(v.title) + '</span><br><span class="vidtag">' + (VID_CATS[v.cat] || '📁 Mine') + '</span>' + (v.ageLabel ? '<span class="agebadge">' + esc(v.ageLabel) + '</span>' : '') + ' <span class="small">' + esc(v.desc || (v.cat==='mine' ? 'Your video' : 'Metavexy built-in video')) + '</span></span></button>';
+    if(v.cat === 'mine' && !v.starter){ return '<div class="vidcardwrap">' + card + '<button class="viddelbtn" data-delid="' + v.id + '" onclick="armDeleteMine(\'' + v.id + '\',this)" aria-label="Delete this video">🗑️</button></div>'; }
+    return card;
 }
 var vidLoopOrder = [], vidLoopPos = 0, vidLoopStarted = false;
 function vidAppendBatch(){
@@ -6917,7 +6924,7 @@ function vidAppendBatch(){
   for(var i = 0; i < 12 && vidLoopPos < vidLoopOrder.length; i++){ html += vidCardHTML(vidLoopOrder[vidLoopPos++]); }
   if(html) list.insertAdjacentHTML('beforeend', html);
   while(list.querySelectorAll('.vidcard').length > 120){
-    var first = list.querySelector('.vidcard'); if(!first) break; first.remove();
+    var first = list.querySelector('.vidcard'); if(!first) break; var fw = first.closest ? first.closest('.vidcardwrap') : null; (fw || first).remove();
   }
 }
 var endlessReady = false;
@@ -8454,7 +8461,7 @@ function renderRealShelf(){
   var z = el('realShelf'); if(!z) return;
   var mine = (S.myVideos || []);
   var mineCards = mine.map(function(v){
-    return '<button class="realvid" onclick="openVideo(\'' + v.id + '\')"><span class="rthumb">' + (v.kind === 'link' ? '🔗' : '📁') + realThumbHTML(v) + '<span class="vidplay">▶</span></span><span class="rmeta"><span class="rtitle">' + esc(v.title) + '</span><br><span class="reallabel mine">📁 Mine — your real video</span></span></button>';
+    return '<div class="realvid"><button style="display:block;width:100%;background:none;border:none;padding:0;color:inherit;text-align:left;" onclick="openVideo(\'' + v.id + '\')"><span class="rthumb">' + (v.kind === 'link' ? '🔗' : '📁') + realThumbHTML(v) + '<span class="vidplay">▶</span></span><span class="rmeta"><span class="rtitle">' + esc(v.title) + '</span><br><span class="reallabel mine">📁 Mine — your real video</span></span></button><div style="padding:0 11px 11px;"><button class="partybtn" data-delid="' + v.id + '" onclick="armDeleteMine(\'' + v.id + '\',this)">🗑️ Delete</button></div></div>';
   }).join('');
   var starterCards = REAL_STARTERS.map(function(s){
     var inMine = mine.some(function(v){ return v.yt === s.yt; });
@@ -8484,6 +8491,37 @@ function addStarterToMine(id){
   S.myVideos.unshift({ id: 'my-' + uid(), title: s.title, cat: 'mine', kind: 'link', yt: s.yt, url: '', desc: s.note });
   save(); renderRealShelf(); renderVideos();
   toast('📁 Added to Mine ★');
+}
+/* ---- Delete a Mine video (two-tap confirm) ---- */
+var _delArmId = '', _delArmTimer = 0;
+function armDeleteMine(id, btn){
+  if(_delArmId === id){ deleteMineVideo(id); return; }
+  disarmDeleteMine();
+  _delArmId = id;
+  if(btn){ btn.classList.add('armed'); btn.textContent = btn.classList.contains('partybtn') ? '🗑️ Tap again to delete' : '🗑️ Delete?'; }
+  clearTimeout(_delArmTimer);
+  _delArmTimer = setTimeout(disarmDeleteMine, 3500);
+}
+function disarmDeleteMine(){
+  _delArmId = '';
+  clearTimeout(_delArmTimer);
+  document.querySelectorAll('.viddelbtn.armed, .partybtn.armed').forEach(function(b){
+    b.classList.remove('armed');
+    b.textContent = b.classList.contains('partybtn') ? '🗑️ Delete' : '🗑️';
+  });
+}
+function deleteMineVideo(id){
+  var before = (S.myVideos || []).length;
+  S.myVideos = (S.myVideos || []).filter(function(v){ return v.id !== id; });
+  if(S.myVideos.length === before) return;
+  if(S.videoLikes && S.videoLikes[id]) delete S.videoLikes[id];
+  if(S.videoPaid && S.videoPaid[id]) delete S.videoPaid[id];
+  if(vidObjUrls[id]){ try{ URL.revokeObjectURL(vidObjUrls[id]); }catch(e){} delete vidObjUrls[id]; }
+  vidIdb(function(db){ if(db){ try{ db.transaction('vids', 'readwrite').objectStore('vids').delete(id); }catch(e){} } });
+  disarmDeleteMine();
+  if(vidCur && vidCur.id === id){ closeVideo(); vidCur = null; var nat = el('vidNative'); if(nat){ nat.onended = null; nat.removeAttribute('src'); } }
+  save(); renderRealShelf(); renderVideos();
+  toast('🗑️ Deleted from Mine');
 }
 function vidCaptureThumb(meta){
   try{
