@@ -628,7 +628,7 @@ body.party-on #scrLoad .loading{position:relative;z-index:1;background:rgba(5,5,
 #shieldRain.on{display:block}
 #shieldCanvas{position:absolute;inset:0;width:100%;height:100%}
 .shieldbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;color:#33ff66}
-.shieldtitle{font-size:30px;font-weight:900;letter-spacing:2px;text-shadow:0 0 14px rgba(51,255,102,.8);background:rgba(0,0,0,.55);padding:10px 18px;border:1px solid rgba(51,255,102,.5);border-radius:12px}
+.shieldtitle{font-size:clamp(19px,5.6vw,30px);font-weight:900;letter-spacing:2px;text-shadow:0 0 14px rgba(51,255,102,.8);background:rgba(0,0,0,.55);padding:10px 18px;border:1px solid rgba(51,255,102,.5);border-radius:12px}
 .shieldsub{font-size:16px;margin-top:14px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:10px;line-height:1.5}
 #shieldCount{font-size:56px;font-weight:900;margin-top:16px;text-shadow:0 0 18px rgba(51,255,102,.9)}
 #shieldLines{margin-top:18px;text-align:left;max-width:440px;width:100%}
@@ -636,6 +636,40 @@ body.party-on #scrLoad .loading{position:relative;z-index:1;background:rgba(5,5,
 .shieldline.in{opacity:1;transform:none}
 #shieldFoot{margin-top:16px;font-size:14px;color:#9dffb8;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:10px;line-height:1.5}
 #shieldClose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(51,255,102,.6);background:rgba(0,0,0,.6);color:#33ff66;font-size:20px;font-weight:900;cursor:pointer;z-index:2}
+/* SHIELD MODE: green hacker screen inside the app */
+#shieldModeCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;opacity:.55}
+body.shield-on.inapp #shieldModeCanvas{display:block}
+body.shield-on{--bg:#020d05;--panel:#061a0d;--panel2:#0a2413;--line:rgba(51,255,102,.35);background:radial-gradient(900px 500px at 50% -10%, rgba(51,255,102,.14), transparent 60%), #020d05}
+body.shield-on #partyBg{display:none}
+body.shield-on.party-home #partyBg{display:block;opacity:.35}
+body.shield-on .card{background:linear-gradient(180deg,rgba(10,36,19,.9),rgba(6,26,13,.9));border-color:rgba(51,255,102,.35);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 14px rgba(51,255,102,.08)}
+body.shield-on .topbar{background:rgba(2,13,5,.92);border-bottom:1px solid rgba(51,255,102,.5);box-shadow:0 0 18px rgba(51,255,102,.18)}
+body.shield-on .tabs{background:rgba(2,13,5,.95);border-top:1px solid rgba(51,255,102,.5)}
+body.shield-on .tab.on{color:#33ff66;text-shadow:0 0 10px rgba(51,255,102,.7)}
+#shieldBanner{display:none;position:sticky;z-index:19;margin:10px 14px 0;background:rgba(2,20,8,.94);border:1px solid rgba(51,255,102,.55);color:#9dffb8;border-radius:12px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 0 16px rgba(51,255,102,.15)}
+body.shield-on #shieldBanner{display:flex}
+#shieldBanner button{background:rgba(51,255,102,.12);color:#33ff66;border:1px solid rgba(51,255,102,.6);border-radius:9px;padding:6px 12px;font-weight:800;cursor:pointer;font-family:inherit}
+/* GLITCH LAYER (Shield Mode): normal layout, green + glitch bursts */
+#glitchScan{position:fixed;inset:0;z-index:28;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.22) 2px 3px);opacity:.5;animation:glitchShimmer 9s linear infinite}
+body.shield-on.inapp #glitchScan{display:block}
+@keyframes glitchShimmer{0%{background-position:0 0}100%{background-position:0 120px}}
+#glitchBand{position:fixed;left:0;right:0;height:44px;z-index:29;pointer-events:none;display:none;background:linear-gradient(90deg,rgba(51,255,102,.16),rgba(255,0,80,.13) 45%,rgba(0,255,255,.16));border-top:1px solid rgba(51,255,102,.5);border-bottom:1px solid rgba(51,255,102,.5)}
+body.glitch-burst #glitchBand{display:block;transform:translateX(-10px)}
+body.glitch-storm #glitchBand{height:96px;transform:translateX(12px)}
+#glitchBlocks{position:fixed;inset:0;z-index:29;pointer-events:none;display:none;overflow:hidden}
+body.glitch-burst #glitchBlocks{display:block}
+.gblock{position:absolute;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;color:#0a2e16;overflow:hidden;white-space:nowrap;line-height:1}
+body.glitch-burst .logoinf,body.glitch-burst .wordmark,body.glitch-burst .pt,body.glitch-burst #stageTitle{text-shadow:3px 0 rgba(255,0,80,.9),-3px 0 rgba(0,255,255,.9);transform:translateX(2px)}
+body.glitch-storm .logoinf,body.glitch-storm .wordmark,body.glitch-storm .pt,body.glitch-storm #stageTitle{text-shadow:4px 0 rgba(255,0,80,.95),-4px 0 rgba(0,255,255,.95),0 2px rgba(51,255,102,.8);transform:translate(-2px,1px)}
+body.glitch-burst .logoinf{color:#33ff66}
+.card.glitch-slice,.gtile2.glitch-slice,.gtile.glitch-slice{transform:translate(-8px,2px) skewX(-2.5deg);filter:hue-rotate(60deg) saturate(1.8);box-shadow:5px 0 rgba(255,0,80,.5),-5px 0 rgba(0,255,255,.5)}
+body.glitch-storm .card.glitch-slice,body.glitch-storm .gtile2.glitch-slice,body.glitch-storm .gtile.glitch-slice{transform:translate(10px,-2px) skewX(3deg);filter:hue-rotate(110deg) saturate(2.1)}
+body.glitch-burst #scrApp{opacity:.93}
+body.glitch-storm #scrApp{opacity:.9}
+body.shield-on .gtile2,body.shield-on .gtile{background:linear-gradient(180deg,rgba(10,36,19,.92),rgba(6,26,13,.92));border-color:rgba(51,255,102,.35)}
+@media (prefers-reduced-motion: reduce){#glitchScan{animation:none}}
+
+
 body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,14,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.5);min-height:calc(100vh - 52px)}
 #partyBg .pl-bgglow{position:absolute;inset:-20%;background:radial-gradient(600px 340px at 50% 0%,rgba(255,255,255,.22),transparent 60%),radial-gradient(520px 320px at 85% 92%,rgba(255,255,255,.14),transparent 60%),radial-gradient(520px 320px at 12% 88%,rgba(0,0,0,.18),transparent 60%)}
 @keyframes plBgCycle{0%{background-color:hsl(0,88%,52%)}8.33%{background-color:hsl(30,92%,52%)}16.66%{background-color:hsl(60,92%,50%)}25%{background-color:hsl(90,78%,47%)}33.33%{background-color:hsl(120,78%,45%)}41.66%{background-color:hsl(150,82%,45%)}50%{background-color:hsl(180,88%,45%)}58.33%{background-color:hsl(210,88%,52%)}66.66%{background-color:hsl(240,82%,57%)}75%{background-color:hsl(270,82%,55%)}83.33%{background-color:hsl(300,88%,52%)}91.66%{background-color:hsl(330,88%,52%)}100%{background-color:hsl(360,88%,52%)}}
@@ -643,7 +677,7 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
 </style>
 </head>
 <body class="party-on">
-<div id="partyBg" aria-hidden="true"><div class="pl-bgglow"></div></div><div id="partyConfetti" aria-hidden="true"></div>
+<div id="partyBg" aria-hidden="true"><div class="pl-bgglow"></div></div><canvas id="shieldModeCanvas" aria-hidden="true"></canvas><div id="glitchScan" aria-hidden="true"></div><div id="glitchBand" aria-hidden="true"></div><div id="glitchBlocks" aria-hidden="true"></div><div id="partyConfetti" aria-hidden="true"></div>
 <div id="partyLights" aria-hidden="true"><div class="pl-glow pl-glow-t"></div><div class="pl-glow pl-glow-b"></div><div class="pl-glow pl-glow-l"></div><div class="pl-glow pl-glow-r"></div><div class="pl-edge pl-edge-t"></div><div class="pl-edge pl-edge-r"></div><div class="pl-edge pl-edge-b"></div><div class="pl-edge pl-edge-l"></div></div>
 <div id="shieldRain" role="dialog" aria-label="Metavexy Hacker Shield" onclick="shieldClose()"><canvas id="shieldCanvas"></canvas><button id="shieldClose" onclick="shieldClose()" aria-label="Close shield" style="display:none">✕</button><div class="shieldbox"><div class="shieldtitle" id="shieldTitle">🛡️ METAVEXY SHIELD</div><div class="shieldsub" id="shieldSub"></div><div id="shieldCount" style="display:none"></div><div id="shieldLines"></div><div id="shieldFoot" style="display:none">The green rain is the fun part. These guards are the real part.</div></div></div>
 
@@ -660,7 +694,7 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is heading your way.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V13 — PARTY LIGHTS ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — GLITCH ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -811,6 +845,7 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
   <div class="wrap">
 
     <!-- ORBIT -->
+    <div id="shieldBanner" role="status"><span>🛡️ Shield Mode — green hacker screen</span><button onclick="shieldModeSet(false)">Turn off</button></div>
     <div class="page on" id="page-orbit">
       <div class="card" id="partyCard" style="text-align:center;"><button id="partyBtn" class="btn" onclick="partyHome()">🎉 Party</button><p class="small" style="margin:8px 0 0;">10 seconds of lights, every color, and confetti — just for fun!</p></div><div class="stories" id="storiesRow"></div>
       <div id="acctHomeZone"></div>
@@ -962,7 +997,7 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
     <!-- PROFILE -->
     <div class="page" id="page-profile">
       <h2 class="pt">Profile</h2>
-      <p class="psub">Your gold-star identity.</p><div class="card" id="shieldCard" style="text-align:center;"><button id="shieldBtn" class="btn" style="background:linear-gradient(180deg,#0a2e14,#06230f);color:#33ff66;border:1px solid rgba(51,255,102,.55);box-shadow:0 8px 22px rgba(51,255,102,.18);" onclick="openShield()">🛡️ Hacker Shield</button><p class="small" style="margin:8px 0 0;">See the real guards protecting your Metavexy.</p></div>
+      <p class="psub">Your gold-star identity.</p><div class="card" id="shieldCard" style="text-align:center;"><button id="shieldBtn" class="btn" style="background:linear-gradient(180deg,#0a2e14,#06230f);color:#33ff66;border:1px solid rgba(51,255,102,.55);box-shadow:0 8px 22px rgba(51,255,102,.18);" onclick="openShield()">🛡️ Hacker Shield</button><button id="shieldModeBtn" class="btn ghost" style="margin-top:10px;color:#33ff66;border:1px solid rgba(51,255,102,.5);" onclick="shieldModeToggle()">🟢 Hacker screen: OFF</button><p class="small" style="margin:8px 0 0;">Turns the whole app green hacker-style. It also turns on by itself after a shield lockout.</p><p class="small" style="margin:8px 0 0;">See the real guards protecting your Metavexy.</p></div>
       <div class="card profheadcard">
         <div class="covergrad"></div>
         <div class="profheadin">
@@ -1065,7 +1100,7 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — PARTY LIGHTS ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — GLITCH ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -1374,9 +1409,9 @@ var pendingPhoto = { orbit:'', moment:'' };
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; if(!d.quests)d.quests={day:'',list:[],prog:{},done:{}}; if(d.spinDay===undefined)d.spinDay=''; if(!d.weekTourn)d.weekTourn={week:'',stars:0,wins:0,claimed:{}}; if(d.teaserDay===undefined)d.teaserDay=''; if(!d.profileBg)d.profileBg='infinity'; if(d.animOn===undefined)d.animOn=true; if(d.heartBurst===undefined)d.heartBurst=true; if(d.uiSounds===undefined)d.uiSounds=true; if(d.vidLoop===undefined)d.vidLoop=false; if(d.watchParty===undefined)d.watchParty=true; if(d.feedShuffle===undefined)d.feedShuffle=false; if(d.motivationDay===undefined)d.motivationDay=''; if(!d.shield)d.shield={fails:0,lockUntil:0}; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
+    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; if(!d.quests)d.quests={day:'',list:[],prog:{},done:{}}; if(d.spinDay===undefined)d.spinDay=''; if(!d.weekTourn)d.weekTourn={week:'',stars:0,wins:0,claimed:{}}; if(d.teaserDay===undefined)d.teaserDay=''; if(!d.profileBg)d.profileBg='infinity'; if(d.animOn===undefined)d.animOn=true; if(d.heartBurst===undefined)d.heartBurst=true; if(d.uiSounds===undefined)d.uiSounds=true; if(d.vidLoop===undefined)d.vidLoop=false; if(d.watchParty===undefined)d.watchParty=true; if(d.feedShuffle===undefined)d.feedShuffle=false; if(d.motivationDay===undefined)d.motivationDay=''; if(!d.shield)d.shield={fails:0,lockUntil:0,mode:false,hadLockout:false}; if(d.shield.mode===undefined)d.shield.mode=false; if(d.shield.hadLockout===undefined)d.shield.hadLockout=false; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
   }catch(e){}
-  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', quests:{day:'',list:[],prog:{},done:{}}, spinDay:'', weekTourn:{week:'',stars:0,wins:0,claimed:{}}, teaserDay:'', profileBg:'infinity', animOn:true, heartBurst:true, uiSounds:true, vidLoop:false, watchParty:true, feedShuffle:false, motivationDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[], shield:{fails:0,lockUntil:0} };
+  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', quests:{day:'',list:[],prog:{},done:{}}, spinDay:'', weekTourn:{week:'',stars:0,wins:0,claimed:{}}, teaserDay:'', profileBg:'infinity', animOn:true, heartBurst:true, uiSounds:true, vidLoop:false, watchParty:true, feedShuffle:false, motivationDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[], shield:{fails:0,lockUntil:0,mode:false,hadLockout:false} };
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -1402,6 +1437,7 @@ function toast(msg){
 function show(id){
   ['scrSign','scrLoad','scrApp'].forEach(function(x){ document.getElementById(x).classList.toggle('on', x===id); });
   partySync();
+  shieldModeSync();
   window.scrollTo(0,0);
 }
 /* ---- PARTY LIGHTS + COLOR-CYCLE BACKGROUND (login screens) ---- */
@@ -1507,7 +1543,7 @@ var SHIELD_GUARDS = [
   '✓ 📁 Mine videos never auto-post',
   '✓ Your stuff stays on your phone'
 ];
-function shieldState(){ if(!S.shield) S.shield = { fails:0, lockUntil:0 }; return S.shield; }
+function shieldState(){ if(!S.shield) S.shield = { fails:0, lockUntil:0, mode:false, hadLockout:false }; if(S.shield.mode===undefined) S.shield.mode=false; if(S.shield.hadLockout===undefined) S.shield.hadLockout=false; return S.shield; }
 function shieldLocked(){ var st = shieldState(); return st.lockUntil && Date.now() < st.lockUntil; }
 var _shieldTimer = null, _shieldCountT = null, _shieldMode = '';
 function shieldRainStart(){
@@ -1549,11 +1585,11 @@ function shieldShow(mode){
       foot = document.getElementById('shieldFoot'), close = document.getElementById('shieldClose');
   lines.innerHTML = ''; foot.style.display = 'none'; cnt.style.display = 'none'; close.style.display = 'none';
   if(mode === 'denied'){
-    t.textContent = '🚫 ACCESS DENIED';
-    sub.textContent = 'Wrong password — access denied.';
+    t.textContent = 'METAVEXY HAS BEEN HACKED';
+    sub.textContent = '🛡️ Shield blocked that break-in try — nobody got in. Your account is safe.';
   } else if(mode === 'lockout'){
-    t.textContent = '🛡️ METAVEXY SHIELD';
-    sub.textContent = 'Too many wrong tries — shield cooling down';
+    t.textContent = 'METAVEXY HAS BEEN HACKED';
+    sub.textContent = '🛡️ Shield blocked that break-in try — nobody got in. Your account is safe. Too many wrong tries — shield cooling down';
     cnt.style.display = 'block';
   } else {
     t.textContent = '🛡️ METAVEXY SHIELD';
@@ -1588,17 +1624,144 @@ function shieldShowLockout(){
 function shieldWrong(){
   var st = shieldState();
   st.fails = (st.fails || 0) + 1;
-  if(st.fails >= 3){ st.lockUntil = Date.now() + 30000; save(); shieldShowLockout(); }
+  if(st.fails >= 3){ st.lockUntil = Date.now() + 30000; st.hadLockout = true; save(); shieldShowLockout(); }
   else { save(); shieldShowDenied(); }
 }
 function shieldReset(){ var st = shieldState(); st.fails = 0; st.lockUntil = 0; }
 function openShield(){ shieldShow('guards'); }
+/* ---- SHIELD MODE: green hacker screen inside the app ---- */
+var _shieldModeTimer = null;
+function shieldModeOn(){ return !!shieldState().mode; }
+function shieldModeRainStart(){
+  var cv = document.getElementById('shieldModeCanvas'); if(!cv) return;
+  shieldModeRainStop();
+  try{
+    var ctx = cv.getContext('2d'); if(!ctx) return;
+    var W = cv.width = window.innerWidth || 390, H = cv.height = window.innerHeight || 844;
+    var chars = 'ABCDEF0123456789#$%&*+=<>∞★';
+    var cols = Math.min(34, Math.max(8, Math.floor(W / 20)));
+    var drops = []; for(var i = 0; i < cols; i++) drops.push(Math.floor(Math.random() * (H / 18)));
+    ctx.clearRect(0, 0, W, H);
+    _shieldModeTimer = setInterval(function(){
+      ctx.fillStyle = 'rgba(2,13,5,.12)'; ctx.fillRect(0, 0, W, H);
+      ctx.font = '15px monospace';
+      for(var j = 0; j < cols; j++){
+        var ch = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillStyle = (Math.random() < .12) ? '#b6ffd0' : '#1fc24e';
+        ctx.fillText(ch, j * 20 + 3, drops[j] * 18);
+        if(drops[j] * 18 > H && Math.random() > .976) drops[j] = 0;
+        drops[j]++;
+      }
+    }, 70);
+  }catch(e){}
+}
+function shieldModeRainStop(){ if(_shieldModeTimer){ clearInterval(_shieldModeTimer); _shieldModeTimer = null; } }
+function shieldModeSync(){
+  var on = shieldModeOn();
+  var app = document.getElementById('scrApp');
+  var inApp = !!(app && app.classList.contains('on'));
+  document.body.classList.toggle('shield-on', on);
+  document.body.classList.toggle('inapp', inApp);
+  var banner = document.getElementById('shieldBanner');
+  if(banner){ var tb = document.querySelector('.topbar'); if(tb) banner.style.top = tb.offsetHeight + 'px'; }
+  var btn = document.getElementById('shieldModeBtn');
+  if(btn) btn.textContent = on ? '🟢 Hacker screen: ON' : '🟢 Hacker screen: OFF';
+  if(on && inApp && !document.hidden) shieldModeRainStart(); else shieldModeRainStop();
+  window.__shieldMode = on;
+  glitchSchedule();
+}
+function shieldModeSet(on){
+  var st = shieldState(); st.mode = !!on; save(); shieldModeSync();
+  toast(on ? '🟢 Shield Mode on — green hacker screen' : 'Shield Mode off — normal theme back');
+}
+function shieldModeToggle(){ shieldModeSet(!shieldModeOn()); }
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) shieldModeRainStop(); else shieldModeSync();
+});
+window.addEventListener('resize', function(){ if(shieldModeOn()) shieldModeSync(); });
+/* ---- GLITCH LAYER: brief bursts inside Shield Mode ---- */
+var _glitchTimer = null, _glitchOffTimer = null;
+window.__glitchBursts = 0; window.__glitchLast = 0;
+function glitchReduced(){
+  if(window.__glitchForceReduced === true) return true;
+  try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; }
+}
+function glitchGamePlaying(){
+  var st = document.getElementById('gameStage');
+  return !!(st && st.style.display !== 'none');
+}
+function glitchActive(){
+  var app = document.getElementById('scrApp');
+  return shieldModeOn() && !!(app && app.classList.contains('on')) && !document.hidden && !glitchReduced();
+}
+function glitchSchedule(){
+  if(_glitchTimer){ clearTimeout(_glitchTimer); _glitchTimer = null; }
+  if(!glitchActive()){ glitchClear(); return; }
+  _glitchTimer = setTimeout(glitchBurst, 2600 + Math.floor(Math.random() * 2600));
+}
+function glitchClear(){
+  document.body.classList.remove('glitch-burst');
+  document.body.classList.remove('glitch-storm');
+  var s = document.querySelectorAll('.glitch-slice');
+  for(var i = 0; i < s.length; i++) s[i].classList.remove('glitch-slice');
+  var bx = document.getElementById('glitchBlocks'); if(bx) bx.innerHTML = '';
+  if(_glitchOffTimer){ clearTimeout(_glitchOffTimer); _glitchOffTimer = null; }
+}
+function glitchBlocks(n){
+  var bx = document.getElementById('glitchBlocks'); if(!bx) return;
+  bx.innerHTML = '';
+  var cols = ['rgba(51,255,102,.55)','rgba(255,0,80,.45)','rgba(0,255,255,.45)','rgba(10,40,20,.7)'];
+  var chars = '01#∞★<>%&ABCDEF';
+  for(var i = 0; i < n; i++){
+    var d = document.createElement('div'); d.className = 'gblock';
+    var w = 40 + Math.floor(Math.random() * 150), h = 12 + Math.floor(Math.random() * 34);
+    d.style.left = Math.floor(Math.random() * 82) + 'vw';
+    d.style.top = Math.floor(Math.random() * 88) + 'vh';
+    d.style.width = w + 'px'; d.style.height = h + 'px';
+    d.style.background = cols[Math.floor(Math.random() * cols.length)];
+    d.style.fontSize = (10 + Math.floor(Math.random() * 10)) + 'px';
+    var t = ''; for(var k = 0; k < 14; k++) t += chars.charAt(Math.floor(Math.random() * chars.length));
+    d.textContent = t;
+    bx.appendChild(d);
+  }
+}
+function glitchBurst(){
+  _glitchTimer = null;
+  if(!glitchActive()){ glitchClear(); return; }
+  if(glitchGamePlaying()){ glitchSchedule(); return; }
+  var storm = (window.__glitchForceStorm === true) || Math.random() < 0.22;
+  window.__glitchStorm = storm;
+  var band = document.getElementById('glitchBand');
+  if(band) band.style.top = (8 + Math.floor(Math.random() * 70)) + 'vh';
+  var cands = [];
+  var els = document.querySelectorAll('#scrApp .page.on .card, #scrApp .page.on .gtile2, #scrApp .page.on .gtile');
+  for(var i = 0; i < els.length; i++) cands.push(els[i]);
+  var picks = storm ? 3 : 1;
+  document.body.classList.add('glitch-burst');
+  if(storm) document.body.classList.add('glitch-storm');
+  for(var p = 0; p < picks && cands.length; p++){
+    var idx = Math.floor(Math.random() * cands.length);
+    cands[idx].classList.add('glitch-slice');
+    cands.splice(idx, 1);
+  }
+  glitchBlocks(storm ? 9 : 5);
+  window.__glitchBursts++; window.__glitchLast = Date.now();
+  if(storm) window.__glitchStorms = (window.__glitchStorms || 0) + 1;
+  setTimeout(function(){ document.body.classList.remove('glitch-burst'); }, storm ? 90 : 70);
+  setTimeout(function(){ if(glitchActive() && !glitchGamePlaying()) document.body.classList.add('glitch-burst'); }, storm ? 140 : 110);
+  if(storm) setTimeout(function(){ document.body.classList.remove('glitch-burst'); }, 200);
+  _glitchOffTimer = setTimeout(function(){ glitchClear(); glitchSchedule(); }, storm ? 260 + Math.floor(Math.random() * 40) : 160 + Math.floor(Math.random() * 80));
+}
+window.__glitchBurstNow = glitchBurst;
+
+
 document.addEventListener('visibilitychange', function(){
   var o = document.getElementById('shieldRain');
   if(document.hidden) shieldRainStop();
   else if(o && o.classList.contains('on')) shieldRainStart();
 });
 partySync();
+shieldModeSync();
 if(shieldLocked()) shieldShowLockout();
 
 /* ---- Sign in ---- */
@@ -1703,6 +1866,7 @@ document.addEventListener('touchcancel', function(e){ ptrHide(); _pullY=null; },
 function enterApp(){
   if(shieldLocked()){ show('scrSign'); refreshSign(); shieldShowLockout(); return; }
   if(!S.account){ show('scrSign'); refreshSign(); return; }
+  var _sst = shieldState(); if(_sst.hadLockout){ _sst.mode = true; _sst.hadLockout = false; save(); }
   if(!S.plus) S.plus={trialStart:0,active:false,until:0,unlimited:false};
   if(!S.plus.trialStart){ S.plus.trialStart=Date.now(); save(); }
   if(!S.name){ S.name = 'Friend'; save(); }
