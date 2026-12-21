@@ -74,6 +74,17 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px;}
 .vidstage{border-radius:16px;overflow:hidden;background:#000;position:relative}
 .vidstage canvas{width:100%;display:block}
 .vidstage video,.vidstage iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.ytfb{padding:14px;background:linear-gradient(160deg,#101d33,#0a1226);color:#eaf2ff;text-align:left}
+.ytfbthumb{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(160deg,#243b55,#141e30)}
+.ytfbthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ytfbph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:900;font-size:17px;color:#cfe4ff}
+.ytfbplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,0,51,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none}
+.ytfbtitle{font-weight:900;font-size:17px;margin-top:12px;line-height:1.35}
+.ytfb .reallabel{margin-top:8px}
+.ytfbnote{font-size:13px;color:#b9d2ee;line-height:1.5;margin-top:8px}
+.ytwatchbtn{display:block;margin-top:12px;background:#ff0033;color:#fff;font-weight:900;font-size:17px;text-align:center;border-radius:12px;padding:14px 16px;text-decoration:none}
+.ytwatchbtn:active{transform:scale(.98)}
+.ytescape{display:block;text-align:center;font-size:13px;font-weight:800;color:#9fd0ff;padding:9px 6px 4px;text-decoration:none}
 .vidprog{height:7px;background:#2a2a33;border-radius:99px;margin:12px 0 4px;overflow:hidden;cursor:pointer}
 .vidprog i{display:block;height:100%;width:0;background:#1877f2}
 .vidctrl{display:flex;align-items:center;gap:10px;margin-top:8px}
@@ -592,7 +603,7 @@ body.noanim .mvcardin::after{display:none;}
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is heading your way.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V13 — HEADING YOUR WAY ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — VIDEO FIX ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -996,7 +1007,7 @@ body.noanim .mvcardin::after{display:none;}
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — HEADING YOUR WAY ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — VIDEO FIX ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -7415,6 +7426,49 @@ function vidAddLink(inputId){
   inp.value = '';
   vidChip('mine'); renderRealShelf(); toast('🔗 Link video added to Mine ★');
 }
+/* VIDEO FIX: YouTube refuses embeds on file/content/srcdoc origins.
+   Downloaded copies show a tap-to-watch card instead of the error box.
+   On web origins a refused embed still fires iframe load, so success means
+   the player itself posted a ready message; no ready in 5s -> same card. */
+var vidYtReady = false, vidYtListen = false;
+function vidYtArmListener(){
+  if(vidYtListen) return; vidYtListen = true;
+  window.addEventListener('message', function(e){
+    try{
+      if(!e.origin || e.origin.indexOf('youtube') === -1) return;
+      var d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      if(d && (d.event === 'onReady' || d.event === 'infoDelivery' || d.event === 'initialDelivery')) vidYtReady = true;
+    }catch(err){}
+  });
+}
+function vidWebOrigin(){
+  try{
+    var p = location.protocol;
+    if(p !== 'http:' && p !== 'https:') return false;
+    if(location.href.indexOf('about:') === 0) return false;
+    var fe = window.frameElement;
+    if(fe && fe.hasAttribute && fe.hasAttribute('srcdoc')) return false;
+    return true;
+  }catch(e){ return false; }
+}
+function vidYtLabel(v){
+  if(v.starter) return '<span class="reallabel ' + (v.ai ? 'ai' : 'real') + '">' + esc(v.label || (v.ai ? '🤖 AI singer' : '✅ Real singer')) + '</span>';
+  return '<span class="reallabel mine">📁 Mine — your linked video</span>';
+}
+function vidYtFallback(v){
+  var emb = document.getElementById('vidEmbed');
+  emb.style.display = 'block';
+  var note = (v.starter && v.note) ? '<div class="ytfbnote">' + (v.ai ? '🕵️ ' : '') + esc(v.note) + '</div>' : '';
+  emb.innerHTML = '<div class="ytfb">'
+    + '<div class="ytfbthumb"><div class="ytfbph">🎬 ' + esc(v.title) + '</div><img src="https://i.ytimg.com/vi/' + v.yt + '/hqdefault.jpg" alt="" onerror="this.style.display=\'none\'"><span class="ytfbplay">▶</span></div>'
+    + '<div class="ytfbtitle">' + esc(v.title) + '</div>'
+    + vidYtLabel(v)
+    + note
+    + '<div class="ytfbnote">YouTube needs a web page to play inside the app — tap to watch it in YouTube:</div>'
+    + '<a class="ytwatchbtn" href="https://www.youtube.com/watch?v=' + v.yt + '" target="_blank" rel="noopener">▶ Watch on YouTube</a>'
+    + '</div>';
+  document.getElementById('vidBlocked').style.display = 'none';
+}
 function vidPlayLink(v){
   document.getElementById('vidCanvas').style.display = 'none';
   if(v.yt && typeof navigator !== 'undefined' && navigator.onLine === false){
@@ -7428,12 +7482,20 @@ function vidPlayLink(v){
   var nat = document.getElementById('vidNative');
   if(v.yt){
     nat.style.display = 'none';
-    var emb = document.getElementById('vidEmbed');
-    emb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="Linked video"></iframe>';
-    var loaded = false;
-    var fr = emb.querySelector('iframe');
-    if(fr) fr.addEventListener('load', function(){ loaded = true; });
-    vidEmbedTimer = setTimeout(function(){ if(!loaded) document.getElementById('vidBlocked').style.display = 'block'; }, 8000);
+    clearTimeout(vidEmbedTimer);
+    if(!vidWebOrigin()){
+      vidYtFallback(v);
+    } else {
+      var emb = document.getElementById('vidEmbed');
+      emb.style.display = 'block';
+      vidYtReady = false; vidYtArmListener();
+      emb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '" allow="autoplay; encrypted-media" allowfullscreen title="Linked video"></iframe>'
+        + '<a class="ytescape" href="https://www.youtube.com/watch?v=' + v.yt + '" target="_blank" rel="noopener">▶ Watch on YouTube</a>';
+      var fr = emb.querySelector('iframe');
+      if(fr) fr.addEventListener('load', function(){ try{ fr.contentWindow.postMessage('{"event":"listening","id":"mvx"}', 'https://www.youtube-nocookie.com'); }catch(e){} });
+      var vidId = v.id;
+      vidEmbedTimer = setTimeout(function(){ if(!vidYtReady && vidCur && vidCur.id === vidId) vidYtFallback(v); }, 5000);
+    }
   } else if(v.url){
     nat.style.display = 'block'; nat.src = v.url; nat.play().catch(function(){ document.getElementById('vidBlocked').style.display = 'block'; });
   }
