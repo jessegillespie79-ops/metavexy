@@ -727,6 +727,36 @@ body.party-on #scrSign .signin{position:relative;z-index:1;background:rgba(5,5,1
 body.shield-on .lt-toolcard,body.shield-on .lt-key,body.shield-on .lt-chip,body.shield-on .lt-back{border-color:rgba(51,255,102,.45);color:#9dffb8}
 body.shield-on .lt-display{border-color:rgba(51,255,102,.55);color:#33ff66}
 body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;color:#eafff0}
+
+/* MORE TOOLS (V21): useful + just for fun */
+.lt-section{font-weight:900;font-size:18px;margin:16px 0 8px}
+.lt-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);margin-bottom:8px;text-align:left}
+.lt-item .grow{flex:1;word-break:break-word}
+.lt-item.done .grow{text-decoration:line-through;opacity:.55}
+.lt-mini{background:rgba(255,255,255,.09);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:7px 11px;font-weight:800;cursor:pointer;font-family:inherit}
+.lt-count{display:flex;gap:8px;justify-content:center;text-align:center}
+.lt-count div{flex:1;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 2px}
+.lt-count b{font-size:34px;display:block;font-variant-numeric:tabular-nums}
+.lt-count span{font-size:12px;opacity:.75}
+.lt-piano{display:flex;gap:3px}
+.lt-pkey{flex:1;min-width:0;padding-left:0;padding-right:0;height:150px;border-radius:0 0 8px 8px;border:1px solid #999;background:linear-gradient(180deg,#fff,#e8e8e8);color:#333;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.lt-pkey.black{background:linear-gradient(180deg,#444,#111);color:#fff;height:100px}
+.lt-pkey:active{filter:brightness(.82)}
+.lt-drums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.lt-pad{padding:26px 4px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}
+.lt-pad:active{transform:scale(.96)}
+#ltFwCanvas{width:100%;height:320px;border-radius:14px;background:linear-gradient(180deg,#050818,#101736);display:block;touch-action:manipulation}
+#ltBubbleBox{position:relative;height:320px;border-radius:14px;background:linear-gradient(180deg,rgba(0,130,251,.18),rgba(0,130,251,.05));overflow:hidden}
+.lt-bubble{position:absolute;border-radius:50%;border:2px solid rgba(160,220,255,.85);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),rgba(140,210,255,.15) 60%);cursor:pointer;transition:bottom 7s linear}
+#ltCoinRain{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.lt-coin{position:absolute;top:-40px;font-size:30px;animation:ltCoinFall 2.4s ease-in forwards}
+@keyframes ltCoinFall{to{transform:translateY(110vh) rotate(540deg)}}
+#ltMetroBeat{width:74px;height:74px;border-radius:50%;margin:12px auto;background:radial-gradient(circle at 35% 32%,#ffe9a8,#f5c542);transition:transform .09s}
+#ltMetroBeat.beat{transform:scale(1.22)}
+input[type=range].lt-range{width:100%}
+@media (prefers-reduced-motion: reduce){.lt-bubble{transition:none}.lt-coin{animation-duration:.01s}#ltMetroBeat{transition:none}}
+body.shield-on .lt-item,body.shield-on .lt-pad,body.shield-on .lt-count div{border-color:rgba(51,255,102,.45);color:#9dffb8}
+body.shield-on .lt-count b{color:#33ff66}
 </style>
 </head>
 <body class="party-on">
@@ -747,7 +777,7 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
     </svg></div>
     <h1 class="fblogo">metavexy</h1><div class="slogan">The future is heading your way.</div>
     <div class="tagline">All of Meta · One Future · ∞</div>
-    <div class="goldline">✨ METAVEXY V13 — SURPRISE ∞ · 🌐 PUBLIC</div>
+    <div class="goldline">✨ METAVEXY V13 — MORE ∞ · 🌐 PUBLIC</div>
     <div class="charstage" id="signChar"></div>
     <div class="trio">
       <div class="triocard"><div class="tic">💬</div><b>Luxury Chat</b><span>Unlimited messages, reactions, themes</span></div>
@@ -900,7 +930,7 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
     <!-- ORBIT -->
     <div id="shieldBanner" role="status"><span id="shieldBannerTxt">🛡️ Shield Mode — green hacker screen</span><button onclick="shieldModeSet(false)">Turn off</button></div>
     <div class="page on" id="page-orbit">
-      <div class="card" id="partyCard" style="text-align:center;"><button id="partyBtn" class="btn" onclick="partyHome()">🎉 Party</button><p class="small" style="margin:8px 0 0;">10 seconds of lights, every color, and confetti — just for fun!</p></div><div class="card" id="ltHomeCard" style="text-align:center;"><button id="ltHomeBtn" class="btn" onclick="ltOpen()">🧰 Life Tools</button><p class="small" style="margin:8px 0 0;">Free everyday tools that work offline — calculator, converter, timer, flashlight, decider, and water tracker. No Stars needed.</p></div><div class="stories" id="storiesRow"></div>
+      <div class="card" id="partyCard" style="text-align:center;"><button id="partyBtn" class="btn" onclick="partyHome()">🎉 Party</button><p class="small" style="margin:8px 0 0;">10 seconds of lights, every color, and confetti — just for fun!</p></div><div class="card" id="ltHomeCard" style="text-align:center;"><button id="ltHomeBtn" class="btn" onclick="ltOpen()">🧰 Life Tools</button><p class="small" style="margin:8px 0 0;">18 free tools that work offline — useful ones plus just-for-fun ones. No Stars needed.</p></div><div class="stories" id="storiesRow"></div>
       <div id="acctHomeZone"></div>
       <div id="onlineHomeZone"></div>
       <div id="momentsZone"></div><div id="motivationZone"></div><div class="card composer">
@@ -1050,7 +1080,7 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
     <!-- PROFILE -->
     <div class="page" id="page-profile">
       <h2 class="pt">Profile</h2>
-      <p class="psub">Your gold-star identity.</p><div class="card" id="ltProfileCard" style="text-align:center;"><button id="ltProfileBtn" class="btn" onclick="ltOpen()">🧰 Life Tools</button><p class="small" style="margin:8px 0 0;">Calculator, converter, timer, flashlight, decider, and water tracker — free and offline.</p></div><div class="card" id="shieldCard" style="text-align:center;"><button id="shieldBtn" class="btn" style="background:linear-gradient(180deg,#0a2e14,#06230f);color:#33ff66;border:1px solid rgba(51,255,102,.55);box-shadow:0 8px 22px rgba(51,255,102,.18);" onclick="openShield()">🛡️ Hacker Shield</button><button id="shieldModeBtn" class="btn ghost" style="margin-top:10px;color:#33ff66;border:1px solid rgba(51,255,102,.5);" onclick="shieldModeToggle()">🟢 Hacker screen: OFF</button><p class="small" style="margin:8px 0 0;">Turns the whole app green hacker-style. It also turns on by itself after a shield lockout.</p><div class="glvlrow" role="group" aria-label="Glitch level"><span style="font-weight:900;color:#33ff66;">📺 Glitch level:</span><button class="glvlbtn" id="glvl1" onclick="glitchLevelSet(1)">1 Mild</button><button class="glvlbtn" id="glvl2" onclick="glitchLevelSet(2)">2 Wild</button><button class="glvlbtn" id="glvl3" onclick="glitchLevelSet(3)">3 MAXIMUM</button></div><p class="small" id="glitchLvlNote" style="margin:8px 0 0;">MAXIMUM: glitch storms every few seconds.</p><p class="small" style="margin:8px 0 0;">See the real guards protecting your Metavexy.</p></div>
+      <p class="psub">Your gold-star identity.</p><div class="card" id="ltProfileCard" style="text-align:center;"><button id="ltProfileBtn" class="btn" onclick="ltOpen()">🧰 Life Tools</button><p class="small" style="margin:8px 0 0;">18 free offline tools — useful ones plus just-for-fun ones.</p></div><div class="card" id="shieldCard" style="text-align:center;"><button id="shieldBtn" class="btn" style="background:linear-gradient(180deg,#0a2e14,#06230f);color:#33ff66;border:1px solid rgba(51,255,102,.55);box-shadow:0 8px 22px rgba(51,255,102,.18);" onclick="openShield()">🛡️ Hacker Shield</button><button id="shieldModeBtn" class="btn ghost" style="margin-top:10px;color:#33ff66;border:1px solid rgba(51,255,102,.5);" onclick="shieldModeToggle()">🟢 Hacker screen: OFF</button><p class="small" style="margin:8px 0 0;">Turns the whole app green hacker-style. It also turns on by itself after a shield lockout.</p><div class="glvlrow" role="group" aria-label="Glitch level"><span style="font-weight:900;color:#33ff66;">📺 Glitch level:</span><button class="glvlbtn" id="glvl1" onclick="glitchLevelSet(1)">1 Mild</button><button class="glvlbtn" id="glvl2" onclick="glitchLevelSet(2)">2 Wild</button><button class="glvlbtn" id="glvl3" onclick="glitchLevelSet(3)">3 MAXIMUM</button></div><p class="small" id="glitchLvlNote" style="margin:8px 0 0;">MAXIMUM: glitch storms every few seconds.</p><p class="small" style="margin:8px 0 0;">See the real guards protecting your Metavexy.</p></div>
       <div class="card profheadcard">
         <div class="covergrad"></div>
         <div class="profheadin">
@@ -1153,7 +1183,7 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
         <p class="small">🤖 The Metavexy Assistant is a helper bot inside the app, not a real person. Demo posts are labeled demo. ★ Stars are game points, never real money, and stay on your phone in V12. 🌐 Metavexy Online posts marked "Posted for everyone ✓" really travel; "Saved on your phone" posts do not. Your passwords are stored only as scrambled codes.</p>
       </div>
       <div class="card">
-        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — SURPRISE ∞ · 🌐 PUBLIC</div>
+        <div class="goldline" style="margin:0 0 6px;">✨ METAVEXY V13 — MORE ∞ · 🌐 PUBLIC</div>
         <p class="small" style="margin:0;">Right-file check: if you see that gold line, you have the newest Metavexy. All your favorite social styles — fused into one ∞.</p>
         <button class="btn ghost" onclick="openSheet('privacySheet')">🔒 Privacy Policy</button>
         <button class="btn ghost danger" onclick="clearAll()">Clear all my data</button>
@@ -1164,9 +1194,10 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
     <!-- LIFE TOOLS -->
     <div class="page" id="page-tools">
       <h2 class="pt">🧰 Life Tools</h2>
-      <p class="psub">Real everyday tools, free for everyone. Everything works offline on this phone — no internet, no Stars.</p>
+      <p class="psub">18 real tools, free for everyone — useful ones and just-for-fun ones. Everything works offline on this phone — no internet, no Stars.</p>
       <div id="ltHub">
         <button class="lt-back" onclick="goTab('orbit')">⬅ Back</button>
+        <div class="lt-section">🧰 Useful</div>
         <div class="lt-grid">
           <button class="lt-toolcard" onclick="ltTool('calc')"><span class="lt-ic">🧮</span><b>Calculator</b><span>Big buttons, quick math</span></button>
           <button class="lt-toolcard" onclick="ltTool('conv')"><span class="lt-ic">🔁</span><b>Converter</b><span>Miles, degrees, pounds…</span></button>
@@ -1174,6 +1205,21 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
           <button class="lt-toolcard" onclick="ltTool('flash')"><span class="lt-ic">🔦</span><b>Flashlight</b><span>Bright screen light</span></button>
           <button class="lt-toolcard" onclick="ltTool('decide')"><span class="lt-ic">🎲</span><b>Decider</b><span>Coin, dice, pick one</span></button>
           <button class="lt-toolcard" onclick="ltTool('water')"><span class="lt-ic">💧</span><b>Water</b><span>Glasses today</span></button>
+          <button class="lt-toolcard" onclick="ltTool('notes')"><span class="lt-ic">📝</span><b>Notes</b><span>Saved on this phone</span></button>
+          <button class="lt-toolcard" onclick="ltTool('todo')"><span class="lt-ic">✅</span><b>To-Do List</b><span>Check things off</span></button>
+          <button class="lt-toolcard" onclick="ltTool('xmas')"><span class="lt-ic">🎄</span><b>Christmas</b><span>Countdown to Dec 25</span></button>
+          <button class="lt-toolcard" onclick="ltTool('tip')"><span class="lt-ic">🧾</span><b>Tip Splitter</b><span>Split the bill</span></button>
+          <button class="lt-toolcard" onclick="ltTool('words')"><span class="lt-ic">🔤</span><b>Word Counter</b><span>Words + reading time</span></button>
+          <button class="lt-toolcard" onclick="ltTool('world')"><span class="lt-ic">🌍</span><b>World Clock</b><span>Times around Earth</span></button>
+          <button class="lt-toolcard" onclick="ltTool('metro')"><span class="lt-ic">🎵</span><b>Metronome</b><span>Keep the beat</span></button>
+        </div>
+        <div class="lt-section">🎪 Just for Fun</div>
+        <div class="lt-grid">
+          <button class="lt-toolcard" onclick="ltTool('piano')"><span class="lt-ic">🎹</span><b>Mini Piano</b><span>Tap the keys</span></button>
+          <button class="lt-toolcard" onclick="ltTool('drums')"><span class="lt-ic">🥁</span><b>Drum Pads</b><span>Make a beat</span></button>
+          <button class="lt-toolcard" onclick="ltTool('fireworks')"><span class="lt-ic">🎆</span><b>Fireworks</b><span>Tap the night sky</span></button>
+          <button class="lt-toolcard" onclick="ltTool('bubbles')"><span class="lt-ic">🫧</span><b>Bubble Popper</b><span>Pop, pop, pop</span></button>
+          <button class="lt-toolcard" onclick="ltTool('coinrain')"><span class="lt-ic">🪙</span><b>Coin Rain</b><span>Just for fun</span></button>
         </div>
       </div>
 
@@ -1265,6 +1311,145 @@ body.shield-on .lt-chip.on{background:rgba(51,255,102,.25);border-color:#33ff66;
             <button class="btn ghost" onclick="ltWaterAdd(-1)" style="width:auto;padding:14px 22px;">−1</button>
           </div>
           <p class="small" style="margin-top:10px;">Saved on this phone. Starts fresh each new day.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-notes">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">📝 Notes</div>
+          <textarea class="txt" id="ltNoteInput" rows="4" placeholder="Write a note…" style="width:100%;"></textarea>
+          <button class="btn" id="ltNoteSaveBtn" onclick="ltNoteSave()" style="margin-top:10px;">💾 Save note</button>
+          <div id="ltNoteList" style="margin-top:12px;"></div>
+          <p class="small" style="text-align:center;">Notes are saved on this phone only.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-todo">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">✅ To-Do List</div>
+          <div class="row"><input class="txt" id="ltTodoInput" placeholder="Something to do…" style="flex:1;"><button class="photobtn" onclick="ltTodoAdd()">➕ Add</button></div>
+          <div class="lt-result" id="ltTodoCount"></div>
+          <div id="ltTodoList"></div>
+          <p class="small" style="text-align:center;">Saved on this phone.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-xmas">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card" style="text-align:center;">
+          <div style="font-weight:900;font-size:18px;">🎄 Christmas Countdown</div>
+          <p class="small" id="ltXmasLabel">until Christmas Day (Dec 25)</p>
+          <div class="lt-count">
+            <div><b id="ltXmasD">–</b><span>days</span></div>
+            <div><b id="ltXmasH">–</b><span>hours</span></div>
+            <div><b id="ltXmasM">–</b><span>minutes</span></div>
+            <div><b id="ltXmasS">–</b><span>seconds</span></div>
+          </div>
+          <p class="small">Counts down live while this page is open.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-tip">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🧾 Tip Splitter</div>
+          <label class="small">Bill amount ($)</label>
+          <input class="txt" id="ltTipBill" type="number" inputmode="decimal" min="0" step="any" placeholder="40.00" oninput="ltTipRender()" style="width:100%;font-size:20px;">
+          <div class="lt-chips" id="ltTipChips"></div>
+          <label class="small">People splitting</label>
+          <input class="txt" id="ltTipPeople" type="number" inputmode="numeric" min="1" step="1" value="2" oninput="ltTipRender()" style="width:100%;font-size:20px;">
+          <div class="lt-result" id="ltTipOut"></div>
+          <div class="lt-result" id="ltTipEach" style="padding-top:0;"></div>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-words">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🔤 Word Counter</div>
+          <textarea class="txt" id="ltWordsInput" rows="6" placeholder="Type or paste text here…" oninput="ltWordsRender()" style="width:100%;"></textarea>
+          <div class="lt-result" id="ltWordsOut">0 words</div>
+          <p class="small" style="text-align:center;" id="ltWordsDetail"></p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-world">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🌍 World Clock</div>
+          <div id="ltWorldList" style="margin-top:10px;"></div>
+          <p class="small" style="text-align:center;">Real times from your phone's clock, updated every second.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-metro">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card" style="text-align:center;">
+          <div style="font-weight:900;font-size:18px;">🎵 Metronome</div>
+          <div id="ltMetroBeat"></div>
+          <div class="lt-big" id="ltMetroBpm" style="font-size:40px;">90 BPM</div>
+          <input class="lt-range" id="ltMetroRange" type="range" min="40" max="200" step="1" value="90" oninput="ltMetroSet(this.value)">
+          <div class="lt-row">
+            <button class="btn" id="ltMetroBtn" onclick="ltMetroToggle()" style="width:auto;padding:12px 26px;">▶ Start</button>
+            <button class="btn ghost" onclick="ltMetroTap()" style="width:auto;padding:12px 26px;">👆 Tap tempo</button>
+          </div>
+          <p class="small">Soft click, gentle pulse. Stops when you leave this page.</p>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-piano">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🎹 Mini Piano</div>
+          <p class="small" style="text-align:center;">One octave of real notes. Tap away!</p>
+          <div class="lt-piano" id="ltPianoKeys"></div>
+          <div class="lt-result" id="ltPianoOut"></div>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-drums">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🥁 Drum Pads</div>
+          <p class="small" style="text-align:center;">Six drum sounds, made live by your phone.</p>
+          <div class="lt-drums" id="ltDrumPads"></div>
+          <div class="lt-result" id="ltDrumOut"></div>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-fireworks">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🎆 Fireworks</div>
+          <p class="small" style="text-align:center;">Tap anywhere in the night sky to launch one!</p>
+          <canvas id="ltFwCanvas" width="640" height="560" onclick="ltFwTap(event)"></canvas>
+          <div class="lt-row">
+            <button class="btn" onclick="ltFwLaunch()" style="width:auto;padding:12px 24px;">🎆 Launch one</button>
+            <button class="btn ghost" id="ltFwAutoBtn" onclick="ltFwAutoToggle()" style="width:auto;padding:12px 24px;">✨ Auto-show: OFF</button>
+          </div>
+          <div class="lt-result" id="ltFwCount"></div>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-bubbles">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card">
+          <div style="font-weight:900;font-size:18px;">🫧 Bubble Popper</div>
+          <p class="small" style="text-align:center;">Bubbles float up forever. Tap to pop — no timer, just calm.</p>
+          <div id="ltBubbleBox"></div>
+          <div class="lt-result" id="ltBubbleCount">🫧 Popped: 0</div>
+        </div>
+      </div>
+
+      <div class="lt-panel" id="ltPanel-coinrain">
+        <button class="lt-back" onclick="ltToolsHome()">⬅ Back</button>
+        <div class="card" style="text-align:center;">
+          <div style="font-weight:900;font-size:18px;">🪙 Coin Rain</div>
+          <p class="small">Pure fun — these are pretend coins, not Stars and not real money.</p>
+          <button class="btn" onclick="ltCoinRain()" style="font-size:20px;padding:18px;">🪙 Make it rain!</button>
+          <div class="lt-result" id="ltCoinTotal"></div>
         </div>
       </div>
     </div>
@@ -1572,9 +1757,9 @@ var pendingPhoto = { orbit:'', moment:'' };
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; if(!d.quests)d.quests={day:'',list:[],prog:{},done:{}}; if(d.spinDay===undefined)d.spinDay=''; if(!d.weekTourn)d.weekTourn={week:'',stars:0,wins:0,claimed:{}}; if(d.teaserDay===undefined)d.teaserDay=''; if(!d.profileBg)d.profileBg='infinity'; if(d.animOn===undefined)d.animOn=true; if(d.heartBurst===undefined)d.heartBurst=true; if(d.uiSounds===undefined)d.uiSounds=true; if(d.vidLoop===undefined)d.vidLoop=false; if(d.watchParty===undefined)d.watchParty=true; if(d.feedShuffle===undefined)d.feedShuffle=false; if(d.motivationDay===undefined)d.motivationDay=''; if(!d.shield)d.shield={fails:0,lockUntil:0,mode:false,hadLockout:false,glitchLevel:3}; if(d.shield.mode===undefined)d.shield.mode=false; if(d.shield.hadLockout===undefined)d.shield.hadLockout=false; if([1,2,3].indexOf(d.shield.glitchLevel)<0)d.shield.glitchLevel=3; if(!d.lifeTools)d.lifeTools={waterDay:'',water:0}; if(typeof d.lifeTools.water!=='number'||!isFinite(d.lifeTools.water))d.lifeTools.water=0; if(typeof d.lifeTools.waterDay!=='string')d.lifeTools.waterDay=''; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
+    if(raw){ var d = JSON.parse(raw); if(d && d.posts){ if(d.coins===undefined)d.coins=100; if(!d.owned)d.owned=[]; if(d.frame===undefined)d.frame=''; if(d.played===undefined)d.played=0; if(d.bigWin===undefined)d.bigWin=0; if(!d.char)d.char={base:'🌟', outfit:'gold', acc:''}; if(!d.chats)d.chats=[]; if(d.lastBonus===undefined)d.lastBonus=''; if(!d.gameStats)d.gameStats={}; if(!d.chatTheme)d.chatTheme='gold'; if(!d.account)d.account=null; if(!d.botMsgs)d.botMsgs=[]; if(d.demoSeeded===undefined)d.demoSeeded=false; if(d.profilePic===undefined)d.profilePic=''; if(d.useCharPic===undefined)d.useCharPic=false; if(d.showBirthday===undefined)d.showBirthday=false; if(d.stories===undefined)d.stories=[]; if(d.hidden===undefined)d.hidden=[]; if(d.followingTeam===undefined)d.followingTeam=false; if(d.notifs===undefined)d.notifs=[]; d.notifs=(Array.isArray(d.notifs)?d.notifs:[]).filter(function(n){ return n && typeof n==='object'; }).map(function(n){ return { id:(typeof n.id==='number'&&isFinite(n.id))?n.id:Math.floor(Math.random()*1e9), icon:(typeof n.icon==='string'&&n.icon)?n.icon:'🔔', title:(typeof n.title==='string'&&n.title)?n.title:'Notification', sub:(typeof n.sub==='string')?n.sub:'', ts:(typeof n.ts==='number'&&isFinite(n.ts)&&n.ts>0)?n.ts:Date.now(), seen:!!n.seen, dest:(typeof n.dest==='string')?n.dest:'' }; }); if(d.botUnread===undefined)d.botUnread=0; if(d.chestNotifDay===undefined)d.chestNotifDay=''; if(d.onlineConnected===undefined)d.onlineConnected=false; if(d.notifSound===undefined)d.notifSound=true; if(d.ringRepeats===undefined)d.ringRepeats=5; if(d.breakOn===undefined)d.breakOn=true; if(d.breakInterval===undefined)d.breakInterval=30; if(d.breaksDay===undefined)d.breaksDay=''; if(d.breaksCount===undefined)d.breaksCount=0; if(!d.hiddenPool)d.hiddenPool=[]; if(d.acctImport===undefined)d.acctImport=null; if(!d.acctShow)d.acctShow={profile:true,posts:true}; if(!d.botChats)d.botChats={}; if(d.geminiKey===undefined)d.geminiKey=''; if(!d.plus)d.plus={trialStart:0,active:false,until:0,unlimited:false}; if(d.payLink===undefined)d.payLink=''; if(!d.explainLevel)d.explainLevel='normal'; if(d.winStreak===undefined)d.winStreak=0; if(!d.gameDiff)d.gameDiff={}; if(d.quizBest===undefined)d.quizBest=0; if(!d.favGames)d.favGames={}; if(!d.recentGames)d.recentGames=[]; if(!d.gameLevel)d.gameLevel={}; if(!d.ach)d.ach={}; if(!d.playedGames)d.playedGames={}; if(!d.recentSearches)d.recentSearches=[]; if(d.totalWins===undefined)d.totalWins=0; if(!d.obby)d.obby={unlocked:1,cleared:{},best:{}}; if(!d.builder)d.builder={world:{},challengeDay:'',night:false}; if(d.tournChamp===undefined)d.tournChamp=0; if(d.holidayMode===undefined)d.holidayMode='auto'; if(d.snowOn===undefined)d.snowOn=true; if(d.soundPop===undefined)d.soundPop=true; if(d.haptics===undefined)d.haptics=true; if(d.nightMode===undefined)d.nightMode='auto'; if(d.largeText===undefined)d.largeText=false; if(d.surpriseDay===undefined)d.surpriseDay=''; if(d.surprisePending===undefined)d.surprisePending=0; if(d.surpriseNotifDay===undefined)d.surpriseNotifDay=''; if(d.holidayNotifDay===undefined)d.holidayNotifDay=''; if(!d.online||typeof d.online!=='object')d.online={cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}; if(!Array.isArray(d.onlinePosts))d.onlinePosts=[]; if([1,3,5].indexOf(d.ringRepeats)<0)d.ringRepeats=5; d.notifSound=d.notifSound!==false;  if(!d.videoLikes)d.videoLikes={}; if(!d.videoPaid)d.videoPaid={}; if(!d.myVideos)d.myVideos=[]; if(!d.quests)d.quests={day:'',list:[],prog:{},done:{}}; if(d.spinDay===undefined)d.spinDay=''; if(!d.weekTourn)d.weekTourn={week:'',stars:0,wins:0,claimed:{}}; if(d.teaserDay===undefined)d.teaserDay=''; if(!d.profileBg)d.profileBg='infinity'; if(d.animOn===undefined)d.animOn=true; if(d.heartBurst===undefined)d.heartBurst=true; if(d.uiSounds===undefined)d.uiSounds=true; if(d.vidLoop===undefined)d.vidLoop=false; if(d.watchParty===undefined)d.watchParty=true; if(d.feedShuffle===undefined)d.feedShuffle=false; if(d.motivationDay===undefined)d.motivationDay=''; if(!d.shield)d.shield={fails:0,lockUntil:0,mode:false,hadLockout:false,glitchLevel:3}; if(d.shield.mode===undefined)d.shield.mode=false; if(d.shield.hadLockout===undefined)d.shield.hadLockout=false; if([1,2,3].indexOf(d.shield.glitchLevel)<0)d.shield.glitchLevel=3; if(!d.lifeTools)d.lifeTools={waterDay:'',water:0}; if(typeof d.lifeTools.water!=='number'||!isFinite(d.lifeTools.water))d.lifeTools.water=0; if(typeof d.lifeTools.waterDay!=='string')d.lifeTools.waterDay=''; if(!Array.isArray(d.lifeTools.notes))d.lifeTools.notes=[]; if(!Array.isArray(d.lifeTools.todos))d.lifeTools.todos=[]; if(typeof d.lifeTools.coinTotal!=='number'||!isFinite(d.lifeTools.coinTotal))d.lifeTools.coinTotal=0; d.posts.forEach(function(p){ if(p.likes===undefined)p.likes=0; if(p.liked===undefined)p.liked=false; if(!p.comments)p.comments=[]; if(!p.author)p.author=''; if(p.demo===undefined)p.demo=false; }); return d; } }
   }catch(e){}
-  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', quests:{day:'',list:[],prog:{},done:{}}, spinDay:'', weekTourn:{week:'',stars:0,wins:0,claimed:{}}, teaserDay:'', profileBg:'infinity', animOn:true, heartBurst:true, uiSounds:true, vidLoop:false, watchParty:true, feedShuffle:false, motivationDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[], shield:{fails:0,lockUntil:0,mode:false,hadLockout:false,glitchLevel:3}, lifeTools:{waterDay:'',water:0} };
+  return { name:'', theme:'gold', posts:[], threads:[], drafts:[], coins:100, owned:[], frame:'', played:0, bigWin:0, char:{base:'🌟', outfit:'gold', acc:''}, chats:[], lastBonus:'', gameStats:{}, chatTheme:'gold', account:null, botMsgs:[], demoSeeded:false, stories:[], hidden:[], followingTeam:false, notifs:[], botUnread:0, chestNotifDay:'', onlineConnected:false, videoLikes:{}, videoPaid:{}, myVideos:[], notifSound:true, ringRepeats:5, breakOn:true, breakInterval:30, breaksDay:'', breaksCount:0, hiddenPool:[], acctImport:null, acctShow:{profile:true,posts:true}, botChats:{}, geminiKey:'', plus:{trialStart:0,active:false,until:0,unlimited:false}, payLink:'', explainLevel:'normal', winStreak:0, gameDiff:{}, quizBest:0, favGames:{}, recentGames:[], gameLevel:{}, ach:{}, playedGames:{}, recentSearches:[], totalWins:0, obby:{unlocked:1,cleared:{},best:{}}, builder:{world:{},challengeDay:'',night:false}, tournChamp:0, holidayMode:'auto', snowOn:true, soundPop:true, haptics:true, nightMode:'auto', largeText:false, surpriseDay:'', surprisePending:0, surpriseNotifDay:'', holidayNotifDay:'', quests:{day:'',list:[],prog:{},done:{}}, spinDay:'', weekTourn:{week:'',stars:0,wins:0,claimed:{}}, teaserDay:'', profileBg:'infinity', animOn:true, heartBurst:true, uiSounds:true, vidLoop:false, watchParty:true, feedShuffle:false, motivationDay:'', online:{cfg:null,user:'',passHash:'',name:'',following:{},followers:{},blocked:{},seenNotifs:{},ownerCodeHash:'',ownerUser:'',lastPostTs:0,lastCmtTs:0,lastMsgTs:0,lastSync:0,userCache:{}}, onlinePosts:[], shield:{fails:0,lockUntil:0,mode:false,hadLockout:false,glitchLevel:3}, lifeTools:{waterDay:'',water:0,notes:[],todos:[],coinTotal:0} };
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -2221,6 +2406,7 @@ window.__breakState = function(){ return { activeMs: breakActiveMs, lastAt: brea
 /* ---- LIFE TOOLS (V20 SURPRISE): free offline everyday tools, no Stars ---- */
 function ltOpen(){ goTab('tools'); ltToolsHome(); ltRenderAll(); }
 function ltToolsHome(){
+  ltMoreStopAll();
   var hub=document.getElementById('ltHub'); if(hub) hub.style.display='block';
   document.querySelectorAll('.lt-panel').forEach(function(p){ p.classList.remove('on'); });
   window.__ltTool='hub';
@@ -2233,7 +2419,7 @@ function ltTool(name){
   ltRenderAll();
   window.scrollTo(0,0);
 }
-function ltRenderAll(){ ltCalcRender(); ltConvRender(); ltTimerRender(); ltSwRender(); ltWaterRender(); }
+function ltRenderAll(){ ltCalcRender(); ltConvRender(); ltTimerRender(); ltSwRender(); ltWaterRender(); ltMoreRenderAll(); }
 function ltFmt(n){
   if(!isFinite(n)) return 'Error';
   var r=parseFloat(Number(n).toPrecision(12));
@@ -2427,6 +2613,460 @@ function ltWaterAdd(n){
   st.water=Math.max(0,Math.min(30,st.water+n));
   save(); ltWaterRender();
   if(n>0&&st.water===8) toast('💧 8 glasses — goal reached!');
+}
+
+
+/* ---- MORE TOOLS (V21): 7 useful + 5 just-for-fun, free/offline, no Stars ---- */
+var _ltAudio=null;
+function ltAudioCtx(){
+  try{
+    if(!_ltAudio){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; _ltAudio=new AC(); }
+    if(_ltAudio.state==='suspended'&&_ltAudio.resume) _ltAudio.resume();
+    return _ltAudio;
+  }catch(e){ return null; }
+}
+function ltTone(freq,dur,type,gain,slideTo){
+  var ctx=ltAudioCtx(); if(!ctx) return false;
+  try{
+    var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime||0;
+    o.type=type||'sine'; o.frequency.setValueAtTime(freq,t);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t+dur);
+    g.gain.setValueAtTime(gain||0.08,t);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+dur+0.02);
+    return true;
+  }catch(e){ return false; }
+}
+function ltNoise(dur,gain,filterFreq){
+  var ctx=ltAudioCtx(); if(!ctx||!ctx.createBuffer) return false;
+  try{
+    var len=Math.max(1,Math.floor(ctx.sampleRate*dur));
+    var buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=ctx.createBufferSource(); src.buffer=buf;
+    var g=ctx.createGain(); g.gain.value=gain||0.06;
+    var node=src;
+    if(filterFreq&&ctx.createBiquadFilter){ var f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=filterFreq; src.connect(f); node=f; }
+    node.connect(g); g.connect(ctx.destination); src.start();
+    return true;
+  }catch(e){ return false; }
+}
+function ltMoreState(){
+  if(!S.lifeTools) S.lifeTools={waterDay:'',water:0};
+  if(!Array.isArray(S.lifeTools.notes)) S.lifeTools.notes=[];
+  if(!Array.isArray(S.lifeTools.todos)) S.lifeTools.todos=[];
+  if(typeof S.lifeTools.coinTotal!=='number') S.lifeTools.coinTotal=0;
+  return S.lifeTools;
+}
+function ltMoreRenderAll(){
+  ltNotesRender(); ltTodoRender(); ltXmasRender(); ltTipRender(); ltWordsRender();
+  ltWorldRender(); ltMetroRender(); ltPianoBuild(); ltDrumsBuild(); ltFwRender(); ltBubbleRender(); ltCoinRender();
+}
+/* Notes */
+var _ltNoteEditId=null;
+function ltNotesRender(){
+  var list=document.getElementById('ltNoteList'); if(!list) return;
+  var notes=ltMoreState().notes;
+  window.__ltNotes=notes.length;
+  if(!notes.length){ list.innerHTML='<p class="small" style="text-align:center;">No notes yet — write your first one above 📝</p>'; return; }
+  list.innerHTML=notes.map(function(n){
+    return '<div class="lt-item"><div class="grow">'+esc(n.text)+'<div class="small">'+esc(new Date(n.ts).toLocaleString())+'</div></div>'
+      +'<button class="lt-mini" onclick="ltNoteEdit('+n.id+')">✏️</button>'
+      +'<button class="lt-mini" onclick="ltNoteDelete('+n.id+')">🗑️</button></div>';
+  }).join('');
+}
+function ltNoteSave(){
+  var inp=document.getElementById('ltNoteInput'); var text=String(inp?inp.value:'').trim();
+  if(!text){ toast('Write something first 📝'); return; }
+  var st=ltMoreState();
+  if(_ltNoteEditId!==null){
+    for(var i=0;i<st.notes.length;i++) if(st.notes[i].id===_ltNoteEditId){ st.notes[i].text=text; st.notes[i].ts=Date.now(); }
+    _ltNoteEditId=null;
+    var b=document.getElementById('ltNoteSaveBtn'); if(b) b.textContent='💾 Save note';
+    toast('📝 Note updated');
+  }else{
+    st.notes.unshift({id:Date.now()+Math.floor(Math.random()*1000),text:text,ts:Date.now()});
+    toast('📝 Note saved on this phone');
+  }
+  if(inp) inp.value='';
+  save(); ltNotesRender();
+}
+function ltNoteEdit(id){
+  var st=ltMoreState();
+  for(var i=0;i<st.notes.length;i++) if(st.notes[i].id===id){
+    _ltNoteEditId=id;
+    var inp=document.getElementById('ltNoteInput'); if(inp) inp.value=st.notes[i].text;
+    var b=document.getElementById('ltNoteSaveBtn'); if(b) b.textContent='💾 Save changes';
+    if(inp&&inp.focus) inp.focus();
+  }
+}
+function ltNoteDelete(id){
+  var st=ltMoreState();
+  st.notes=st.notes.filter(function(n){ return n.id!==id; });
+  if(_ltNoteEditId===id){ _ltNoteEditId=null; var inp=document.getElementById('ltNoteInput'); if(inp) inp.value=''; }
+  save(); ltNotesRender(); toast('🗑️ Note deleted');
+}
+/* To-Do */
+function ltTodoRender(){
+  var list=document.getElementById('ltTodoList'); if(!list) return;
+  var todos=ltMoreState().todos;
+  var left=todos.filter(function(t){ return !t.done; }).length;
+  window.__ltTodoLeft=left; window.__ltTodos=todos.length;
+  var c=document.getElementById('ltTodoCount');
+  if(c) c.textContent=todos.length?(left===0?'🎉 All done!':left+' left to do'):'';
+  if(!todos.length){ list.innerHTML='<p class="small" style="text-align:center;">Nothing here yet — add your first task ✅</p>'; return; }
+  list.innerHTML=todos.map(function(t){
+    return '<div class="lt-item'+(t.done?' done':'')+'"><button class="lt-mini" onclick="ltTodoToggle('+t.id+')">'+(t.done?'✅':'⬜')+'</button>'
+      +'<div class="grow">'+esc(t.text)+'</div>'
+      +'<button class="lt-mini" onclick="ltTodoDelete('+t.id+')">🗑️</button></div>';
+  }).join('');
+}
+function ltTodoAdd(){
+  var inp=document.getElementById('ltTodoInput'); var text=String(inp?inp.value:'').trim();
+  if(!text){ toast('Type a task first ✅'); return; }
+  ltMoreState().todos.push({id:Date.now()+Math.floor(Math.random()*1000),text:text,done:false});
+  if(inp) inp.value='';
+  save(); ltTodoRender();
+}
+function ltTodoToggle(id){
+  var todos=ltMoreState().todos;
+  for(var i=0;i<todos.length;i++) if(todos[i].id===id) todos[i].done=!todos[i].done;
+  save(); ltTodoRender();
+}
+function ltTodoDelete(id){
+  var st=ltMoreState();
+  st.todos=st.todos.filter(function(t){ return t.id!==id; });
+  save(); ltTodoRender();
+}
+/* Christmas countdown */
+var _ltXmasInt=null;
+function ltXmasTarget(now){
+  var d=now?new Date(now):new Date();
+  var target=new Date(d.getFullYear(),11,25,0,0,0,0);
+  if(d.getTime()>=target.getTime()+86400000) target=new Date(d.getFullYear()+1,11,25,0,0,0,0);
+  return target;
+}
+function ltXmasParts(now){
+  var ms=Math.max(0,ltXmasTarget(now).getTime()-(now?new Date(now).getTime():Date.now()));
+  var s=Math.floor(ms/1000);
+  return {ms:ms,d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+}
+function ltXmasRender(){
+  var dEl=document.getElementById('ltXmasD'); if(!dEl) return;
+  var p=ltXmasParts();
+  dEl.textContent=p.d;
+  document.getElementById('ltXmasH').textContent=p.h;
+  document.getElementById('ltXmasM').textContent=p.m;
+  document.getElementById('ltXmasS').textContent=p.s;
+  window.__ltXmas=p;
+  var active=(window.__ltTool==='xmas');
+  if(active&&!_ltXmasInt) _ltXmasInt=setInterval(ltXmasRender,1000);
+  if(!active&&_ltXmasInt){ clearInterval(_ltXmasInt); _ltXmasInt=null; }
+}
+/* Tip splitter */
+var _ltTipPct=20;
+function ltTipSet(p){ _ltTipPct=p; ltTipRender(); }
+function ltMoney(n){ return '$'+n.toFixed(2); }
+function ltTipRender(){
+  var chips=document.getElementById('ltTipChips');
+  if(chips&&!chips.children.length){
+    [10,15,20,25].forEach(function(p){
+      var b=document.createElement('button'); b.className='lt-chip'; b.textContent=p+'%';
+      b.setAttribute('data-lttip',p); b.onclick=function(){ ltTipSet(p); };
+      chips.appendChild(b);
+    });
+  }
+  if(chips) Array.prototype.forEach.call(chips.children,function(b){ b.classList.toggle('on',Number(b.getAttribute('data-lttip'))===_ltTipPct); });
+  var billEl=document.getElementById('ltTipBill'), pplEl=document.getElementById('ltTipPeople');
+  var out=document.getElementById('ltTipOut'), each=document.getElementById('ltTipEach');
+  if(!billEl||!out||!each) return;
+  var bill=parseFloat(billEl.value), people=Math.max(1,Math.floor(parseFloat(pplEl?pplEl.value:1))||1);
+  if(!isFinite(bill)||bill<=0){ out.textContent='Type the bill amount 👆'; each.textContent=''; window.__ltTip=null; return; }
+  var tip=bill*_ltTipPct/100, total=bill+tip, per=total/people;
+  out.textContent='Tip '+ltMoney(tip)+' · Total '+ltMoney(total);
+  each.textContent='🧾 Each person: '+ltMoney(per);
+  window.__ltTip={tip:tip,total:total,per:per,pct:_ltTipPct,people:people};
+}
+/* Word counter */
+function ltWordsCount(text){
+  var t=String(text||'');
+  var words=(t.match(/\S+/g)||[]).length;
+  var chars=t.length;
+  var sentences=(t.match(/[^.!?]+[.!?]+/g)||[]).length;
+  if(words>0&&sentences===0) sentences=1;
+  var readMin=words/200;
+  return {words:words,chars:chars,sentences:sentences,readMin:readMin};
+}
+function ltWordsRender(){
+  var inp=document.getElementById('ltWordsInput'), out=document.getElementById('ltWordsOut'), det=document.getElementById('ltWordsDetail');
+  if(!inp||!out) return;
+  var c=ltWordsCount(inp.value);
+  out.textContent=c.words+(c.words===1?' word':' words');
+  if(det) det.textContent=c.chars+' characters · '+c.sentences+(c.sentences===1?' sentence':' sentences')+' · about '+(c.readMin<1?Math.max(1,Math.round(c.readMin*60))+' seconds':c.readMin.toFixed(1)+' minutes')+' to read';
+  window.__ltWords=c;
+}
+/* World clock */
+var _ltWorldInt=null;
+var LT_CITIES=[['🗽 New York','America/New_York'],['🌴 Los Angeles','America/Los_Angeles'],['🎡 London','Europe/London'],['🗼 Paris','Europe/Paris'],['🗾 Tokyo','Asia/Tokyo'],['🦘 Sydney','Australia/Sydney']];
+function ltWorldTimes(now){
+  var d=now?new Date(now):new Date(), out={};
+  LT_CITIES.forEach(function(c){
+    try{ out[c[0]]=new Intl.DateTimeFormat('en-US',{timeZone:c[1],hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(d); }
+    catch(e){ out[c[0]]=d.toLocaleTimeString(); }
+  });
+  return out;
+}
+function ltWorldRender(){
+  var list=document.getElementById('ltWorldList'); if(!list) return;
+  var times=ltWorldTimes();
+  list.innerHTML=LT_CITIES.map(function(c){
+    return '<div class="lt-item"><div class="grow"><b>'+c[0]+'</b></div><b style="font-variant-numeric:tabular-nums;">'+esc(times[c[0]])+'</b></div>';
+  }).join('');
+  window.__ltWorld=times;
+  var active=(window.__ltTool==='world');
+  if(active&&!_ltWorldInt) _ltWorldInt=setInterval(ltWorldRender,1000);
+  if(!active&&_ltWorldInt){ clearInterval(_ltWorldInt); _ltWorldInt=null; }
+}
+/* Metronome */
+var _ltMetro={bpm:90,running:false,intId:null,beats:0,taps:[]};
+function ltMetroRender(){
+  var b=document.getElementById('ltMetroBpm'); if(b) b.textContent=_ltMetro.bpm+' BPM';
+  var r=document.getElementById('ltMetroRange'); if(r&&Number(r.value)!==_ltMetro.bpm) r.value=_ltMetro.bpm;
+  var btn=document.getElementById('ltMetroBtn'); if(btn) btn.textContent=_ltMetro.running?'⏸ Stop':'▶ Start';
+  window.__ltMetro={bpm:_ltMetro.bpm,running:_ltMetro.running,beats:_ltMetro.beats};
+}
+function ltMetroBeat(){
+  _ltMetro.beats++;
+  ltTone(1000,0.05,'square',0.045);
+  var el=document.getElementById('ltMetroBeat');
+  if(el){ el.classList.add('beat'); setTimeout(function(){ el.classList.remove('beat'); },110); }
+  ltMetroRender();
+}
+function ltMetroStartInt(){
+  if(_ltMetro.intId) clearInterval(_ltMetro.intId);
+  _ltMetro.intId=setInterval(ltMetroBeat,60000/_ltMetro.bpm);
+}
+function ltMetroSet(v){
+  _ltMetro.bpm=Math.max(40,Math.min(200,Math.round(Number(v)||90)));
+  if(_ltMetro.running) ltMetroStartInt();
+  ltMetroRender();
+}
+function ltMetroToggle(){
+  if(_ltMetro.running){ _ltMetro.running=false; if(_ltMetro.intId){clearInterval(_ltMetro.intId);_ltMetro.intId=null;} }
+  else{ _ltMetro.running=true; ltMetroBeat(); ltMetroStartInt(); }
+  ltMetroRender();
+}
+function ltMetroStop(){ if(_ltMetro.running) ltMetroToggle(); }
+function ltMetroTap(){
+  var now=Date.now();
+  _ltMetro.taps=_ltMetro.taps.filter(function(t){ return now-t<2500; });
+  _ltMetro.taps.push(now);
+  if(_ltMetro.taps.length>=2){
+    var gaps=[]; for(var i=1;i<_ltMetro.taps.length;i++) gaps.push(_ltMetro.taps[i]-_ltMetro.taps[i-1]);
+    var avg=gaps.reduce(function(a,b){return a+b;},0)/gaps.length;
+    if(avg>0) ltMetroSet(60000/avg);
+  }
+  ltTone(1200,0.04,'square',0.04);
+  return _ltMetro.bpm;
+}
+/* Mini piano */
+var LT_PIANO=[['C',261.63,0],['C#',277.18,1],['D',293.66,0],['D#',311.13,1],['E',329.63,0],['F',349.23,0],['F#',369.99,1],['G',392.00,0],['G#',415.30,1],['A',440.00,0],['A#',466.16,1],['B',493.88,0],['C+',523.25,0]];
+var _ltPianoPlays=0;
+function ltPianoBuild(){
+  var host=document.getElementById('ltPianoKeys'); if(!host||host.children.length) return;
+  LT_PIANO.forEach(function(k){
+    var b=document.createElement('button');
+    b.className='lt-pkey'+(k[2]?' black':''); b.textContent=k[0];
+    b.setAttribute('data-ltnote',k[0]);
+    b.onclick=function(){ ltPianoPlay(k[0]); };
+    host.appendChild(b);
+  });
+}
+function ltPianoPlay(name){
+  for(var i=0;i<LT_PIANO.length;i++) if(LT_PIANO[i][0]===name){
+    ltTone(LT_PIANO[i][1],0.9,'triangle',0.09);
+    ltTone(LT_PIANO[i][1]*2,0.35,'sine',0.025);
+    _ltPianoPlays++;
+    window.__ltPiano={note:name,freq:LT_PIANO[i][1],plays:_ltPianoPlays};
+    var out=document.getElementById('ltPianoOut'); if(out) out.textContent='🎵 '+name;
+    return LT_PIANO[i][1];
+  }
+  return 0;
+}
+/* Drum pads */
+var LT_DRUMS=[['🦶 Kick','kick'],['👏 Snare','snare'],['🎩 Hi-Hat','hat'],['🙌 Clap','clap'],['🪘 Tom','tom'],['💥 Cymbal','cymbal']];
+var _ltDrumHits=0;
+function ltDrumsBuild(){
+  var host=document.getElementById('ltDrumPads'); if(!host||host.children.length) return;
+  LT_DRUMS.forEach(function(d){
+    var b=document.createElement('button');
+    b.className='lt-pad'; b.textContent=d[0];
+    b.setAttribute('data-ltdrum',d[1]);
+    b.onclick=function(){ ltDrumHit(d[1]); };
+    host.appendChild(b);
+  });
+}
+function ltDrumHit(kind){
+  if(kind==='kick') ltTone(150,0.22,'sine',0.14,45);
+  else if(kind==='snare'){ ltNoise(0.14,0.09,1200); ltTone(190,0.08,'triangle',0.05,120); }
+  else if(kind==='hat') ltNoise(0.05,0.045,7000);
+  else if(kind==='clap'){ ltNoise(0.16,0.08,1500); setTimeout(function(){ ltNoise(0.1,0.06,1500); },60); }
+  else if(kind==='tom') ltTone(220,0.28,'sine',0.1,110);
+  else if(kind==='cymbal') ltNoise(0.7,0.05,6000);
+  else return 0;
+  _ltDrumHits++;
+  window.__ltDrums={last:kind,hits:_ltDrumHits};
+  var out=document.getElementById('ltDrumOut'); if(out) out.textContent='🥁 '+kind;
+  return _ltDrumHits;
+}
+/* Fireworks */
+var _ltFw={parts:[],launched:0,auto:false,autoInt:null,raf:null};
+function ltFwRender(){
+  var c=document.getElementById('ltFwCount');
+  if(c) c.textContent=_ltFw.launched?('🎆 Launched: '+_ltFw.launched):'';
+  var b=document.getElementById('ltFwAutoBtn');
+  if(b) b.textContent='✨ Auto-show: '+(_ltFw.auto?'ON':'OFF');
+  window.__ltFw={launched:_ltFw.launched,particles:_ltFw.parts.length,auto:_ltFw.auto};
+}
+function ltFwBurst(x,y){
+  var canvas=document.getElementById('ltFwCanvas'); if(!canvas) return 0;
+  var reduced=false;
+  try{ reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var colors=['#ffd93b','#ff5ca8','#33c6ff','#7CFC00','#ff8c42','#b388ff','#ffffff'];
+  var color=colors[Math.floor(Math.random()*colors.length)];
+  var n=reduced?14:56;
+  for(var i=0;i<n;i++){
+    var a=(Math.PI*2*i)/n+Math.random()*0.15, sp=(reduced?1.4:2.6)+Math.random()*2.4;
+    _ltFw.parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color:color});
+  }
+  _ltFw.launched++;
+  ltNoise(0.25,0.035,300);
+  ltFwLoop();
+  ltFwRender();
+  return _ltFw.parts.length;
+}
+function ltFwLaunch(){
+  var canvas=document.getElementById('ltFwCanvas'); if(!canvas) return 0;
+  var x=60+Math.random()*(canvas.width-120), y=70+Math.random()*(canvas.height*0.45);
+  return ltFwBurst(x,y);
+}
+function ltFwTap(ev){
+  var canvas=document.getElementById('ltFwCanvas'); if(!canvas) return;
+  var r=canvas.getBoundingClientRect();
+  var cx=(ev&&ev.clientX!==undefined)?ev.clientX:r.left+r.width/2;
+  var cy=(ev&&ev.clientY!==undefined)?ev.clientY:r.top+r.height/3;
+  var x=(cx-r.left)*(canvas.width/Math.max(1,r.width));
+  var y=(cy-r.top)*(canvas.height/Math.max(1,r.height));
+  ltFwBurst(x,y);
+}
+function ltFwLoop(){
+  if(_ltFw.raf) return;
+  var step=function(){
+    _ltFw.raf=null;
+    var canvas=document.getElementById('ltFwCanvas');
+    if(!canvas){ _ltFw.parts=[]; return; }
+    var ctx=null; try{ ctx=canvas.getContext('2d'); }catch(e){}
+    if(ctx){
+      ctx.fillStyle='rgba(5,8,24,0.32)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      _ltFw.parts=_ltFw.parts.filter(function(p){ return p.life>0; });
+      _ltFw.parts.forEach(function(p){
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.vx*=0.985; p.life-=0.016;
+        ctx.globalAlpha=Math.max(0,p.life); ctx.fillStyle=p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fill();
+      });
+      ctx.globalAlpha=1;
+    }else{
+      _ltFw.parts.forEach(function(p){ p.life-=0.05; });
+      _ltFw.parts=_ltFw.parts.filter(function(p){ return p.life>0; });
+    }
+    window.__ltFw={launched:_ltFw.launched,particles:_ltFw.parts.length,auto:_ltFw.auto};
+    if(_ltFw.parts.length&&window.__ltTool==='fireworks'){
+      if(window.requestAnimationFrame) _ltFw.raf=requestAnimationFrame(step);
+      else _ltFw.raf=setTimeout(step,33);
+    }
+  };
+  if(window.requestAnimationFrame) _ltFw.raf=requestAnimationFrame(step);
+  else _ltFw.raf=setTimeout(step,33);
+}
+function ltFwAutoToggle(){
+  _ltFw.auto=!_ltFw.auto;
+  if(_ltFw.auto){ ltFwLaunch(); _ltFw.autoInt=setInterval(ltFwLaunch,1600); }
+  else if(_ltFw.autoInt){ clearInterval(_ltFw.autoInt); _ltFw.autoInt=null; }
+  ltFwRender();
+}
+function ltFwStop(){
+  if(_ltFw.auto) ltFwAutoToggle();
+  if(_ltFw.raf&&window.cancelAnimationFrame){ try{cancelAnimationFrame(_ltFw.raf);}catch(e){} }
+  _ltFw.raf=null;
+}
+/* Bubble popper */
+var _ltBubbles={popped:0,spawnInt:null};
+function ltBubbleRender(){
+  var c=document.getElementById('ltBubbleCount');
+  if(c) c.textContent='🫧 Popped: '+_ltBubbles.popped;
+  var box=document.getElementById('ltBubbleBox');
+  window.__ltBubbles={popped:_ltBubbles.popped,alive:box?box.children.length:0};
+  var active=(window.__ltTool==='bubbles');
+  if(active&&!_ltBubbles.spawnInt){
+    ltBubbleSpawn(); ltBubbleSpawn(); ltBubbleSpawn();
+    _ltBubbles.spawnInt=setInterval(ltBubbleSpawn,900);
+  }
+  if(!active&&_ltBubbles.spawnInt){ clearInterval(_ltBubbles.spawnInt); _ltBubbles.spawnInt=null; }
+}
+function ltBubbleSpawn(){
+  var box=document.getElementById('ltBubbleBox'); if(!box) return null;
+  if(box.children.length>=14) return null;
+  var size=34+Math.floor(Math.random()*44);
+  var b=document.createElement('div');
+  b.className='lt-bubble';
+  b.style.width=size+'px'; b.style.height=size+'px';
+  b.style.left=(4+Math.random()*82)+'%';
+  b.style.bottom='-70px';
+  b.onclick=function(){ ltBubblePop(b); };
+  box.appendChild(b);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.style.bottom='340px'; }); });
+  setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); ltBubbleRender(); },7600);
+  ltBubbleRender();
+  return b;
+}
+function ltBubblePop(b){
+  if(b&&b.parentNode) b.parentNode.removeChild(b);
+  _ltBubbles.popped++;
+  ltTone(700+Math.random()*500,0.07,'sine',0.05,1400);
+  ltBubbleRender();
+  return _ltBubbles.popped;
+}
+function ltBubbleStop(){ if(_ltBubbles.spawnInt){ clearInterval(_ltBubbles.spawnInt); _ltBubbles.spawnInt=null; } }
+/* Coin rain (pretend coins, not Stars/money) */
+function ltCoinRender(){
+  var el=document.getElementById('ltCoinTotal');
+  var total=ltMoreState().coinTotal;
+  if(el) el.textContent=total?('🪙 Total pretend coins rained: '+total):'';
+  window.__ltCoinTotal=total;
+}
+function ltCoinRain(){
+  var n=40, st=ltMoreState();
+  st.coinTotal+=n; save();
+  var host=document.getElementById('ltCoinRain');
+  if(!host){ host=document.createElement('div'); host.id='ltCoinRain'; document.body.appendChild(host); }
+  for(var i=0;i<n;i++){
+    var c=document.createElement('div');
+    c.className='lt-coin'; c.textContent='🪙';
+    c.style.left=(Math.random()*94)+'vw';
+    c.style.animationDelay=(Math.random()*0.7)+'s';
+    host.appendChild(c);
+    (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },3400); })(c);
+  }
+  for(var j=0;j<4;j++) (function(k){ setTimeout(function(){ ltTone(1800+Math.random()*900,0.09,'triangle',0.035); },k*160); })(j);
+  ltCoinRender();
+  return st.coinTotal;
+}
+/* stop panel sounds/intervals when leaving */
+function ltMoreStopAll(){
+  ltMetroStop(); ltFwStop(); ltBubbleStop();
+  if(_ltXmasInt){ clearInterval(_ltXmasInt); _ltXmasInt=null; }
+  if(_ltWorldInt){ clearInterval(_ltWorldInt); _ltWorldInt=null; }
 }
 
 function goTab(name){
