@@ -316,10 +316,11 @@ body:not(.fblight) .hgdiag{color:#ffd9e1}
 .newlogo-small{display:block;height:40px;width:auto;max-width:154px;border-radius:8px}
 .fbword{display:flex;align-items:center}
 .aboutlogo{max-width:320px}
+html{overflow-anchor:none}body{overflow-anchor:none}#app{overflow-anchor:none}
 </style>
 
 <style id=xbox13css>.xbox13{display:flex;gap:14px;align-items:center;font-size:22px;font-weight:900;padding:18px;border:3px solid #f5c542;border-radius:16px;margin:14px 0;cursor:pointer;background:rgba(245,197,66,.12)}.xbox13 input{width:34px;height:34px;min-width:34px;accent-color:#f5c542}input,button,select,textarea{min-height:52px;font-size:18px}input:focus,button:focus,select:focus,textarea:focus,a:focus{outline:4px solid #f5c542!important;outline-offset:3px}</style><style id=pincallcss>.pinBig{font-size:36px;font-weight:900;letter-spacing:5px;color:#f5c542;margin:6px 0}.pinInput{text-transform:uppercase;font-size:22px;letter-spacing:3px;text-align:center;min-height:54px}.pcBtns{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}.pcBtns button,.callBigBtn{min-height:50px;font-size:17px;padding:10px 18px;border-radius:14px;cursor:pointer}.pcBtns .bigbtn,.pcBtns .altbtn{width:auto;flex:1;margin:0}.pcBtns .link{min-height:44px;align-self:center}.nameTap{background:none;border:none;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:4px 2px;text-align:left;min-height:44px}#callBox{position:fixed;inset:0;background:rgba(3,8,30,.94);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}#callBox.hidden{display:none}#callCard{background:#0b1c4d;border:2px solid #f5c542;border-radius:22px;padding:26px;max-width:460px;width:100%;text-align:center;color:#fff}#callTitle{font-size:26px;font-weight:900;margin:6px 0}#callStatus{font-size:18px;color:#bcd7ff;margin:8px 0;min-height:26px}#callTimer{font-size:22px;font-weight:800;color:#7dff9a;margin:6px 0}.callBtnRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}#callAccept{background:#1fae4e;color:#fff}#callDecline,#callEnd{background:#d92b2b;color:#fff}#callCancel,#callClose,#callMute{background:#33415e;color:#fff}</style></head><body>
-<div id="app"><div id="bootLogo"><div class="logo">∞</div></div><div class="goldline">✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞</div><p class="sub">Loading your Metavexy…</p><p class="note">If this stays here, close this tab and open the newest file again: METAVEXY_JESSE_ACCOUNT_ONLINE.html</p></div>
+<div id="app"><div id="bootLogo"><div class="logo">∞</div></div><div class="goldline">✨ METAVEXY ACCOUNT — SCROLL FIX ∞</div><p class="sub">Loading your Metavexy…</p><p class="note">If this stays here, close this tab and open the newest file again: METAVEXY_JESSE_ACCOUNT_ONLINE.html</p></div>
 <div id="nav" class="hidden"></div>
 <div id="toast"></div>
 <script>
@@ -361,7 +362,7 @@ function avatarHTML(a){var f=frameOf(a);return '<div class="avatar" style="borde
 function hero(){
   var dev=side==="developer";
   return newLogoHTML()+
-  '<div class="goldline">✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞</div>'+
+  '<div class="goldline">✨ METAVEXY ACCOUNT — SCROLL FIX ∞</div>'+
   '<h1 class="title'+(dev?" gold":"")+'">'+(dev?"Developer side sign in":"Regular side sign in")+'</h1>'+
   '<p class="sub">Sign in to your Metavexy account — profile, character, videos, and chats.</p>'+
   '<div class="toggle"><button id="tgReg" class="'+(dev?"":"on-reg")+'" onclick="setSide(\'regular\')">👤 Regular</button>'+
@@ -369,11 +370,17 @@ function hero(){
   '<div class="caption">'+(dev?"Your screen — tap the other side to switch":"The user screen — tap the other side to switch")+'</div>';
 }
 function setSide(s){side=s;idMode="mobile";signinScreen();}
-function show(html,nav){if(typeof stopAllVideos==="function")stopAllVideos();if(typeof stopAgeCam==="function"&&tab!=="agecheck")stopAgeCam();if(typeof stopRealGame==="function"&&tab!=="realgames")stopRealGame();var fbScreen=side==="regular"&&me&&["home","watch","notifications","menu","create"].indexOf(tab)>-1;document.body.className=fbScreen?(DB.fbDark?"fbdark":"fblight"):"";$("app").innerHTML=html;$("nav").classList.toggle("hidden",!nav);window.scrollTo(0,0);
+var __mvScrollKey="",__mvScrollTopNext=true;
+function __mvKey(){try{return [side,me||"",tab,typeof ON!=="undefined"?(ON.section||""):"",typeof GS!=="undefined"&&GS?(GS.id||""):""].join("|");}catch(e){return String(tab);}}
+function show(html,nav){
+  var __key=__mvKey(),__same=(__key===__mvScrollKey&&!__mvScrollTopNext);
+  var __y=window.scrollY||0,__ae=document.activeElement,__fid=__ae&&__ae.id?__ae.id:"",__fval=null,__fs=null,__fe=null;
+  if(__same&&__fid){try{__fval=__ae.value;__fs=__ae.selectionStart;__fe=__ae.selectionEnd;}catch(e){}}
+if(typeof stopAllVideos==="function")stopAllVideos();if(typeof stopAgeCam==="function"&&tab!=="agecheck")stopAgeCam();if(typeof stopRealGame==="function"&&tab!=="realgames")stopRealGame();var fbScreen=side==="regular"&&me&&["home","watch","notifications","menu","create"].indexOf(tab)>-1;document.body.className=fbScreen?(DB.fbDark?"fbdark":"fblight"):"";$("app").innerHTML=html;$("nav").classList.toggle("hidden",!nav);if(__same){window.scrollTo(0,__y);if(__fid){var __ne=document.getElementById(__fid);if(__ne){if(__fval!=null&&"value" in __ne)__ne.value=__fval;try{__ne.focus({preventScroll:true});}catch(e){}try{if(__fs!=null)__ne.setSelectionRange(__fs,__fe);}catch(e){}window.scrollTo(0,__y);}}}else{window.scrollTo(0,0);}__mvScrollKey=__key;__mvScrollTopNext=false;
   if(nav){var items=side==="developer"?[["home","🏠 Home"],["watch","📺 Watch"],["games","🎮 Games"],["dev","</> Developer"+(unreadReports()?" 🔴"+unreadReports():"")],["profile","👤 Profile"],["settings","⚙️ Settings"]]:[["home","🏠 Home"],["watch","📺 Watch"],["games","🎮 Games"],["notifications","🔔 Alerts"+(unreadNotifs()?" 🔴"+unreadNotifs():"")],["menu","☰ Menu"]];
   $("nav").innerHTML=items.map(function(i){return '<button class="'+(tab===i[0]?"on":"")+'" onclick="go(\''+i[0]+'\')">'+i[1]+'</button>';}).join("");}}
 function pwHTML(id,ph){return '<div class="pwwrap"><input id="'+id+'" type="password" placeholder="'+ph+'" autocomplete="current-password"><button type="button" aria-label="Show password" onclick="togglePw(\''+id+'\',this)">👁️</button></div>';}
-function togglePw(id,btn){var i=$(id);i.type=i.type==="password"?"text":"password";btn.textContent=i.type==="password"?"👁️":"🙈";i.focus();}
+function togglePw(id,btn){var i=$(id);i.type=i.type==="password"?"text":"password";btn.textContent=i.type==="password"?"👁️":"🙈";try{i.focus({preventScroll:true});}catch(e){i.focus();}}
 function idFieldHTML(prefix){
   var email=idMode==="email";
   return '<label>'+(email?"Email":"Mobile number")+'</label>'+
@@ -482,7 +489,7 @@ function welcomeBack(a){
 function forgetRemembered(){DB.remembered=null;save();signinScreen();}
 function continueIn(){var a=DB.accounts[DB.remembered];if(!a){signinScreen();return;}if(a.locked&&Date.now()<(a.cooldownUntil||0)){lockedScreen(DB.remembered);return;}if((DB.rememberSide||"regular")==="developer"){startDevGuard("continue",DB.remembered,true);return;}me=DB.remembered;preview=false;tab="home";render();toast("Welcome back, "+a.first+"! ∞");}
 function signOut(){clearGTimers();if(typeof stopAgeCam==="function")stopAgeCam();if(typeof stopRealGame==="function")stopRealGame();snowStop();me=null;preview=false;devUnlocked=false;signinScreen();toast("Signed out. See you soon! 👋");}
-function go(t){clearGTimers();if(typeof stopAgeCam==="function")stopAgeCam();if(typeof stopRealGame==="function")stopRealGame();if(typeof stopAllVideos==="function")stopAllVideos();if(typeof stopSpeak==="function")stopSpeak();if(typeof timerStop==="function")timerStop();tab=t;if(t==="tools")toolTab="hub";render();}
+function go(t){__mvScrollTopNext=true;clearGTimers();if(typeof stopAgeCam==="function")stopAgeCam();if(typeof stopRealGame==="function")stopRealGame();if(typeof stopAllVideos==="function")stopAllVideos();if(typeof stopSpeak==="function")stopSpeak();if(typeof timerStop==="function")timerStop();tab=t;if(t==="tools")toolTab="hub";render();}
 function render(){
   ensureDB();
   if(side==="developer"&&!devUnlocked){snowStop();if(DB.guard.devLocked)devLockedScreen();else if(DB.guard.pending)guardScreen();else startDevGuard(me?"switch":"preview",me,false);return;}
@@ -559,7 +566,7 @@ function switchSide(){if(typeof stopAgeCam==="function")stopAgeCam();if(typeof s
 function claimChest(){var a=acct();if(!chestReady(a))return;a.streak=(a.lastChest===yesterday())?(a.streak||0)+1:1;a.lastChest=today();var amt=chestAmount();a.stars+=amt;save();burst();render();toast("+"+amt+" ⭐ Daily Chest!"+(amt===300?" 🎉 Holiday Swap TRIPLE!":amt===150?" 👑 Plus bonus!":"")+" Streak 🔥 "+a.streak);}
 function profileScreen(){
   var a=acct();
-  show('<div class="goldline">✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞</div><div class="card center">'+avatarHTML(a)+
+  show('<div class="goldline">✨ METAVEXY ACCOUNT — SCROLL FIX ∞</div><div class="card center">'+avatarHTML(a)+
   '<h2 style="margin:12px 0 2px">'+esc(a.first+" "+a.last)+'</h2><p class="note" style="margin:0">'+esc(a.mobile||a.email)+'</p>'+
   (side==="regular"&&a.ageVerified?'<span class="agebadge">🎂 Age verified · '+esc(String(a.ageVerified).slice(0,10))+'</span>':'')+
   (side==="regular"?'<button class="bigbtn blue" onclick="openAgeCheck()">🎂 Age Check</button>':'')+
@@ -576,7 +583,7 @@ function removePhoto(){acct().photo=null;save();render();}
 function saveProfile(){var a=acct(),bio=$("pfBio").value.trim();a.bio=bio;var bonus=false;if(bio&&!a.bioBonus){a.bioBonus=true;a.stars+=25;bonus=true;}save();render();if(bonus){burst();toast("Bio saved +25 ⭐");}else toast("Profile saved ∞");}
 function vaultScreen(){
   var a=acct();
-  show('<div class="goldline">✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞</div><div class="card"><h2>🏦 Vault frames</h2><div class="stars">'+(a.unlimited?'♾️ Unlimited ⭐':'⭐ '+a.stars)+'</div><p class="small center">Stars are game points, not real money. Buying never resets your profile. Claimed items are kept forever.</p>'+(typeof auHolidayBannerHTML==="function"?auHolidayBannerHTML():"")+'<button class="altbtn" onclick="go(\'plus\')">👑 Metavexy Plus — half-price Vault, holidays FREE</button>'+
+  show('<div class="goldline">✨ METAVEXY ACCOUNT — SCROLL FIX ∞</div><div class="card"><h2>🏦 Vault frames</h2><div class="stars">'+(a.unlimited?'♾️ Unlimited ⭐':'⭐ '+a.stars)+'</div><p class="small center">Stars are game points, not real money. Buying never resets your profile. Claimed items are kept forever.</p>'+(typeof auHolidayBannerHTML==="function"?auHolidayBannerHTML():"")+'<button class="altbtn" onclick="go(\'plus\')">👑 Metavexy Plus — half-price Vault, holidays FREE</button>'+
   '<div class="framegrid">'+FRAMES.map(function(f){var owned=a.owned.indexOf(f.id)>-1,on=a.frame===f.id;
     return '<div class="frame"><div class="ring" style="border:4px solid '+f.ring+'">'+f.icon+'</div><b>'+f.name+'</b><div class="small">'+(f.rare?(owned?"🎯 RARE — unlocked!":"🔒 RARE — 🎯 "+Math.min(a.targetPoints||0,f.points)+"/"+f.points+" target points"):(typeof auPriceLabel==="function"?auPriceLabel(f):(f.cost?f.cost+" ⭐":"Free")))+'</div>'+
     (on?'<button class="altbtn" disabled>On now ✅</button>':owned?'<button class="altbtn" onclick="equipFrame(\''+f.id+'\')">Wear it</button>':f.rare?'<button class="altbtn" disabled>🎯 Lose rounds to unlock</button>':'<button class="altbtn" onclick="buyFrame(\''+f.id+'\')">Buy</button>')+'</div>';}).join("")+
@@ -586,7 +593,7 @@ function buyFrame(id){var a=ensureAcct(acct()),f=FRAMES.filter(function(x){retur
 function equipFrame(id){acct().frame=id;save();render();toast("Frame on! ✨");}
 function settingsScreen(){
   var a=acct();
-  show('<div class="goldline">✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞</div><div class="card">'+newLogoHTML("newlogo aboutlogo")+'<h2>⚙️ Settings</h2>'+
+  show('<div class="goldline">✨ METAVEXY ACCOUNT — SCROLL FIX ∞</div><div class="card">'+newLogoHTML("newlogo aboutlogo")+'<h2>⚙️ Settings</h2>'+
   '<div class="check"><input type="checkbox" '+(a.priv?"checked":"")+' onchange="toggleSetting(\'priv\')"><span>🔒 Private account</span></div>'+
   '<div class="check"><input type="checkbox" '+(a.showStars?"checked":"")+' onchange="toggleSetting(\'showStars\')"><span>⭐ Show my Stars</span></div>'+
    (typeof dingCardHTML==="function"?dingCardHTML():"")+
@@ -645,7 +652,7 @@ function devResetStars(){acct().stars=100;save();render();toast("Stars reset to 
 function devResetChest(){var a=acct();a.lastChest="";save();render();toast("Daily Chest reset (testing) 🎁");}
 
 /* ===== GAMES + LIFE TOOLS (from V20 SURPRISE) ===== */
-var GOLD="✨ METAVEXY ACCOUNT — PIN CHAT AND CALL ∞";
+var GOLD="✨ METAVEXY ACCOUNT — SCROLL FIX ∞";
 var GS=null, gTimers=[], gameFilter="All", gameQuery="", toolTab="hub", calcState={disp:"0",acc:null,op:null,fresh:true};
 function ensureAcct(a){if(!a)return a;if(!a.favGames)a.favGames={};if(!a.unlockedGames)a.unlockedGames={};if(a.losses===undefined)a.losses=0;if(a.targetPoints===undefined)a.targetPoints=0;if(!a.rareItems)a.rareItems={};if(!a.lossByGame)a.lossByGame={};if(!a.targetDay)a.targetDay='';if(a.targetChancesUsed===undefined)a.targetChancesUsed=0;if(!a.gameStats)a.gameStats={};if(!a.lifeTools)a.lifeTools={waterDay:"",water:0};if(a.snowOn===undefined)a.snowOn=true;if(a.unlimited===undefined)a.unlimited=false;if(!a.chatLog)a.chatLog=[];return a;}
 function clearGTimers(){gTimers.forEach(function(t){clearInterval(t);clearTimeout(t);});gTimers=[];}
@@ -856,9 +863,9 @@ function gamesScreen(){
   }).join("")+'</div>':'<p class="note">No games match. Tap All to see every game.</p>')+
   '</div>',true);
 }
-function gamesScreenKeep(){var v=gameQuery;gamesScreen();var i=$("gameSearch");if(i){i.focus();i.setSelectionRange(v.length,v.length);}}
+function gamesScreenKeep(){var v=gameQuery;gamesScreen();var i=$("gameSearch");if(i){try{i.focus({preventScroll:true});}catch(e){i.focus();}i.setSelectionRange(v.length,v.length);}}
 function toggleFav(id){var a=ensureAcct(acct());a.favGames[id]=!a.favGames[id];save();gamesScreen();}
-function openGame(id){
+function openGame(id){__mvScrollTopNext=true;
   var _lg=gameById(id);if(_lg&&lgIsLocked(_lg)){lockScreen(id);return;}
   clearGTimers();var a=ensureAcct(acct()),g=gameById(id);if(!g)return;
   var st=a.gameStats[id]||{played:0,wins:0,best:0};st.played=(st.played||0)+1;a.gameStats[id]=st;save();
